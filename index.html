@@ -224,7 +224,7 @@ footer{min-height:220px;padding:40px 20px;font-size:24px}footer p:nth-child(2){b
 /* Five desktop thumbnails per row, with compact spacing based on image height. */
 .landing-overview{display:none}
 .landing-view .project,.landing-view footer,.landing-view .page-context{display:none}
-.landing-view main{padding-top:max(92px,calc(var(--header-height) + 32px))}
+.landing-view main{padding-top:var(--works-start)}
 .landing-view .landing-overview{display:block;position:relative;--work-columns:4;--work-gap:4px;margin:0 var(--text-inset) 24px}
 .project-thumbnail{display:flex;flex-direction:column;gap:0;min-height:0;min-width:0;font-size:12px;line-height:1.5}
 .thumbnail-image{flex:0 0 auto;width:100%;padding:var(--art-inset);overflow:hidden;border-radius:4px;background:#000}
@@ -459,19 +459,19 @@ body:not(.landing-view) .page-context .context-project{padding-top:28px;display:
 .landing-info .info-title{font:inherit;line-height:1.6;margin:0 0 16px}
 .landing-info address{font:inherit;margin:0}
 .landing-info address a{margin:0 0 2px}
-.landing-view{--work-label-size:calc(1.8 * var(--info-font-size))}
+.landing-view{--work-label-size:calc(1.44 * var(--info-font-size));--works-start:max(92px,calc(var(--header-height) + 32px))}
 .thumbnail-title{display:block;align-self:stretch;padding:4px 0 5px;font-size:var(--work-label-size);font-weight:500;line-height:1.15;letter-spacing:-.04em;word-break:keep-all;overflow-wrap:anywhere}
 .landing-info .info-categories{position:relative;display:flex;flex-wrap:wrap;align-items:flex-start;gap:5px;list-style:none;padding:0;margin:0}
 .landing-info .category-label{display:block;max-width:100%;border:1px solid var(--fg);border-radius:999px;background:transparent;padding:.17em .48em .10em;font:inherit;font-size:var(--work-label-size);line-height:1.16;letter-spacing:-.04em;cursor:pointer}
 .landing-info .is-active>.category-label,.landing-info .category-label[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
 .work-finder{position:fixed;bottom:max(18px,env(safe-area-inset-bottom));right:var(--text-inset);width:calc((100vw - 2 * var(--text-inset) - 3 * var(--lane-gap)) * .25);padding-right:16px}
-.work-results{list-style:none;padding:0;margin:0 0 10px;max-height:36dvh;overflow:auto;font-size:calc(var(--info-font-size) * 1.35);line-height:1.55}
+.work-results{list-style:none;padding:0;margin:0 0 10px;max-height:36dvh;overflow:auto;font-size:calc(var(--info-font-size) * 1.08);line-height:1.55}
 .work-results:empty{display:none}
 .work-results a{display:block}
 .work-search{display:flex;align-items:center;border:1px solid var(--fg);border-radius:999px;background:var(--bg);font-size:var(--work-label-size);padding:0 .48em}
 .work-search input,.work-search button{color:inherit;background:transparent;border:0;font:inherit}
 .work-search input{width:100%;min-width:0;padding:.15em 0}
-.work-search input::placeholder{color:var(--muted)}
+.work-search input::placeholder{color:#fff;opacity:1}
 .work-search button{display:grid;place-items:center;padding:.15em;cursor:pointer}
 .work-search svg{width:.95em;height:.95em}
 @media(max-width:1000px){
@@ -479,7 +479,7 @@ body:not(.landing-view) .page-context .context-project{padding-top:28px;display:
  .landing-view main{padding-bottom:70px}
 }
 @media(min-width:1001px){
- .landing-view .landing-info{position:fixed;top:22px;right:var(--text-inset);width:calc((100vw - 2 * var(--text-inset) - 3 * var(--lane-gap)) * .25);max-height:calc(100dvh - 44px);overflow:auto}
+ .landing-view .landing-info{position:fixed;top:calc(var(--works-start) + 3px - .17 * var(--work-label-size));right:var(--text-inset);width:calc((100vw - 2 * var(--text-inset) - 3 * var(--lane-gap)) * .25);max-height:calc(100dvh - 44px);overflow:auto}
  .landing-view .landing-overview{width:calc((100% - 2 * var(--text-inset) - 3 * var(--lane-gap)) * .75 + 2 * var(--lane-gap));margin-right:0}
 }
 @media(max-width:1000px){
@@ -550,6 +550,18 @@ body:not(.landing-view) .sheet.intro:empty{display:none}
 .project .film-toggle video::-webkit-media-controls{display:none!important}
 .project .film-toggle video::-webkit-media-controls-start-playback-button{display:none!important}
 .project .slideshow .image-button,#jongienara .parcel-logo .image-button{background:#000}
+.landing-tools{display:none}
+.landing-view .site-header .wordmark{width:min(78%,510px)}
+.landing-view .landing-tools{display:flex;align-self:start;justify-self:end;grid-column:4;grid-row:1;gap:.8em;pointer-events:auto;position:relative;font-size:var(--work-label-size);line-height:1.2}
+.landing-tools summary{cursor:pointer;list-style:none}
+.landing-tools summary::-webkit-details-marker{display:none}
+.landing-tools details[open]>summary{text-decoration:underline;text-underline-offset:.2em}
+.landing-panel{position:absolute;top:calc(100% + 8px);right:0;z-index:3;background:var(--bg);width:max-content;max-width:88vw;max-height:60dvh;overflow:auto;padding:10px 14px;border:1px solid var(--fg);font-size:.9em}
+.landing-panel a,.landing-panel strong{display:block;padding:3px 0}
+@media(max-width:1000px){
+ .landing-view .site-header .wordmark{grid-column:1/-1;width:min(calc(100% - 104px),510px)}
+ .landing-view .landing-tools{grid-column:2;grid-row:1}
+}
 </style>
 </head>
 <body id="top">
@@ -568,6 +580,10 @@ body:not(.landing-view) .sheet.intro:empty{display:none}
 <a href="#main" class="skip-link">작업으로 바로 이동</a>
 <header class="site-header">
  <a class="wordmark" href="#top" aria-label="포트폴리오 처음으로"><span class="wordmark-text">Portfolio</span><img class="wordmark-logo" src="images/titlelogo.png" alt="nahyunkim.ee@gmail.com · @bonenlem" width="2048" height="111" decoding="async"></a>
+ <div class="landing-tools" role="navigation" aria-label="포트폴리오 안내">
+  <details><summary>목차</summary><div class="landing-panel" id="work-index"></div></details>
+  <details><summary>Info</summary><div class="landing-panel"><strong>김나현 · Kim Nahyun</strong><a href="mailto:nahyunkim.ee@gmail.com">nahyunkim.ee@gmail.com</a><a href="https://www.instagram.com/bonenlem/" target="_blank" rel="noopener noreferrer">@bonenlem</a></div></details>
+ </div>
  <aside class="identity landing-info" aria-label="작품 분류와 검색">
   <ul class="info-categories" aria-label="작품 분류"></ul>
   <div class="work-finder">
@@ -874,6 +890,25 @@ const projects = [
   ...allProjects.filter(project => !lastProjectIds.includes(project.id)),
   ...lastProjectIds.map(id => allProjects.find(project => project.id === id)).filter(Boolean)
 ];
+const workIndex = document.querySelector('#work-index');
+for (const project of projects) {
+  const link = document.createElement('a');
+  link.href = '#' + project.id;
+  link.textContent = project.getAttribute('aria-label');
+  workIndex.append(link);
+}
+const landingTools = document.querySelector('.landing-tools');
+const menus = [...landingTools.querySelectorAll('details')];
+function closeMenus(except) {
+  for (const menu of menus) if (menu !== except) menu.open = false;
+}
+for (const menu of menus) menu.addEventListener('toggle', () => { if (menu.open) closeMenus(menu); });
+document.addEventListener('click', event => { if (!landingTools.contains(event.target)) closeMenus(); });
+document.addEventListener('keydown', event => {
+  const menu = menus.find(item => item.open);
+  if (menu && event.key === 'Escape') { closeMenus(); menu.querySelector('summary').focus(); }
+});
+window.addEventListener('hashchange', () => closeMenus());
 // Read the actual detail-page types so the category list stays in sync.
 const projectCategories = new Map(projects.map(project => [project,
   [...new Set([...project.querySelectorAll('.metadata dt')]
