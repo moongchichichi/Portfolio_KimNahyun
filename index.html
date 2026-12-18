@@ -564,7 +564,8 @@ body:not(.landing-view) .sheet.intro:empty{display:none}
 .works-filtered .work-caption{display:block;align-self:start;font-size:14px}
 .card-cover{display:none}
 .landing-view .card-cover{
-  position:relative;display:block;height:100vh;height:100svh;overflow:hidden;background:#cfd7df;
+  position:relative;display:block;height:100vh;height:100svh;overflow:hidden;
+  background:radial-gradient(ellipse at 82% 22%,#f8fbff,#d7e1ea 55%,#b7c3cf);
 }
 .card-stage{
   position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);perspective:2200px;
@@ -577,7 +578,11 @@ body:not(.landing-view) .sheet.intro:empty{display:none}
   position:absolute;left:51.03%;top:50.34%;transform:translate(-50%,-50%);
   width:197.43cqw;height:232.2cqh;
   background:url(images/web/contact-card-centered.jpg) center / 100% 100% no-repeat;
-  filter:grayscale(1) sepia(.18) hue-rotate(168deg) saturate(.85) brightness(1.035);pointer-events:none;
+  filter:grayscale(1) brightness(.84) contrast(1.54) sepia(.18) hue-rotate(168deg) saturate(.85);pointer-events:none;
+}
+.card-shot::before{
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  mix-blend-mode:overlay;box-shadow:10cqw -8cqw 18cqw 9cqw rgb(244 250 255 / .96);
 }
 @media(min-aspect-ratio:2/1){
   .card-stage{width:min(calc(38svh + 35vw),125svh)}
