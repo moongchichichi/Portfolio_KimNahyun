@@ -295,12 +295,10 @@ body:not(.landing-view) .project{padding-bottom:calc(64px + env(safe-area-inset-
 }
 
 /* Match the visible book width, excluding the spreads' black surroundings. */
-#edition .sheet .image-rail .media[data-image="edition-cover"]{width:100%;align-self:center}
 #edition .sheet.intro{min-height:0;margin-bottom:32px;padding:0}
 @media(max-width:1000px){
  #edition .sheet.gallery{grid-template-columns:minmax(0,1fr)}
  #edition .sheet .image-rail .media{grid-column:1!important}
- #edition .sheet .image-rail .media[data-image="edition-cover"]{justify-self:center}
 }
 
 /* Use the same gutters for the archive and the paired product galleries. */
@@ -398,7 +396,6 @@ img[src$="/poster_mockup.png"]{filter:url(#archive-black-point)}
 .sheet .paired-image-group img{width:100%;height:auto;object-fit:contain}
 #hangeul .paired-image-group{gap:12px}
 :is(#morning-juice,#posterr) .paired-image-group,#jongienara .product-films .paired-image-group{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--media-gap)}
-#edition .paired-image-group>.media[data-image="edition-cover"]{width:100%;justify-self:center}
 @media(max-width:1000px){
  .sheet .paired-image-group{grid-column:1/-1;gap:12px}
  #hangeul .paired-image-group{gap:10px}
@@ -444,7 +441,7 @@ body:not(.landing-view) .page-context .context-project{padding-top:28px;display:
 .description .copy-en{padding-top:0;border-top:0;color:inherit;opacity:1;font-size:inherit;font-weight:inherit;line-height:inherit;letter-spacing:inherit}
 
 /* Stack full-width artwork in a single column. */
-#naver-series .paired-image-group,#nori .paired-image-group,#lettering-postcard .paired-image-group{grid-template-columns:minmax(0,1fr)}
+#edition .paired-image-group,#naver-series .paired-image-group,#nori .paired-image-group,#lettering-postcard .paired-image-group{grid-template-columns:minmax(0,1fr)}
 #jongienara .paired-image-group>.media[data-image="jongienara-collection"]{grid-column:1/-1;margin-top:24px}
 /* Start the nori gallery flush with its content area's top edge. */
 #nori .sheet.gallery{margin-top:0;padding-top:0}
@@ -789,9 +786,7 @@ body:not(.landing-view) .sheet.intro:empty{display:none}
 </section>
 <section id="edition" class="project" data-type="Editorial" aria-label="에디션(Edit: tion)">
 <div class="sheet intro" aria-label="에디션 소개"><div class="at date" style="--x:2.92857%;--y:5.07614%;--w:35.71429%;">2026.02.01–2026.09.23</div><div class="at project-title" style="--x:51.00000%;--y:5.07614%;--w:44.28571%;"><span>(3)</span><h2>에디션(Edit: tion)</h2></div><div class="at metadata" style="--x:2.92857%;--y:50.76142%;--w:47.85714%;"><dl><div><dt>장소</dt><dd>홍익대학교 홍문관 777</dd></div><div><dt>기간</dt><dd>2026.08.31 – 2026.09.04</dd></div><div><dt>주최</dt><dd><img class="sponsor-marks" src="images/web/logo-dark-transparent.png" alt="한글꼴연구회 × 프로토"></dd></div><div><dt>기획</dt><dd>김나현 / 김다현</dd></div><div><dt>유형</dt><dd>북디자인, 웹디자인</dd></div></dl></div><div class="at description" style="--x:59.50000%;--y:13.95939%;--w:36.42857%;"><div class="copy-ko" lang="ko"><p>하나의 원본은 물질과 가상, 서로 다른 매체를 거치며 끊임없이 편집된다. 진과 웹으로 갈라진 두 편집본을 오가며, 우리가 마주하는 것이 과연 온전한 원본인지 질문한다.</p>
-<p>신문, 일기, 지도 같은 매체의 물성을 바탕으로 삭제, 크롭, 확대, 반복, 재배열을 주요 그래픽 모티프로 사용했다. 진과 웹은 같은 주제와 유사한 편집 방식을 공유하지만, 각 매체의 관점에 따라 서로 다른 결과를 만든다. 같은 원본도 무엇을 선택하고 강조하느냐에 따라 전혀 다르게 해석되고 편집될 수 있다.</p></div><div class="copy-en" lang="en"><p>An original is continually edited as it moves between physical and digital media. Moving between its two edited forms—a zine and a website—we question whether what we encounter can ever be the original in its entirety.</p><p>Drawing on the material qualities of newspapers, diaries, and maps, the project uses deletion, cropping, enlargement, repetition, and rearrangement as its main graphic motifs. The zine and website share a subject and similar editing methods, yet each medium produces a different outcome. The same source can be interpreted and edited in entirely different ways depending on what is selected and emphasized.</p></div></div></div><div class="sheet gallery" aria-label="에디션 표지와 내지"><div class="at chapter-list" style="--x:2.92857%;--y:5.07614%;--w:45.71429%;"><dl><div><dt>챕터1</dt><dd>‘홈런 공장장’ 대신 짠물 마스크 필요하다</dd></div><div><dt>챕터2</dt><dd>Antifreeze</dd></div><div><dt>챕터3</dt><dd>[네이버지도] 홍익대 부근 3km</dd></div><div><dt>챕터4</dt><dd>2015년 11월 17일 김나현 일기</dd></div></dl></div><div class="at spec" style="--x:74.85714%;--y:5.07614%;--w:22.85714%;"><dl><div><dt>종이</dt><dd>표지&nbsp; 인스퍼M러프EU 160g<br>내지&nbsp; 프런티어터프 80g</dd></div><div><dt>인쇄</dt><dd>인디고 인쇄</dd></div><div><dt>제본</dt><dd>무선 제본</dd></div><div><dt>서체</dt><dd>Onul 삼화명조</dd></div></dl></div><div class="at label" style="--x:11.35714%;--y:21.82741%;--w:17.85714%;">표지</div><div class="at label" style="--x:31.00000%;--y:21.82741%;--w:17.85714%;">챕터1</div><figure class="at media" style="--x:11.28571%;--y:25.12690%;--w:12.50000%;--h:34.64467%;" data-image="edition-cover">
- <button class="image-button" type="button" aria-label="에디션 표지 크게 보기"><img src="images/edition-cover.png" alt="에디션 표지" loading="lazy" decoding="async" width="428" height="669"></button>
-</figure><figure class="at media" style="--x:31.00000%;--y:25.50761%;--w:19.78571%;--h:29.31472%;" data-image="edition-spread-01">
+<p>신문, 일기, 지도 같은 매체의 물성을 바탕으로 삭제, 크롭, 확대, 반복, 재배열을 주요 그래픽 모티프로 사용했다. 진과 웹은 같은 주제와 유사한 편집 방식을 공유하지만, 각 매체의 관점에 따라 서로 다른 결과를 만든다. 같은 원본도 무엇을 선택하고 강조하느냐에 따라 전혀 다르게 해석되고 편집될 수 있다.</p></div><div class="copy-en" lang="en"><p>An original is continually edited as it moves between physical and digital media. Moving between its two edited forms—a zine and a website—we question whether what we encounter can ever be the original in its entirety.</p><p>Drawing on the material qualities of newspapers, diaries, and maps, the project uses deletion, cropping, enlargement, repetition, and rearrangement as its main graphic motifs. The zine and website share a subject and similar editing methods, yet each medium produces a different outcome. The same source can be interpreted and edited in entirely different ways depending on what is selected and emphasized.</p></div></div></div><div class="sheet gallery" aria-label="에디션 챕터 1 내지"><div class="at chapter-list" style="--x:2.92857%;--y:5.07614%;--w:45.71429%;"><dl><div><dt>챕터1</dt><dd>‘홈런 공장장’ 대신 짠물 마스크 필요하다</dd></div><div><dt>챕터2</dt><dd>Antifreeze</dd></div><div><dt>챕터3</dt><dd>[네이버지도] 홍익대 부근 3km</dd></div><div><dt>챕터4</dt><dd>2015년 11월 17일 김나현 일기</dd></div></dl></div><div class="at spec" style="--x:74.85714%;--y:5.07614%;--w:22.85714%;"><dl><div><dt>종이</dt><dd>표지&nbsp; 인스퍼M러프EU 160g<br>내지&nbsp; 프런티어터프 80g</dd></div><div><dt>인쇄</dt><dd>인디고 인쇄</dd></div><div><dt>제본</dt><dd>무선 제본</dd></div><div><dt>서체</dt><dd>Onul 삼화명조</dd></div></dl></div><div class="at label" style="--x:31.00000%;--y:21.82741%;--w:17.85714%;">챕터1</div><figure class="at media" style="--x:31.00000%;--y:25.50761%;--w:19.78571%;--h:29.31472%;" data-image="edition-spread-01">
  <button class="image-button" type="button" aria-label="에디션 챕터1 펼침면 1 크게 보기"><img src="images/edition-spread-01.png" alt="에디션 챕터1 펼침면 1" loading="lazy" decoding="async" width="4962" height="3507"></button>
 </figure><figure class="at media" style="--x:31.00000%;--y:57.48731%;--w:19.78571%;--h:29.31472%;" data-image="edition-spread-02">
  <button class="image-button" type="button" aria-label="에디션 챕터1 펼침면 2 크게 보기"><img src="images/edition-spread-02.png" alt="에디션 챕터1 펼침면 2" loading="lazy" decoding="async" width="4962" height="3507"></button>
@@ -852,6 +847,9 @@ body:not(.landing-view) .sheet.intro:empty{display:none}
   <div class="at description"><div class="copy-ko" lang="ko">
    <p>네이버 시리즈 웹툰 [울어봐, 빌어도 좋고]의 명대사 41자와 캠페인 제목을 레터링했다. 작품 특유의 어둡고 극적인 분위기를 표현하기 위해 획 대비가 강한 세리프체와 자유로운 손글씨의 상반된 조형적 특성을 활용했다. 두 서체의 강렬한 대비로 시각적 긴장감을 형성하고, 문장에 담긴 감정선을 효과적으로 드러내고자 했다.</p>
    <p>또한 옥외광고의 매체 특성과 노출 환경을 고려해 가독성과 조형적 균형을 최우선으로 삼았다. 원거리와 축소된 화면에서도 안정적으로 읽히도록 자간과 글자의 비례, 시각적 무게 중심을 세밀하게 조율했다.</p>
+  </div><div class="copy-en" lang="en">
+   <p>I drew the campaign title and 41 Korean characters from a line of dialogue in the Naver Series webtoon Cry, or Better Yet, Beg. To capture the dark, dramatic mood of the story, I paired high-contrast serifs with loose handwriting. The tension between the two gives the emotion in the words a visible form.</p>
+   <p>The lettering had to read from a distance on outdoor displays and hold together at smaller sizes. I adjusted the spacing, proportions and visual weight of each character with both settings in mind.</p>
   </div></div>
   <div class="at metadata"><dl><div><dt>유형</dt><dd>레터링</dd></div></dl></div>
   <figure class="at media" data-image="naver-series-lettering">
@@ -861,6 +859,10 @@ body:not(.landing-view) .sheet.intro:empty{display:none}
 </section>
 <section id="the-sense-of-music" class="project" data-type="Editorial" data-year="2025" aria-label="the sense of music">
  <div class="sheet gallery" aria-label="the sense of music">
+  <div class="at description">
+   <div class="copy-ko" lang="ko"><p>〈the sense of music〉은 음악을 귀 이외의 감각으로도 경험할 수 있을지 탐색하는 책이다. 어두운 표지에 제목을 세 줄로 나누고 단어 사이를 넓게 비웠다. 책을 펼치면 연녹색 이미지와 짧은 글 덩어리가 여백을 사이에 두고 마주한다. 한 덩어리에서 다음 덩어리로 시선을 옮기는 간격이 읽는 박자가 된다.</p></div>
+   <div class="copy-en" lang="en"><p>The Sense of Music explores how we might experience music through senses other than hearing. On the dark cover, the title is spread over three widely spaced lines. Inside, pale green images face short blocks of text across open space. The distance the eye travels from one block to the next sets the pace of reading.</p></div>
+  </div>
   <div class="at metadata"><dl><div><dt>기간</dt><dd>2025</dd></div><div><dt>유형</dt><dd>북디자인, 굿즈디자인</dd></div></dl></div>
   <figure class="at media" data-image="senseofmusic-cover">
    <button class="image-button" type="button" aria-label="the sense of music 표지 크게 보기"><img src="images/web/senseofmusic-upright.png" alt="the sense of music 표지" loading="lazy" decoding="async" width="1413" height="2000"></button>
@@ -902,6 +904,10 @@ body:not(.landing-view) .sheet.intro:empty{display:none}
 </section>
 <section id="nori" class="project" data-type="Typeface" data-cover="nori-wordmark" aria-label="놀이 (nori)">
  <div class="sheet gallery" aria-label="놀이 (nori)">
+  <div class="at description">
+   <div class="copy-ko" lang="ko"><p>〈놀이〉는 반듯하게 선 획과 둥글게 맺히는 획 끝의 대비를 살린 한글 서체다. ‘놀’에서는 리을이 좌우로 접히며 아래로 길게 뻗고, ‘이’에서는 둥근 이응과 곧은 세로획이 나란히 선다. 두 글자의 높낮이 차이가 이름에 작은 움직임을 만든다.</p></div>
+   <div class="copy-en" lang="en"><p>Nori is a Hangul typeface that pairs straight strokes with rounded terminals. In 놀, the final consonant zigzags down below the rest of the letter. In 이, an oval sits beside a single upright stroke. Their uneven silhouettes give the name Nori, meaning “play,” a bounce of its own.</p></div>
+  </div>
   <div class="at metadata"><dl><div><dt>유형</dt><dd>서체디자인</dd></div></dl></div>
   <figure class="at media" data-image="nori-wordmark">
    <button class="image-button" type="button" aria-label="놀이 서체 제목 크게 보기"><img src="images/nori_2.png" alt="놀이 서체 제목" loading="lazy" decoding="async" width="4000" height="4700"></button>
@@ -913,6 +919,10 @@ body:not(.landing-view) .sheet.intro:empty{display:none}
 </section>
 <section id="posterr" class="project" data-type="Poster" aria-label="일월오봉도">
  <div class="sheet gallery" aria-label="일월오봉도 포스터">
+  <div class="at description">
+   <div class="copy-ko" lang="ko"><p>일월오봉도를 그린 붓질에서 그래픽 패턴의 규칙을 발견했다. 자유롭게 그은 듯한 획에도 붓의 모양이 남긴 흔적이 반복된다. 그 흔적을 하나의 조형 단위로 삼아 산의 능선과 물결을 쌓아 올렸고, 검은 하늘에는 해와 달을 나란히 띄웠다. 포스터 속 풍경을 손에 쥘 수 있도록, 여러 겹이 부채처럼 펼쳐지는 키링으로도 만들었다.</p></div>
+   <div class="copy-en" lang="en"><p>I found the logic of a graphic pattern in the brushwork of Ilwolobongdo, the Korean painting of the sun, moon and five peaks. Even a loosely drawn stroke repeats the shape of the brush that made it. I used these marks to build up ridgelines and waves, then set the sun and moon against a black sky. The landscape also takes the form of a keyring whose layers open like a fan.</p></div>
+  </div>
   <div class="at metadata"><dl><div><dt>유형</dt><dd>포스터 디자인, 굿즈디자인</dd></div></dl></div>
   <figure class="at media" data-image="posterr-poster">
    <button class="image-button" type="button" aria-label="일월오봉도 포스터 크게 보기"><img src="images/moonposterr.png" alt="일월오봉도 포스터" loading="lazy" decoding="async" width="4763" height="7983"></button>
@@ -989,6 +999,10 @@ body:not(.landing-view) .sheet.intro:empty{display:none}
 
 <section id="attack-on-titan-analysis" class="project" data-type="Editorial" data-cover="attack-on-titan-1" aria-label="진격의 거인 분석집">
  <div class="sheet gallery" aria-label="진격의 거인 분석집">
+  <div class="at description">
+   <div class="copy-ko" lang="ko"><p>〈진격의 거인〉을 분석한 글을 한 권으로 엮었다. 목차에서는 한글과 영문 항목을 마주 놓고, 본문에서는 긴 글을 좁은 단으로 나누었다. 검은 본문 사이에 옅은 분홍색 글자를 배치해 펼침면을 처음 훑을 때와 문장을 따라 읽을 때의 시선에 차이를 주었다.</p></div>
+   <div class="copy-en" lang="en"><p>This book brings together an analysis of Attack on Titan. Korean and English entries face each other across the contents spread, and long passages run in narrow columns. Pale pink lettering stands out from the black body text, giving readers a different path through the spread when they scan it than when they read it line by line.</p></div>
+  </div>
   <div class="at metadata"><dl><div><dt>유형</dt><dd>북디자인</dd></div></dl></div>
   <figure class="at media" data-image="attack-on-titan-1">
    <button class="image-button" type="button" aria-label="진격의 거인 분석집 이미지 1 크게 보기"><img src="images/진격의 거인_1.jpg" alt="진격의 거인 분석집 이미지 1" loading="lazy" decoding="async"></button>
@@ -1012,6 +1026,10 @@ body:not(.landing-view) .sheet.intro:empty{display:none}
 </section>
 <section id="lettering-postcard" class="project" data-type="Lettering" data-cover="lettering-postcard-2" aria-label="레터링 엽서">
  <div class="sheet gallery" aria-label="레터링 엽서">
+  <div class="at description">
+   <div class="copy-ko" lang="ko"><p>‘새벽에 쌓인 차가운 공기’라는 문장을 두 줄의 세로 레터링으로 구성한 엽서다. 한 줄의 시작을 다른 줄보다 낮추고, 가느다란 획 사이에 종이의 흰 여백을 남겼다. 작은 엽서를 손에 들고 글자를 한 자씩 내려 읽을 때 문장 속 새벽의 정적을 느낄 수 있도록 했다.</p></div>
+   <div class="copy-en" lang="en"><p>This postcard sets the phrase “cold air gathered at dawn” in two vertical lines of hand-drawn Hangul. One line begins lower than the other, leaving white paper visible between the fine strokes. Reading down the card one character at a time echoes the stillness of the scene.</p></div>
+  </div>
   <div class="at metadata"><dl><div><dt>유형</dt><dd>레터링</dd></div></dl></div>
   <figure class="at media" data-image="lettering-postcard-1">
    <button class="image-button" type="button" aria-label="레터링 엽서 이미지 1 크게 보기"><img src="images/7%202.png" alt="레터링 엽서 이미지 1" width="4000" height="5000" loading="lazy" decoding="async"></button>
