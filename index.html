@@ -5,7 +5,7 @@
 <meta name="color-scheme" content="dark"><meta name="description" content="김나현의 그래픽 디자인 포트폴리오. 한글 세로쓰기, 한국의 옛 문장부호 아카이브, 에디션, 종이나라 리브랜딩, 네이버 시리즈 명문장 레터링.">
 <title>Kim Nahyun — Portfolio</title>
 <style>@font-face{font-family:Portfolio Sans;src:local('Pretendard Medium'),local('Pretendard-Medium');font-weight:500;font-display:swap}
-:root{--bg:#707070;--fg:#fff;--muted:#c5c5c5;--header-height:196px;--gutter:2.93vw;color-scheme:dark;font-family:'Portfolio Sans',Pretendard,'Apple SD Gothic Neo','Noto Sans KR',Arial,sans-serif;font-weight:500;background:var(--bg);color:var(--fg)}
+:root{--art-inset:clamp(6px,.7vw,10px);--bg:#707070;--fg:#fff;--muted:#c5c5c5;--header-height:196px;--gutter:2.93vw;color-scheme:dark;font-family:'Portfolio Sans',Pretendard,'Apple SD Gothic Neo','Noto Sans KR',Arial,sans-serif;font-weight:500;background:var(--bg);color:var(--fg)}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:var(--header-height)}body{margin:0;background:var(--bg)}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}a:hover{text-decoration:underline;text-underline-offset:.18em}button,a{-webkit-tap-highlight-color:transparent}button:focus-visible,a:focus-visible{outline:1px solid white;outline-offset:5px}p,h2,figure,dl,dd{margin:0}button{border:0;border-radius:0}::selection{background:white;color:black}
 .skip-link{position:fixed;z-index:100;left:20px;top:-100px;background:white;color:black;padding:12px}.skip-link:focus{top:15px}
 .site-header{position:fixed;top:0;left:0;width:100%;z-index:20;background:transparent;display:grid;grid-template-columns:42% 30% 28%;align-items:start;padding:30px var(--gutter) 35px;min-height:196px;gap:0}
@@ -228,7 +228,7 @@ footer{min-height:220px;padding:40px 20px;font-size:24px}footer p:nth-child(2){b
 .landing-view .landing-overview{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:auto;align-items:start;gap:10px;margin:0 var(--text-inset);height:auto;padding:0 0 24px}
 .project-thumbnail{display:flex;flex-direction:column;gap:0;min-height:0;min-width:0;font-size:12px;line-height:1.5}
 .thumbnail-image{flex:0 0 auto;position:relative;width:100%;aspect-ratio:1;overflow:hidden;border-radius:4px;background:#000}
-.thumbnail-image img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;object-position:center}
+.thumbnail-image img{position:absolute;inset:0;display:block;padding:var(--art-inset);width:100%;height:100%;object-fit:contain;object-position:center}
 .portfolio-back{
  display:none;position:fixed;z-index:21;top:max(9px,env(safe-area-inset-top,0px));right:max(var(--text-inset),env(safe-area-inset-right,0px));
  min-height:44px;min-width:44px;padding:0;border:0;background:transparent;cursor:pointer;
@@ -446,9 +446,6 @@ body:not(.landing-view) .page-context .context-project{padding-top:28px;display:
 #jongienara .paired-image-group>.media[data-image="jongienara-collection"]{grid-column:1/-1;margin-top:24px}
 /* Start the nori gallery flush with its content area's top edge. */
 #nori .sheet.gallery{margin-top:0;padding-top:0}
-/* Hide only the first artwork's empty top area; keep the original file for the viewer. */
-#nori .paired-image-group{overflow:hidden}
-#nori .paired-image-group>.media:first-child{margin-top:-16%}
 #nori .paired-image-group .image-button:focus-visible{outline-offset:-2px}
 
 /* A fixed image box prevents the book slideshow from moving adjacent artwork. */
@@ -527,8 +524,6 @@ body:not(.landing-view) .sheet.intro:empty{display:none}
 :root{--info-font-size:13px}
 @media(max-width:760px){:root{--info-font-size:12px}}
 .description .copy-en{font-size:1.06em}
-/* Trim only the black side margins of the book scans in this gallery. */
-#morning-juice .paired-image-group :where(.media:not(.can-lineup,.brand-logo)) .image-button img{width:114%;max-width:none;margin-inline:-7%}
 #morning-juice .paired-image-group>.brand-logo,
 #morning-juice .paired-image-group>.can-lineup,
 #morning-juice .paired-image-group>.book-film{grid-column:1/-1}
@@ -550,6 +545,7 @@ body:not(.landing-view) .sheet.intro:empty{display:none}
 #morning-juice .book-film video{aspect-ratio:8/7}
 .project .film-toggle video::-webkit-media-controls{display:none!important}
 .project .film-toggle video::-webkit-media-controls-start-playback-button{display:none!important}
+.project .image-button,.project .film-toggle,.viewer-frame{padding:var(--art-inset);background:#000}
 </style>
 </head>
 <body id="top">
