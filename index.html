@@ -603,8 +603,8 @@ body:not(.landing-view) .sheet.intro:empty{display:none}
   font-size:5.4cqw;line-height:1.15;letter-spacing:-.055em;font-weight:inherit;
 }
 .name-card__role{
-  --field-row:4.75cqw;--focus-row:4;
-  position:absolute;left:7%;top:3.6%;width:36%;height:calc(11 * var(--field-row));
+  --field-row:5.22cqw;--focus-row:4;
+  position:absolute;left:7%;top:3.6%;width:36%;height:calc(10 * var(--field-row));
   font-size:3.98cqw;line-height:1;letter-spacing:-.055em;white-space:nowrap;
 }
 .name-card__discipline{
@@ -679,16 +679,15 @@ body:not(.landing-view) .sheet.intro:empty{display:none}
    <div class="name-card__role">
     <div class="name-card__discipline" role="group" tabindex="0" aria-label="디자인 분야. 위아래로 넘기고 선택하면 해당 작업을 볼 수 있습니다.">
      <a href="#works-lettering" data-types="레터링" tabindex="-1"><span>레터링</span></a>
-     <a href="#works-brand" data-types="브랜딩" data-role-name="브랜드" tabindex="-1"><span>브랜딩</span></a>
+     <a href="#works-brand" data-types="브랜딩" tabindex="-1"><span>브랜드</span></a>
      <a href="#works-package" data-types="패키지|패키지디자인" tabindex="-1"><span>패키지</span></a>
-     <a href="#works-book" data-types="북디자인" data-role-name="북" tabindex="-1"><span>북디자인</span></a>
-     <a href="#works-poster" data-types="포스터 디자인" data-role-name="포스터" tabindex="-1"><span>포스터 디자인</span></a>
-     <a href="#works-goods" data-types="굿즈디자인" data-role-name="굿즈" tabindex="-1"><span>굿즈디자인</span></a>
-     <a href="#works-package-design" data-types="패키지디자인|패키지" data-role-name="패키지" tabindex="-1"><span>패키지디자인</span></a>
-     <a href="#works-web" data-types="웹디자인" data-role-name="웹" tabindex="-1"><span>웹디자인</span></a>
+     <a href="#works-book" data-types="북디자인" tabindex="-1"><span>북</span></a>
+     <a href="#works-poster" data-types="포스터 디자인" tabindex="-1"><span>포스터</span></a>
+     <a href="#works-goods" data-types="굿즈디자인" tabindex="-1"><span>굿즈</span></a>
+     <a href="#works-web" data-types="웹디자인" tabindex="-1"><span>웹</span></a>
      <a href="#works-typesetting" data-types="조판 디자인" tabindex="-1"><span>조판</span></a>
-     <a href="#works-space" data-types="공간디자인" data-role-name="공간" tabindex="-1"><span>공간디자인</span></a>
-     <a href="#works-typeface" data-types="서체디자인" data-role-name="서체" tabindex="-1"><span>서체디자인</span></a>
+     <a href="#works-space" data-types="공간디자인" tabindex="-1"><span>공간</span></a>
+     <a href="#works-typeface" data-types="서체디자인" tabindex="-1"><span>서체</span></a>
     </div>
    </div>
    <address class="name-card__contact">
@@ -1042,11 +1041,13 @@ const cardStage = document.querySelector('.card-stage');
 const cardFace = cardStage.querySelector('.name-card');
 const discipline = cardFace.querySelector('.name-card__discipline');
 const fieldLinks = [...discipline.children];
-const fieldNames = fieldLinks.map(link => link.textContent);
 const fields = new Map(fieldLinks.map(link => [link.hash, {
-  label: link.dataset.roleName || link.textContent,
+  label: link.textContent,
   types: link.dataset.types.split('|')
 }]));
+
+// Keep previously shared package-design links working.
+fields.set('#works-package-design', {label:'패키지', types:['패키지디자인','패키지']});
 
 // Buffer several laps so a trackpad or touch flick can pass through either seam.
 function duplicateField(link) {
@@ -1082,19 +1083,59 @@ function updateWheel() {
   if (activeRow >= 0) {
     const oldLink = wheelLinks[activeRow];
     oldLink.classList.remove('is-current');
-    oldLink.firstElementChild.textContent = fieldNames[activeRow % fieldCount];
   }
   activeRow = row;
   selectedField = row % fieldCount;
   const link = wheelLinks[row];
-  link.firstElementChild.textContent = link.dataset.roleName || fieldNames[selectedField];
   link.classList.add('is-current');
 }
 function showField(index) {
   discipline.scrollTop = (middleLap + index - focusRow) * rowHeight;
   updateWheel();
 }
+const reducedWheelMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let wheelVisible = false;
+let pointerOverWheel = false;
+let touchingWheel = false;
+let resumeAfter = 0;
+let wheelFrame = 0;
+let previousTime = 0;
+let fractionalPixels = 0;
+function animateWheel(time) {
+  wheelFrame = 0;
+  if (!wheelVisible || document.hidden || reducedWheelMotion.matches) { previousTime = 0; return; }
+  const elapsed = previousTime ? Math.min(time - previousTime, 50) : 0;
+  previousTime = time;
+  if (!pointerOverWheel && !touchingWheel && !discipline.matches(':focus-visible') && time >= resumeAfter) {
+    fractionalPixels += elapsed * rowHeight / 2800;
+    const pixels = Math.floor(fractionalPixels);
+    if (pixels) {
+      discipline.scrollTop += pixels;
+      fractionalPixels -= pixels;
+    }
+  }
+  scheduleWheel();
+}
+function scheduleWheel() {
+  if (!wheelFrame && wheelVisible && !document.hidden && !reducedWheelMotion.matches)
+    wheelFrame = requestAnimationFrame(animateWheel);
+}
+new IntersectionObserver(([entry]) => {
+  wheelVisible = entry.isIntersecting;
+  scheduleWheel();
+}).observe(discipline);
+document.addEventListener('visibilitychange', scheduleWheel);
+reducedWheelMotion.addEventListener('change', scheduleWheel);
+function pauseAfterInput() { resumeAfter = performance.now() + 2200; }
+discipline.addEventListener('pointerenter', e => { pointerOverWheel = e.pointerType === 'mouse'; });
+discipline.addEventListener('pointerleave', () => { pointerOverWheel = false; });
+discipline.addEventListener('touchstart', () => { touchingWheel = true; }, {passive:true});
+for (const event of ['touchend','touchcancel']) {
+  discipline.addEventListener(event, () => { touchingWheel = false; pauseAfterInput(); }, {passive:true});
+}
+discipline.addEventListener('wheel', pauseAfterInput, {passive:true});
 function settleWheel() {
+  if (performance.now() >= resumeAfter && !reducedWheelMotion.matches) return;
   if (!rowHeight || !discipline.clientHeight) return;
   const top = Math.round(discipline.scrollTop / rowHeight) * rowHeight;
   if (Math.abs(top - discipline.scrollTop) > 1) {
