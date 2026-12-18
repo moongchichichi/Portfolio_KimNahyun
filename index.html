@@ -459,14 +459,12 @@ body:not(.landing-view) .page-context .context-project{padding-top:28px;display:
 .landing-info .info-title{font:inherit;line-height:1.6;margin:0 0 16px}
 .landing-info address{font:inherit;margin:0}
 .landing-info address a{margin:0 0 2px}
-.landing-info .info-categories>li{position:relative;margin:0 0 6px;line-height:1.6}
-.landing-info .info-categories.has-highlight>li:not(.is-active){opacity:.4}
-.landing-info .info-categories>li.is-active>.category-label{text-decoration:underline;text-underline-offset:4px}
-.landing-info .info-categories>li.is-active::before{content:"•";position:absolute;left:-12px}
-.landing-info .info-categories{list-style:none;padding:0;margin:16px 0 0}
-.landing-info .category-label{display:block;border:0;background:none;padding:0;font:inherit;text-align:left;cursor:pointer}
-.landing-info .category-label:hover,.landing-info .category-label[aria-expanded="true"]{text-decoration:underline;text-underline-offset:4px}
-.landing-info .category-projects{list-style:none;margin:0;padding:4px 0 6px 12px}
+.landing-view{--work-label-size:calc(2 * var(--info-font-size))}
+.thumbnail-title{display:block;align-self:stretch;padding:4px 0 5px;font-size:var(--work-label-size);font-weight:500;line-height:1.15;letter-spacing:-.04em;word-break:keep-all;overflow-wrap:anywhere}
+.landing-info .info-categories{position:relative;display:flex;flex-wrap:wrap;align-items:flex-start;gap:5px;list-style:none;padding:0;margin:16px 0 0}
+.landing-info .category-label{display:block;max-width:100%;border:1px solid var(--fg);border-radius:999px;background:transparent;padding:.1em .48em .17em;font:inherit;font-size:var(--work-label-size);line-height:1.16;letter-spacing:-.04em;cursor:pointer}
+.landing-info .is-active>.category-label,.landing-info .category-label:is(:hover,:focus-visible,[aria-expanded="true"]){background:var(--fg);color:var(--bg)}
+.landing-info .category-projects{position:absolute;z-index:2;left:0;right:0;list-style:none;margin:0;padding:8px 12px;background:var(--bg);border:1px solid #888}
 .landing-info .category-projects[hidden]{display:none}
 .landing-info .category-projects li{margin:0 0 4px}
 .landing-info .category-projects a{display:block;font:inherit;line-height:1.5;text-decoration:none}
@@ -499,7 +497,7 @@ body:not(.landing-view) .page-context .context-project{padding-top:28px;display:
 .wordmark-logo{display:block;width:100%;height:auto}
 @media(max-width:1000px){
  .landing-view .site-header .wordmark,body:not(.landing-view) .site-header .wordmark{grid-column:1/-1;grid-row:1}
- .landing-view .site-header .landing-info{grid-row:2}
+ .landing-view .site-header .landing-info{grid-column:1/-1;grid-row:2}
 }
 #image-viewer,.page-context .spec{color:var(--fg)}
 button:focus-visible,a:focus-visible{outline-color:var(--fg)}
@@ -1017,7 +1015,10 @@ projects.forEach((project, index) => {
   image.loading = 'eager';
   frame.append(image);
   initializeThumbnailPreview(card, image, project);
-  card.append(frame);
+  const title = document.createElement('span');
+  title.className = 'thumbnail-title';
+  title.textContent = project.getAttribute('aria-label');
+  card.append(title, frame);
   overview.append(card);
 });
 document.querySelector('main').prepend(overview);
@@ -1041,6 +1042,7 @@ function placeThumbnails() {
   overview.style.height = Math.max(...bottoms) - gap + 'px';
 }
 placeThumbnails();
+document.fonts.ready.then(placeThumbnails);
 new ResizeObserver(placeThumbnails).observe(overview);
 window.addEventListener('resize', placeThumbnails, {passive:true});
 const backButton = document.createElement('button');
