@@ -224,7 +224,7 @@ footer{min-height:220px;padding:40px 20px;font-size:24px}footer p:nth-child(2){b
 /* Five desktop thumbnails per row, with compact spacing based on image height. */
 .landing-overview{display:none}
 .landing-view .project,.landing-view footer,.landing-view .page-context{display:none}
-.landing-view main{padding-top:max(80px,calc(var(--header-height) + 20px))}
+.landing-view main{padding-top:max(92px,calc(var(--header-height) + 32px))}
 .landing-view .landing-overview{display:block;position:relative;--work-columns:4;--work-gap:4px;margin:0 var(--text-inset) 24px}
 .project-thumbnail{display:flex;flex-direction:column;gap:0;min-height:0;min-width:0;font-size:12px;line-height:1.5}
 .thumbnail-image{flex:0 0 auto;width:100%;padding:var(--art-inset);overflow:hidden;border-radius:4px;background:#000}
@@ -459,16 +459,25 @@ body:not(.landing-view) .page-context .context-project{padding-top:28px;display:
 .landing-info .info-title{font:inherit;line-height:1.6;margin:0 0 16px}
 .landing-info address{font:inherit;margin:0}
 .landing-info address a{margin:0 0 2px}
-.landing-view{--work-label-size:calc(2 * var(--info-font-size))}
+.landing-view{--work-label-size:calc(1.8 * var(--info-font-size))}
 .thumbnail-title{display:block;align-self:stretch;padding:4px 0 5px;font-size:var(--work-label-size);font-weight:500;line-height:1.15;letter-spacing:-.04em;word-break:keep-all;overflow-wrap:anywhere}
-.landing-info .info-categories{position:relative;display:flex;flex-wrap:wrap;align-items:flex-start;gap:5px;list-style:none;padding:0;margin:16px 0 0}
-.landing-info .category-label{display:block;max-width:100%;border:1px solid var(--fg);border-radius:999px;background:transparent;padding:.1em .48em .17em;font:inherit;font-size:var(--work-label-size);line-height:1.16;letter-spacing:-.04em;cursor:pointer}
-.landing-info .is-active>.category-label,.landing-info .category-label:is(:hover,:focus-visible,[aria-expanded="true"]){background:var(--fg);color:var(--bg)}
-.landing-info .category-projects{position:absolute;z-index:2;left:0;right:0;list-style:none;margin:0;padding:8px 12px;background:var(--bg);border:1px solid #888}
-.landing-info .category-projects[hidden]{display:none}
-.landing-info .category-projects li{margin:0 0 4px}
-.landing-info .category-projects a{display:block;font:inherit;line-height:1.5;text-decoration:none}
-.landing-info .category-projects a:hover,.landing-info .category-projects a:focus-visible{text-decoration:underline;text-underline-offset:3px}
+.landing-info .info-categories{position:relative;display:flex;flex-wrap:wrap;align-items:flex-start;gap:5px;list-style:none;padding:0;margin:0}
+.landing-info .category-label{display:block;max-width:100%;border:1px solid var(--fg);border-radius:999px;background:transparent;padding:.17em .48em .10em;font:inherit;font-size:var(--work-label-size);line-height:1.16;letter-spacing:-.04em;cursor:pointer}
+.landing-info .is-active>.category-label,.landing-info .category-label[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+.work-finder{position:fixed;bottom:max(18px,env(safe-area-inset-bottom));right:var(--text-inset);width:calc((100vw - 2 * var(--text-inset) - 3 * var(--lane-gap)) * .25);padding-right:16px}
+.work-results{list-style:none;padding:0;margin:0 0 10px;max-height:36dvh;overflow:auto;font-size:calc(var(--info-font-size) * 1.35);line-height:1.55}
+.work-results:empty{display:none}
+.work-results a{display:block}
+.work-search{display:flex;align-items:center;border:1px solid var(--fg);border-radius:999px;background:var(--bg);font-size:var(--work-label-size);padding:0 .48em}
+.work-search input,.work-search button{color:inherit;background:transparent;border:0;font:inherit}
+.work-search input{width:100%;min-width:0;padding:.15em 0}
+.work-search input::placeholder{color:var(--muted)}
+.work-search button{display:grid;place-items:center;padding:.15em;cursor:pointer}
+.work-search svg{width:.95em;height:.95em}
+@media(max-width:1000px){
+ .work-finder{width:min(320px,calc(100% - 2 * var(--text-inset)));padding:0;background:var(--bg)}
+ .landing-view main{padding-bottom:70px}
+}
 @media(min-width:1001px){
  .landing-view .landing-info{position:fixed;top:22px;right:var(--text-inset);width:calc((100vw - 2 * var(--text-inset) - 3 * var(--lane-gap)) * .25);max-height:calc(100dvh - 44px);overflow:auto}
  .landing-view .landing-overview{width:calc((100% - 2 * var(--text-inset) - 3 * var(--lane-gap)) * .75 + 2 * var(--lane-gap));margin-right:0}
@@ -559,19 +568,15 @@ body:not(.landing-view) .sheet.intro:empty{display:none}
 <a href="#main" class="skip-link">작업으로 바로 이동</a>
 <header class="site-header">
  <a class="wordmark" href="#top" aria-label="포트폴리오 처음으로"><span class="wordmark-text">Portfolio</span><img class="wordmark-logo" src="images/titlelogo.png" alt="nahyunkim.ee@gmail.com · @bonenlem" width="2048" height="111" decoding="async"></a>
- <aside class="identity landing-info" aria-label="프로필과 작업 분류">
-  <p class="info-title">Kim Nahyun</p>
-  <address><a href="mailto:nahyunkim.ee@gmail.com">nahyunkim.ee@gmail.com</a><a href="https://www.instagram.com/bonenlem/" target="_blank" rel="noopener noreferrer">@bonenlem</a></address>
-  <ul class="info-categories" aria-label="작업 분류">
-   <li>레터링</li>
-   <li>브랜딩</li>
-   <li>패키지디자인</li>
-   <li>북디자인</li>
-   <li>웹디자인</li>
-   <li>조판 디자인</li>
-   <li>공간디자인</li>
-   <li>서체디자인</li>
-  </ul>
+ <aside class="identity landing-info" aria-label="작품 분류와 검색">
+  <ul class="info-categories" aria-label="작품 분류"></ul>
+  <div class="work-finder">
+   <ul class="work-results" id="work-results" aria-label="작품 목록" aria-live="polite"></ul>
+   <form class="work-search" role="search">
+    <input type="search" aria-label="작품명 또는 분류 검색" placeholder="Search:" autocomplete="off" aria-controls="work-results">
+    <button type="submit" aria-label="작품 검색"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 7"/></svg></button>
+   </form>
+  </div>
  </aside>
  
 </header>
@@ -873,53 +878,69 @@ const projects = [
 const projectCategories = new Map(projects.map(project => [project,
   [...new Set([...project.querySelectorAll('.metadata dt')]
     .filter(label => label.textContent.trim() === '유형')
-    .flatMap(label => label.nextElementSibling.textContent.split(',').map(type => type.trim()).filter(Boolean)))]
+    .flatMap(label => label.nextElementSibling.textContent.split(',').map(type => /^패키지(?:\s*디자인)?$/.test(type.trim()) ? '패키지 디자인' : type.trim()).filter(Boolean)))]
 ]));
 const categoryList = document.querySelector('.info-categories');
-const categoryItems = [...new Set([...projectCategories.values()].flat())].map((category, index) => {
+const results = document.querySelector('.work-results');
+const searchForm = document.querySelector('.work-search');
+const searchInput = searchForm.querySelector('input');
+let selectedCategory = '';
+const normalizeQuery = text => text.toLowerCase().replace(/\s+/g, '');
+function renderWorkResults() {
+  const query = normalizeQuery(searchInput.value);
+  categoryItems.forEach(item => item.firstChild.setAttribute('aria-pressed', String(item.dataset.category === selectedCategory)));
+  results.replaceChildren();
+  if (!query && !selectedCategory) return;
+  for (const project of projects) {
+    const categories = projectCategories.get(project);
+    const title = project.getAttribute('aria-label');
+    if (selectedCategory && !categories.includes(selectedCategory)) continue;
+    if (query && ![title, project.dataset.type, ...categories].some(text => normalizeQuery(text || '').includes(query))) continue;
+    const item = document.createElement('li');
+    const link = document.createElement('a');
+    link.href = '#' + project.id;
+    link.textContent = title;
+    item.append(link);
+    results.append(item);
+  }
+  if (!results.children.length) {
+    const item = document.createElement('li');
+    item.textContent = '검색 결과가 없습니다.';
+    results.append(item);
+  }
+}
+const categoryItems = [...new Set([...projectCategories.values()].flat())].map(category => {
   const item = document.createElement('li');
   item.dataset.category = category;
   const label = document.createElement('button');
   label.className = 'category-label';
   label.type = 'button';
   label.textContent = category;
-  const workList = document.createElement('ul');
-  workList.className = 'category-projects';
-  workList.id = `category-projects-${index}`;
-  workList.hidden = true;
-  label.setAttribute('aria-controls', workList.id);
-  label.setAttribute('aria-expanded', 'false');
-  projects.filter(project => projectCategories.get(project).includes(category)).forEach(project => {
-    const workItem = document.createElement('li');
-    const link = document.createElement('a');
-    link.href = `#${project.id}`;
-    link.textContent = project.getAttribute('aria-label');
-    workItem.append(link);
-    workList.append(workItem);
+  label.setAttribute('aria-controls', results.id);
+  label.setAttribute('aria-pressed', 'false');
+  label.addEventListener('click', () => {
+    selectedCategory = selectedCategory === category ? '' : category;
+    searchInput.value = '';
+    renderWorkResults();
   });
-  function setExpanded(expanded) {
-    workList.hidden = !expanded;
-    label.setAttribute('aria-expanded', String(expanded));
-  }
-  item.addEventListener('mouseenter', () => setExpanded(true));
-  item.addEventListener('mouseleave', () => {
-    if (!item.contains(document.activeElement)) setExpanded(false);
-  });
-  item.addEventListener('focusin', event => {
-    if (event.target.matches(':focus-visible')) setExpanded(true);
-  });
-  item.addEventListener('focusout', event => {
-    if (!item.contains(event.relatedTarget)) setExpanded(false);
-  });
-  label.addEventListener('click', () => setExpanded(workList.hidden));
-  item.addEventListener('keydown', event => {
-    if (event.key === 'Escape') { label.focus(); setExpanded(false); }
-  });
-  window.addEventListener('hashchange', () => setExpanded(false));
-  item.append(label, workList);
+  item.append(label);
   return item;
 });
 categoryList.replaceChildren(...categoryItems);
+searchInput.addEventListener('input', () => {
+  selectedCategory = '';
+  renderWorkResults();
+});
+searchForm.addEventListener('submit', event => {
+  event.preventDefault();
+  searchInput.focus();
+  renderWorkResults();
+});
+window.addEventListener('hashchange', () => {
+  selectedCategory = '';
+  searchInput.value = '';
+  renderWorkResults();
+});
 let hoveredProject = null;
 let focusedProject = null;
 function updateCategoryHighlight() {
@@ -1037,9 +1058,9 @@ function placeThumbnails() {
     const shortest = bottoms.indexOf(Math.min(...bottoms));
     card.style.left = shortest * (cardWidth + gap) + 'px';
     card.style.top = bottoms[shortest] + 'px';
-    bottoms[shortest] += heights[index] + gap;
+    bottoms[shortest] += heights[index] + gap + 4;
   });
-  overview.style.height = Math.max(...bottoms) - gap + 'px';
+  overview.style.height = Math.max(...bottoms) - gap - 4 + 'px';
 }
 placeThumbnails();
 document.fonts.ready.then(placeThumbnails);
