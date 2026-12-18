@@ -4,7 +4,6 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark"><meta name="description" content="김나현의 그래픽 디자인 포트폴리오. 한글 세로쓰기, 한국의 옛 문장부호 아카이브, 에디션, 종이나라 리브랜딩, 네이버 시리즈 명문장 레터링.">
 <title>Kim Nahyun — Portfolio</title>
-<link rel="preload" as="image" href="images/web/contact-card-centered.jpg">
 <style>@font-face{font-family:Portfolio Sans;src:local('Pretendard Medium'),local('Pretendard-Medium');font-weight:500;font-display:swap}
 :root{--bg:#000;--fg:#fff;--muted:#999;--header-height:196px;--gutter:2.93vw;color-scheme:dark;font-family:'Portfolio Sans',Pretendard,'Apple SD Gothic Neo','Noto Sans KR',Arial,sans-serif;font-weight:500;background:var(--bg);color:var(--fg)}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:var(--header-height)}body{margin:0;background:var(--bg)}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}a:hover{text-decoration:underline;text-underline-offset:.18em}button,a{-webkit-tap-highlight-color:transparent}button:focus-visible,a:focus-visible{outline:1px solid white;outline-offset:5px}p,h2,figure,dl,dd{margin:0}button{border:0;border-radius:0}::selection{background:white;color:black}
@@ -295,10 +294,12 @@ body:not(.landing-view) .project{padding-bottom:calc(64px + env(safe-area-inset-
 }
 
 /* Match the visible book width, excluding the spreads' black surroundings. */
+#edition .sheet .image-rail .media[data-image="edition-cover"]{width:100%;align-self:center}
 #edition .sheet.intro{min-height:0;margin-bottom:32px;padding:0}
 @media(max-width:1000px){
  #edition .sheet.gallery{grid-template-columns:minmax(0,1fr)}
  #edition .sheet .image-rail .media{grid-column:1!important}
+ #edition .sheet .image-rail .media[data-image="edition-cover"]{justify-self:center}
 }
 
 /* Use the same gutters for the archive and the paired product galleries. */
@@ -396,6 +397,7 @@ img[src$="/poster_mockup.png"]{filter:url(#archive-black-point)}
 .sheet .paired-image-group img{width:100%;height:auto;object-fit:contain}
 #hangeul .paired-image-group{gap:12px}
 :is(#morning-juice,#posterr) .paired-image-group,#jongienara .product-films .paired-image-group{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--media-gap)}
+#edition .paired-image-group>.media[data-image="edition-cover"]{width:100%;justify-self:center}
 @media(max-width:1000px){
  .sheet .paired-image-group{grid-column:1/-1;gap:12px}
  #hangeul .paired-image-group{gap:10px}
@@ -441,7 +443,7 @@ body:not(.landing-view) .page-context .context-project{padding-top:28px;display:
 .description .copy-en{padding-top:0;border-top:0;color:inherit;opacity:1;font-size:inherit;font-weight:inherit;line-height:inherit;letter-spacing:inherit}
 
 /* Stack full-width artwork in a single column. */
-#edition .paired-image-group,#naver-series .paired-image-group,#nori .paired-image-group,#lettering-postcard .paired-image-group{grid-template-columns:minmax(0,1fr)}
+#naver-series .paired-image-group,#nori .paired-image-group,#lettering-postcard .paired-image-group{grid-template-columns:minmax(0,1fr)}
 #jongienara .paired-image-group>.media[data-image="jongienara-collection"]{grid-column:1/-1;margin-top:24px}
 /* Start the nori gallery flush with its content area's top edge. */
 #nori .sheet.gallery{margin-top:0;padding-top:0}
@@ -471,12 +473,6 @@ body:not(.landing-view) .page-context .context-project{padding-top:28px;display:
 .landing-info .info-categories{list-style:none;padding:0;margin:16px 0 0}
 .landing-info .category-label{display:block;border:0;background:none;padding:0;font:inherit;text-align:left;cursor:pointer}
 .landing-info .category-label:hover,.landing-info .category-label[aria-expanded="true"]{text-decoration:underline;text-underline-offset:4px}
-.works-filtered .category-label:not([aria-current]){opacity:.65}
-.landing-info .category-label[aria-current]{position:relative;padding-inline-start:1.1em;font-weight:700}
-.landing-info .category-label[aria-current]::before{
-  content:"";position:absolute;left:0;top:50%;transform:translateY(-50%);
-  width:.55em;height:.55em;border-radius:50%;background:currentColor;
-}
 .landing-info .category-projects{list-style:none;margin:0;padding:4px 0 6px 12px}
 .landing-info .category-projects[hidden]{display:none}
 .landing-info .category-projects li{margin:0 0 4px}
@@ -558,105 +554,6 @@ body:not(.landing-view) .sheet.intro:empty{display:none}
 #morning-juice .book-film video{aspect-ratio:8/7}
 .project .film-toggle video::-webkit-media-controls{display:none!important}
 .project .film-toggle video::-webkit-media-controls-start-playback-button{display:none!important}
-
-.landing-view.works-filtered .card-cover,.project-thumbnail[hidden]{display:none}
-.work-caption{display:none}
-.works-filtered .work-caption{display:block;align-self:start;font-size:14px}
-.card-cover{display:none}
-.landing-view .card-cover{
-  position:relative;display:block;height:100vh;height:100svh;overflow:hidden;
-  background:radial-gradient(ellipse at 82% 22%,#f8fbff,#d7e1ea 55%,#b7c3cf);
-}
-.card-stage{
-  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);perspective:2200px;
-  width:min(clamp(62vw,calc(52vw + 20svh),78vw),108svh);aspect-ratio:778/441;
-}
-.card-shot{position:absolute;inset:0;container-type:size;transform-origin:center}
-/* Keep the photographed 778 × 441 face registered to the HTML card.
-   On panoramic screens only the scenery to its left and right expands. */
-.card-photo{
-  position:absolute;left:51.03%;top:50.34%;transform:translate(-50%,-50%);
-  width:197.43cqw;height:232.2cqh;
-  background:url(images/web/contact-card-centered.jpg) center / 100% 100% no-repeat;
-  filter:grayscale(1) brightness(.84) contrast(1.54) sepia(.18) hue-rotate(168deg) saturate(.85);pointer-events:none;
-}
-.card-shot::before{
-  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
-  mix-blend-mode:overlay;box-shadow:10cqw -8cqw 18cqw 9cqw rgb(244 250 255 / .96);
-}
-@media(min-aspect-ratio:2/1){
-  .card-stage{width:min(calc(38svh + 35vw),125svh)}
-  .card-photo{
-    width:max(104vw,197.43cqw);background:none;
-    border-image:url(images/web/contact-card-centered.jpg) 0 387 0 371 fill /
-      0 calc(50% - 48.97cqw) 0 calc(50% - 51.03cqw) stretch;
-  }
-}
-@media(max-aspect-ratio:6/5){
-  .card-photo{mask-image:linear-gradient(to bottom,transparent,#000 15%,#000 86%,transparent)}
-}
-.name-card{
-  position:absolute;inset:0;container-type:inline-size;min-width:0;color:#201e1d;color-scheme:light;
-  mix-blend-mode:multiply;opacity:.91;filter:blur(clamp(.1px,.025cqw,.32px));
-  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128'%3E%3Cfilter id='ink' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.63' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .62 0 0 0 .59'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23ink)'/%3E%3C/svg%3E");
-  mask-size:128px 128px;
-  font-family:'Baskerville','Times New Roman','AppleMyungjo','Batang',serif;font-weight:400;
-}
-.name-card__name{
-  position:absolute;top:4.8%;left:45%;margin:0;font-size:3.25cqw;line-height:1.2;font-weight:400;
-}
-.name-card__name span{display:block;margin-top:.42em;font-size:.78em;letter-spacing:0}
-.name-card__role{
-  --field-row:1.18em;position:absolute;left:3.2%;top:3.4%;display:flex;align-items:center;gap:.26em;
-  font-size:3.25cqw;line-height:1.18;white-space:nowrap;
-}
-.name-card__slot{position:relative}
-.name-card__measure{visibility:hidden;display:block;height:var(--field-row)}
-.name-card__discipline{
-  position:absolute;inset:0;overflow-x:hidden;overflow-y:auto;overflow-anchor:none;
-  overscroll-behavior-y:contain;scrollbar-width:none;touch-action:pan-y;
-}
-.name-card__discipline::-webkit-scrollbar{display:none}
-.name-card__discipline a{display:block;height:var(--field-row);color:inherit;text-decoration:none}
-@media(hover:hover){.name-card__discipline a:hover span{text-decoration:underline;text-underline-offset:.12em}}
-.name-card__contact{
-  position:absolute;left:28.6%;right:2%;bottom:8.5%;margin:0;font-size:3.25cqw;
-  line-height:1.33;font-style:normal;
-}
-.name-card__contact dl>div{display:grid;grid-template-columns:16.4cqw auto;align-items:baseline}
-.name-card__contact dt{font-size:.67em}
-.name-card__contact dd{margin:0;white-space:nowrap}
-.name-card__contact a:focus-visible,.name-card__discipline:focus-visible{outline:2px solid currentColor;outline-offset:3px}
-.cover-contact{
-  position:absolute;top:max(22px,env(safe-area-inset-top));left:var(--text-inset);width:min(60%,384px);
-  display:grid;grid-template-columns:58% 27% 15%;margin:0;
-}
-.cover-contact img{display:block;grid-column:1/-1;grid-row:1;width:100%;height:auto;filter:invert(1);pointer-events:none}
-.cover-contact a{grid-row:1;min-height:24px}
-.cover-contact a:first-of-type{grid-column:1}
-.cover-contact a:last-of-type{grid-column:3}
-.cover-contact a:focus-visible{outline-color:#25292e}
-@media(max-width:760px){.cover-contact{top:max(16px,env(safe-area-inset-top))}}
-.card-cover__work{
-  position:absolute;bottom:1.8svh;right:2.2vw;padding:4px 0;color:#20201f;font-size:13px;line-height:1.3;
-}
-.card-cover__work span{margin-inline-start:.55em}
-.landing-view .site-header{position:sticky;top:0}
-.landing-view main{padding-top:16px}
-.landing-view .site-header .wordmark{transform:translateY(min(0px,calc(100svh + var(--masthead-scroll-offset,0px))))}
-@media(min-width:1001px){.landing-view .landing-info{position:absolute}}
-@media(max-width:1000px){
-  .landing-view .site-header{position:relative}
-  .landing-view .site-header .wordmark{transform:none}
-}
-@media(max-width:640px){.card-cover__work{right:4vw}}
-@media(any-hover:hover) and (any-pointer:fine) and (prefers-reduced-motion:no-preference){
-  .card-shot{
-    transform:rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));
-    transition:transform 260ms cubic-bezier(.2,.75,.3,1);
-  }
-  .card-cover:hover .card-shot{transition-duration:110ms}
-}
 </style>
 </head>
 <body id="top">
@@ -673,48 +570,6 @@ body:not(.landing-view) .sheet.intro:empty{display:none}
  </defs>
 </svg>
 <a href="#main" class="skip-link">작업으로 바로 이동</a>
-<section class="card-cover" aria-label="김나현 디자이너 명함">
- <div class="card-stage">
-  <div class="card-shot">
-   <div class="card-photo" aria-hidden="true"></div>
-  <div class="name-card">
-   <h1 class="name-card__name">김나현<span lang="en">Kim Nahyun</span></h1>
-   <div class="name-card__role" lang="en">
-    <div class="name-card__slot">
-    <span class="name-card__measure" aria-hidden="true">Graphic</span>
-    <div class="name-card__discipline" role="group" tabindex="0" aria-label="디자인 분야. 위아래로 넘기고 선택하면 해당 작업을 볼 수 있습니다.">
-     <a href="#main" tabindex="-1"><span>Graphic</span></a>
-     <a href="#works-lettering" data-types="레터링" tabindex="-1"><span>Lettering</span></a>
-     <a href="#works-brand" data-types="브랜딩" tabindex="-1"><span>Brand</span></a>
-     <a href="#works-package" data-types="패키지|패키지디자인" tabindex="-1"><span>Packaging</span></a>
-     <a href="#works-book" data-types="북디자인" tabindex="-1"><span>Book</span></a>
-     <a href="#works-poster" data-types="포스터 디자인" tabindex="-1"><span>Poster</span></a>
-     <a href="#works-goods" data-types="굿즈디자인" tabindex="-1"><span>Merchandise</span></a>
-     <a href="#works-web" data-types="웹디자인" tabindex="-1"><span>Web</span></a>
-     <a href="#works-typesetting" data-types="조판 디자인" tabindex="-1"><span>Editorial</span></a>
-     <a href="#works-space" data-types="공간디자인" tabindex="-1"><span>Spatial</span></a>
-     <a href="#works-typeface" data-types="서체디자인" tabindex="-1"><span>Type</span></a>
-    </div>
-    </div>
-    <span>Designer</span>
-   </div>
-   <address class="name-card__contact" lang="en">
-    <dl>
-     <div><dt>EMAIL</dt><dd><a href="mailto:nahyunkim.ee@gmail.com">nahyunkim.ee@gmail.com</a></dd></div>
-     <div><dt>INSTA</dt><dd><a href="https://www.instagram.com/bonenlem/" target="_blank" rel="noopener noreferrer">@bonenlem</a></dd></div>
-     <div><dt>PHONE</dt><dd><a href="tel:01095537990">010-9553-7990</a></dd></div>
-    </dl>
-   </address>
-  </div>
-  </div>
- </div>
- <address class="cover-contact" aria-label="김나현 연락처">
-  <img src="images/titlelogo.png" alt="" width="2048" height="111">
-  <a href="mailto:nahyunkim.ee@gmail.com" aria-label="이메일 nahyunkim.ee@gmail.com"></a>
-  <a href="https://www.instagram.com/bonenlem/" aria-label="인스타그램 @bonenlem" target="_blank" rel="noopener noreferrer"></a>
- </address>
- <a class="card-cover__work" href="#main">작업 보기<span aria-hidden="true">↓</span></a>
-</section>
 <header class="site-header">
  <a class="wordmark" href="#top" aria-label="포트폴리오 처음으로"><span class="wordmark-text">Portfolio</span><img class="wordmark-logo" src="images/titlelogo.png" alt="nahyunkim.ee@gmail.com · @bonenlem" width="2048" height="111" decoding="async"></a>
  <aside class="identity landing-info" aria-label="프로필과 작업 분류">
@@ -801,7 +656,9 @@ body:not(.landing-view) .sheet.intro:empty{display:none}
 </section>
 <section id="edition" class="project" data-type="Editorial" aria-label="에디션(Edit: tion)">
 <div class="sheet intro" aria-label="에디션 소개"><div class="at date" style="--x:2.92857%;--y:5.07614%;--w:35.71429%;">2026.02.01–2026.09.23</div><div class="at project-title" style="--x:51.00000%;--y:5.07614%;--w:44.28571%;"><span>(3)</span><h2>에디션(Edit: tion)</h2></div><div class="at metadata" style="--x:2.92857%;--y:50.76142%;--w:47.85714%;"><dl><div><dt>장소</dt><dd>홍익대학교 홍문관 777</dd></div><div><dt>기간</dt><dd>2026.08.31 – 2026.09.04</dd></div><div><dt>주최</dt><dd><img class="sponsor-marks" src="images/web/logo-dark-transparent.png" alt="한글꼴연구회 × 프로토"></dd></div><div><dt>기획</dt><dd>김나현 / 김다현</dd></div><div><dt>유형</dt><dd>북디자인, 웹디자인</dd></div></dl></div><div class="at description" style="--x:59.50000%;--y:13.95939%;--w:36.42857%;"><div class="copy-ko" lang="ko"><p>하나의 원본은 물질과 가상, 서로 다른 매체를 거치며 끊임없이 편집된다. 진과 웹으로 갈라진 두 편집본을 오가며, 우리가 마주하는 것이 과연 온전한 원본인지 질문한다.</p>
-<p>신문, 일기, 지도 같은 매체의 물성을 바탕으로 삭제, 크롭, 확대, 반복, 재배열을 주요 그래픽 모티프로 사용했다. 진과 웹은 같은 주제와 유사한 편집 방식을 공유하지만, 각 매체의 관점에 따라 서로 다른 결과를 만든다. 같은 원본도 무엇을 선택하고 강조하느냐에 따라 전혀 다르게 해석되고 편집될 수 있다.</p></div><div class="copy-en" lang="en"><p>An original is continually edited as it moves between physical and digital media. Moving between its two edited forms—a zine and a website—we question whether what we encounter can ever be the original in its entirety.</p><p>Drawing on the material qualities of newspapers, diaries, and maps, the project uses deletion, cropping, enlargement, repetition, and rearrangement as its main graphic motifs. The zine and website share a subject and similar editing methods, yet each medium produces a different outcome. The same source can be interpreted and edited in entirely different ways depending on what is selected and emphasized.</p></div></div></div><div class="sheet gallery" aria-label="에디션 챕터 1 내지"><div class="at chapter-list" style="--x:2.92857%;--y:5.07614%;--w:45.71429%;"><dl><div><dt>챕터1</dt><dd>‘홈런 공장장’ 대신 짠물 마스크 필요하다</dd></div><div><dt>챕터2</dt><dd>Antifreeze</dd></div><div><dt>챕터3</dt><dd>[네이버지도] 홍익대 부근 3km</dd></div><div><dt>챕터4</dt><dd>2015년 11월 17일 김나현 일기</dd></div></dl></div><div class="at spec" style="--x:74.85714%;--y:5.07614%;--w:22.85714%;"><dl><div><dt>종이</dt><dd>표지&nbsp; 인스퍼M러프EU 160g<br>내지&nbsp; 프런티어터프 80g</dd></div><div><dt>인쇄</dt><dd>인디고 인쇄</dd></div><div><dt>제본</dt><dd>무선 제본</dd></div><div><dt>서체</dt><dd>Onul 삼화명조</dd></div></dl></div><div class="at label" style="--x:31.00000%;--y:21.82741%;--w:17.85714%;">챕터1</div><figure class="at media" style="--x:31.00000%;--y:25.50761%;--w:19.78571%;--h:29.31472%;" data-image="edition-spread-01">
+<p>신문, 일기, 지도 같은 매체의 물성을 바탕으로 삭제, 크롭, 확대, 반복, 재배열을 주요 그래픽 모티프로 사용했다. 진과 웹은 같은 주제와 유사한 편집 방식을 공유하지만, 각 매체의 관점에 따라 서로 다른 결과를 만든다. 같은 원본도 무엇을 선택하고 강조하느냐에 따라 전혀 다르게 해석되고 편집될 수 있다.</p></div><div class="copy-en" lang="en"><p>An original is continually edited as it moves between physical and digital media. Moving between its two edited forms—a zine and a website—we question whether what we encounter can ever be the original in its entirety.</p><p>Drawing on the material qualities of newspapers, diaries, and maps, the project uses deletion, cropping, enlargement, repetition, and rearrangement as its main graphic motifs. The zine and website share a subject and similar editing methods, yet each medium produces a different outcome. The same source can be interpreted and edited in entirely different ways depending on what is selected and emphasized.</p></div></div></div><div class="sheet gallery" aria-label="에디션 표지와 내지"><div class="at chapter-list" style="--x:2.92857%;--y:5.07614%;--w:45.71429%;"><dl><div><dt>챕터1</dt><dd>‘홈런 공장장’ 대신 짠물 마스크 필요하다</dd></div><div><dt>챕터2</dt><dd>Antifreeze</dd></div><div><dt>챕터3</dt><dd>[네이버지도] 홍익대 부근 3km</dd></div><div><dt>챕터4</dt><dd>2015년 11월 17일 김나현 일기</dd></div></dl></div><div class="at spec" style="--x:74.85714%;--y:5.07614%;--w:22.85714%;"><dl><div><dt>종이</dt><dd>표지&nbsp; 인스퍼M러프EU 160g<br>내지&nbsp; 프런티어터프 80g</dd></div><div><dt>인쇄</dt><dd>인디고 인쇄</dd></div><div><dt>제본</dt><dd>무선 제본</dd></div><div><dt>서체</dt><dd>Onul 삼화명조</dd></div></dl></div><div class="at label" style="--x:11.35714%;--y:21.82741%;--w:17.85714%;">표지</div><div class="at label" style="--x:31.00000%;--y:21.82741%;--w:17.85714%;">챕터1</div><figure class="at media" style="--x:11.28571%;--y:25.12690%;--w:12.50000%;--h:34.64467%;" data-image="edition-cover">
+ <button class="image-button" type="button" aria-label="에디션 표지 크게 보기"><img src="images/edition-cover.png" alt="에디션 표지" loading="lazy" decoding="async" width="428" height="669"></button>
+</figure><figure class="at media" style="--x:31.00000%;--y:25.50761%;--w:19.78571%;--h:29.31472%;" data-image="edition-spread-01">
  <button class="image-button" type="button" aria-label="에디션 챕터1 펼침면 1 크게 보기"><img src="images/edition-spread-01.png" alt="에디션 챕터1 펼침면 1" loading="lazy" decoding="async" width="4962" height="3507"></button>
 </figure><figure class="at media" style="--x:31.00000%;--y:57.48731%;--w:19.78571%;--h:29.31472%;" data-image="edition-spread-02">
  <button class="image-button" type="button" aria-label="에디션 챕터1 펼침면 2 크게 보기"><img src="images/edition-spread-02.png" alt="에디션 챕터1 펼침면 2" loading="lazy" decoding="async" width="4962" height="3507"></button>
@@ -840,16 +697,7 @@ body:not(.landing-view) .sheet.intro:empty{display:none}
    </figure>
   </div>
  </div>
-<div class="sheet intro" aria-label="종이나라 리브랜딩 소개"><div class="at date" style="--x:2.92857%;--y:5.07614%;--w:35.71429%;">2026.07.01–2026.09.04</div><div class="at project-title" style="--x:51.00000%;--y:5.07614%;--w:44.28571%;"><span>(4)</span><h2>종이나라 리브랜딩 프로젝트</h2></div><div class="at metadata" style="--x:2.92857%;--y:50.76142%;--w:50.71429%;"><dl><div><dt>장소</dt><dd>홍익대학교 홍문관 777</dd></div><div><dt>기간</dt><dd>2026.08.31 – 2026.09.04</dd></div><div><dt>주최</dt><dd>홍익대학교 시각디자인과 소모임 축제기간</dd></div><div><dt>기획</dt><dd>김나현</dd></div><div><dt>유형</dt><dd>브랜딩, 패키지디자인, 북디자인, 웹디자인</dd></div></dl></div><div class="at description" style="--x:59.50000%;--y:50.76142%;--w:36.42857%;">
-   <div class="copy-ko" lang="ko">
-    <p>색종이의 모서리를 한 번 접으면 뒷면의 색이 드러나며 두 색이 나란히 놓입니다. 어린 시절 종이접기를 하며 익숙해진 이 색의 짝에서 종이나라의 브랜드 컬러를 찾았습니다.</p>
-    <p>실제 양면 색종이에서 몇 가지 배색을 골라, 앞뒷면의 짝을 그대로 살려 그래픽 모티프에 적용했습니다. 전시에서 관람객들은 기존 로고나 별도의 설명 없이도 색 조합을 보고 자연스럽게 색종이를 떠올렸습니다.</p>
-   </div>
-   <div class="copy-en" lang="en">
-    <p>Fold one corner of a sheet of origami paper and the color on the reverse appears alongside the color on the front. Those pairs, familiar from folding paper as a child, became the starting point for Jongienara’s brand palette.</p>
-    <p>I chose several pairs from sheets of double-sided origami paper and kept the colors together in the graphic motifs. At the exhibition, the combinations reminded visitors of origami paper without the original logo or any explanation.</p>
-   </div>
-  </div></div><div class="sheet gallery" aria-label="종이나라 브랜드북과 명함"><div class="at brand-list" style="--x:2.92857%;--y:5.07614%;--w:39.28571%;"><dl><div><dt>브랜드북: 종이접기</dt><dd>190 × 295mm</dd></div><div><dt>브랜드 명함</dt><dd>90 × 50mm</dd></div></dl></div><div class="at spec" style="--x:74.85714%;--y:5.07614%;--w:22.85714%;"><dl><div><dt>종이</dt><dd>표지&nbsp; 인스퍼M러프EU 160g<br>내지&nbsp; 프런티어터프 80g</dd></div><div><dt>인쇄</dt><dd>인디고 인쇄</dd></div><div><dt>제본</dt><dd>무선 제본</dd></div><div><dt>서체</dt><dd>Onul 삼화명조</dd></div></dl></div><figure class="at media" style="--x:6.07143%;--y:26.26904%;--w:29.85714%;--h:63.95939%;" data-image="jongienara-business-cards">
+<div class="sheet intro" aria-label="종이나라 리브랜딩 소개"><div class="at date" style="--x:2.92857%;--y:5.07614%;--w:35.71429%;">2026.07.01–2026.09.04</div><div class="at project-title" style="--x:51.00000%;--y:5.07614%;--w:44.28571%;"><span>(4)</span><h2>종이나라 리브랜딩 프로젝트</h2></div><div class="at metadata" style="--x:2.92857%;--y:50.76142%;--w:50.71429%;"><dl><div><dt>장소</dt><dd>홍익대학교 홍문관 777</dd></div><div><dt>기간</dt><dd>2026.08.31 – 2026.09.04</dd></div><div><dt>주최</dt><dd>홍익대학교 시각디자인과 소모임 축제기간</dd></div><div><dt>기획</dt><dd>김나현</dd></div><div><dt>유형</dt><dd>브랜딩, 패키지디자인, 북디자인, 웹디자인</dd></div></dl></div><div class="at description" style="--x:59.50000%;--y:50.76142%;--w:36.42857%;"><div class="copy-ko" lang="ko"><p>2030 세대가 어린 시절의 추억을 떠올리며 종이접기를 할 수 있는 책을 만들었다. 종이 넥타이와 종이배 등 시그니처 종이접기 방법과 브랜드 이야기를 함께 담았다.</p></div><div class="copy-en" lang="en"><p>This book invites people in their twenties and thirties to rediscover paper folding through childhood memories. It introduces familiar activities such as folding paper neckties and boats, alongside the story of the brand.</p></div></div></div><div class="sheet gallery" aria-label="종이나라 브랜드북과 명함"><div class="at brand-list" style="--x:2.92857%;--y:5.07614%;--w:39.28571%;"><dl><div><dt>브랜드북: 종이접기</dt><dd>190 × 295mm</dd></div><div><dt>브랜드 명함</dt><dd>90 × 50mm</dd></div></dl></div><div class="at spec" style="--x:74.85714%;--y:5.07614%;--w:22.85714%;"><dl><div><dt>종이</dt><dd>표지&nbsp; 인스퍼M러프EU 160g<br>내지&nbsp; 프런티어터프 80g</dd></div><div><dt>인쇄</dt><dd>인디고 인쇄</dd></div><div><dt>제본</dt><dd>무선 제본</dd></div><div><dt>서체</dt><dd>Onul 삼화명조</dd></div></dl></div><figure class="at media" style="--x:6.07143%;--y:26.26904%;--w:29.85714%;--h:63.95939%;" data-image="jongienara-business-cards">
  <button class="image-button" type="button" aria-label="종이나라 명함 앞면과 뒷면 크게 보기"><img src="images/jongienara-business-cards.png" alt="종이나라 명함 앞면과 뒷면" loading="lazy" decoding="async" width="4880" height="6200"></button>
 </figure><figure class="at media" style="--x:39.57143%;--y:24.74619%;--w:25.78571%;--h:64.08629%;" data-image="jongienara-book-front">
  <button class="image-button" type="button" aria-label="종이나라 브랜드북 앞면 크게 보기"><img src="images/jongienara-book-front.png" alt="종이나라 브랜드북 앞면" loading="lazy" decoding="async" width="4000" height="4962"></button>
@@ -862,9 +710,6 @@ body:not(.landing-view) .sheet.intro:empty{display:none}
   <div class="at description"><div class="copy-ko" lang="ko">
    <p>네이버 시리즈 웹툰 [울어봐, 빌어도 좋고]의 명대사 41자와 캠페인 제목을 레터링했다. 작품 특유의 어둡고 극적인 분위기를 표현하기 위해 획 대비가 강한 세리프체와 자유로운 손글씨의 상반된 조형적 특성을 활용했다. 두 서체의 강렬한 대비로 시각적 긴장감을 형성하고, 문장에 담긴 감정선을 효과적으로 드러내고자 했다.</p>
    <p>또한 옥외광고의 매체 특성과 노출 환경을 고려해 가독성과 조형적 균형을 최우선으로 삼았다. 원거리와 축소된 화면에서도 안정적으로 읽히도록 자간과 글자의 비례, 시각적 무게 중심을 세밀하게 조율했다.</p>
-  </div><div class="copy-en" lang="en">
-   <p>I drew the campaign title and 41 Korean characters from a line of dialogue in the Naver Series webtoon Cry, or Better Yet, Beg. To capture the dark, dramatic mood of the story, I paired high-contrast serifs with loose handwriting. The tension between the two gives the emotion in the words a visible form.</p>
-   <p>The lettering had to read from a distance on outdoor displays and hold together at smaller sizes. I adjusted the spacing, proportions and visual weight of each character with both settings in mind.</p>
   </div></div>
   <div class="at metadata"><dl><div><dt>유형</dt><dd>레터링</dd></div></dl></div>
   <figure class="at media" data-image="naver-series-lettering">
@@ -874,10 +719,6 @@ body:not(.landing-view) .sheet.intro:empty{display:none}
 </section>
 <section id="the-sense-of-music" class="project" data-type="Editorial" data-year="2025" aria-label="the sense of music">
  <div class="sheet gallery" aria-label="the sense of music">
-  <div class="at description">
-   <div class="copy-ko" lang="ko"><p>〈the sense of music〉은 음악을 귀 이외의 감각으로도 경험할 수 있을지 탐색하는 책이다. 어두운 표지에 제목을 세 줄로 나누고 단어 사이를 넓게 비웠다. 책을 펼치면 연녹색 이미지와 짧은 글 덩어리가 여백을 사이에 두고 마주한다. 한 덩어리에서 다음 덩어리로 시선을 옮기는 간격이 읽는 박자가 된다.</p></div>
-   <div class="copy-en" lang="en"><p>The Sense of Music explores how we might experience music through senses other than hearing. On the dark cover, the title is spread over three widely spaced lines. Inside, pale green images face short blocks of text across open space. The distance the eye travels from one block to the next sets the pace of reading.</p></div>
-  </div>
   <div class="at metadata"><dl><div><dt>기간</dt><dd>2025</dd></div><div><dt>유형</dt><dd>북디자인, 굿즈디자인</dd></div></dl></div>
   <figure class="at media" data-image="senseofmusic-cover">
    <button class="image-button" type="button" aria-label="the sense of music 표지 크게 보기"><img src="images/web/senseofmusic-upright.png" alt="the sense of music 표지" loading="lazy" decoding="async" width="1413" height="2000"></button>
@@ -919,10 +760,6 @@ body:not(.landing-view) .sheet.intro:empty{display:none}
 </section>
 <section id="nori" class="project" data-type="Typeface" data-cover="nori-wordmark" aria-label="놀이 (nori)">
  <div class="sheet gallery" aria-label="놀이 (nori)">
-  <div class="at description">
-   <div class="copy-ko" lang="ko"><p>〈놀이〉는 반듯하게 선 획과 둥글게 맺히는 획 끝의 대비를 살린 한글 서체다. ‘놀’에서는 리을이 좌우로 접히며 아래로 길게 뻗고, ‘이’에서는 둥근 이응과 곧은 세로획이 나란히 선다. 두 글자의 높낮이 차이가 이름에 작은 움직임을 만든다.</p></div>
-   <div class="copy-en" lang="en"><p>Nori is a Hangul typeface that pairs straight strokes with rounded terminals. In 놀, the final consonant zigzags down below the rest of the letter. In 이, an oval sits beside a single upright stroke. Their uneven silhouettes give the name Nori, meaning “play,” a bounce of its own.</p></div>
-  </div>
   <div class="at metadata"><dl><div><dt>유형</dt><dd>서체디자인</dd></div></dl></div>
   <figure class="at media" data-image="nori-wordmark">
    <button class="image-button" type="button" aria-label="놀이 서체 제목 크게 보기"><img src="images/nori_2.png" alt="놀이 서체 제목" loading="lazy" decoding="async" width="4000" height="4700"></button>
@@ -934,10 +771,6 @@ body:not(.landing-view) .sheet.intro:empty{display:none}
 </section>
 <section id="posterr" class="project" data-type="Poster" aria-label="일월오봉도">
  <div class="sheet gallery" aria-label="일월오봉도 포스터">
-  <div class="at description">
-   <div class="copy-ko" lang="ko"><p>일월오봉도를 그린 붓질에서 그래픽 패턴의 규칙을 발견했다. 자유롭게 그은 듯한 획에도 붓의 모양이 남긴 흔적이 반복된다. 그 흔적을 하나의 조형 단위로 삼아 산의 능선과 물결을 쌓아 올렸고, 검은 하늘에는 해와 달을 나란히 띄웠다. 포스터 속 풍경을 손에 쥘 수 있도록, 여러 겹이 부채처럼 펼쳐지는 키링으로도 만들었다.</p></div>
-   <div class="copy-en" lang="en"><p>I found the logic of a graphic pattern in the brushwork of Ilwolobongdo, the Korean painting of the sun, moon and five peaks. Even a loosely drawn stroke repeats the shape of the brush that made it. I used these marks to build up ridgelines and waves, then set the sun and moon against a black sky. The landscape also takes the form of a keyring whose layers open like a fan.</p></div>
-  </div>
   <div class="at metadata"><dl><div><dt>유형</dt><dd>포스터 디자인, 굿즈디자인</dd></div></dl></div>
   <figure class="at media" data-image="posterr-poster">
    <button class="image-button" type="button" aria-label="일월오봉도 포스터 크게 보기"><img src="images/moonposterr.png" alt="일월오봉도 포스터" loading="lazy" decoding="async" width="4763" height="7983"></button>
@@ -957,16 +790,6 @@ body:not(.landing-view) .sheet.intro:empty{display:none}
 <section id="morning-juice" class="project" data-type="Branding" data-cover="morning-juice-1" aria-label="아침에주스 브랜딩">
  <div class="sheet gallery" aria-label="아침에주스 브랜딩">
   <div class="at metadata"><dl><div><dt>유형</dt><dd>브랜딩, 패키지, 레터링, 북디자인</dd></div></dl></div>
-  <div class="at description">
-   <div class="copy-ko" lang="ko">
-    <p>‘아침에주스’라는 이름에서 아침 햇살을 받아 사물의 색이 쨍하게 살아나는 장면을 떠올렸습니다. 그 인상을 패키지에 담기 위해 빛을 반사하는 캔의 금속 표면에 주목했습니다.</p>
-    <p>아침의 선명한 색감은 패키지의 색으로, 햇살의 반짝임은 캔에 맺히는 빛으로 표현했습니다. 캔을 손에 들고 기울일 때마다 빛나는 부분이 달라지며, 이름 속 ‘아침’을 자연스럽게 느낄 수 있도록 디자인했습니다.</p>
-   </div>
-   <div class="copy-en" lang="en">
-    <p>The name Morning Juice brought to mind the way colors look especially vivid in the morning sun. To capture that impression on the packaging, I worked with the reflective metal surface of the can.</p>
-    <p>The packaging colors echo the vivid tones of morning, while the metal catches the light. As you tilt the can in your hand, the highlight moves across its surface, bringing the morning in the name into view.</p>
-   </div>
-  </div>
   <figure class="at media can-film">
    <button class="film-toggle" type="button" aria-label="아침에주스 토마토 캔 회전 영상 재생" aria-pressed="false"
            aria-description="라벨 확대 장면에서 캔 전체 모습으로 이어지는 16초 무음 영상">
@@ -1014,10 +837,6 @@ body:not(.landing-view) .sheet.intro:empty{display:none}
 
 <section id="attack-on-titan-analysis" class="project" data-type="Editorial" data-cover="attack-on-titan-1" aria-label="진격의 거인 분석집">
  <div class="sheet gallery" aria-label="진격의 거인 분석집">
-  <div class="at description">
-   <div class="copy-ko" lang="ko"><p>〈진격의 거인〉을 분석한 글을 한 권으로 엮었다. 목차에서는 한글과 영문 항목을 마주 놓고, 본문에서는 긴 글을 좁은 단으로 나누었다. 검은 본문 사이에 옅은 분홍색 글자를 배치해 펼침면을 처음 훑을 때와 문장을 따라 읽을 때의 시선에 차이를 주었다.</p></div>
-   <div class="copy-en" lang="en"><p>This book brings together an analysis of Attack on Titan. Korean and English entries face each other across the contents spread, and long passages run in narrow columns. Pale pink lettering stands out from the black body text, giving readers a different path through the spread when they scan it than when they read it line by line.</p></div>
-  </div>
   <div class="at metadata"><dl><div><dt>유형</dt><dd>북디자인</dd></div></dl></div>
   <figure class="at media" data-image="attack-on-titan-1">
    <button class="image-button" type="button" aria-label="진격의 거인 분석집 이미지 1 크게 보기"><img src="images/진격의 거인_1.jpg" alt="진격의 거인 분석집 이미지 1" loading="lazy" decoding="async"></button>
@@ -1041,10 +860,6 @@ body:not(.landing-view) .sheet.intro:empty{display:none}
 </section>
 <section id="lettering-postcard" class="project" data-type="Lettering" data-cover="lettering-postcard-2" aria-label="레터링 엽서">
  <div class="sheet gallery" aria-label="레터링 엽서">
-  <div class="at description">
-   <div class="copy-ko" lang="ko"><p>‘새벽에 쌓인 차가운 공기’라는 문장을 두 줄의 세로 레터링으로 구성한 엽서다. 한 줄의 시작을 다른 줄보다 낮추고, 가느다란 획 사이에 종이의 흰 여백을 남겼다. 작은 엽서를 손에 들고 글자를 한 자씩 내려 읽을 때 문장 속 새벽의 정적을 느낄 수 있도록 했다.</p></div>
-   <div class="copy-en" lang="en"><p>This postcard sets the phrase “cold air gathered at dawn” in two vertical lines of hand-drawn Hangul. One line begins lower than the other, leaving white paper visible between the fine strokes. Reading down the card one character at a time echoes the stillness of the scene.</p></div>
-  </div>
   <div class="at metadata"><dl><div><dt>유형</dt><dd>레터링</dd></div></dl></div>
   <figure class="at media" data-image="lettering-postcard-1">
    <button class="image-button" type="button" aria-label="레터링 엽서 이미지 1 크게 보기"><img src="images/7%202.png" alt="레터링 엽서 이미지 1" width="4000" height="5000" loading="lazy" decoding="async"></button>
@@ -1070,156 +885,6 @@ body:not(.landing-view) .sheet.intro:empty{display:none}
 // 모든 이미지는 HTML의 src에 지정된 images 폴더에서 직접 불러옵니다.
 
 const header = document.querySelector('.site-header');
-const cardStage = document.querySelector('.card-stage');
-const cardCover = cardStage.closest('.card-cover');
-const cardFace = cardStage.querySelector('.name-card');
-const discipline = cardFace.querySelector('.name-card__discipline');
-const fieldLinks = [...discipline.children];
-const fields = new Map(fieldLinks.filter(link => link.dataset.types).map(link => [link.hash, {
-  label: link.textContent,
-  types: link.dataset.types.split('|')
-}]));
-
-// Keep previously shared package-design links working.
-fields.set('#works-package-design', {label:'패키지', types:['패키지디자인','패키지']});
-
-// Buffer several laps so a trackpad or touch flick can pass through either seam.
-function duplicateField(link) {
-  const copy = link.cloneNode(true);
-  copy.setAttribute('aria-hidden', 'true');
-  return copy;
-}
-const bufferLaps = 3;
-for (let lap = 0; lap < bufferLaps; lap++) {
-  discipline.prepend(...fieldLinks.map(duplicateField));
-  discipline.append(...fieldLinks.map(duplicateField));
-}
-const wheelLinks = [...discipline.children];
-const fieldCount = fieldLinks.length;
-const middleLap = bufferLaps * fieldCount;
-const fieldMeasure = cardFace.querySelector('.name-card__measure');
-let selectedField = 0;
-let activeRow = -1;
-let rowHeight = 0;
-let settleTimer;
-
-function updateWheel() {
-  if (!rowHeight || !discipline.clientHeight) return;
-  const lap = fieldCount * rowHeight;
-  let top = discipline.scrollTop;
-  if (top < lap || top >= 5 * lap) {
-    // Preserve the partial row as well as the word at the wrap point.
-    top = bufferLaps * lap + ((top % lap) + lap) % lap;
-    discipline.scrollTop = top;
-  }
-  const row = Math.round(top / rowHeight);
-  if (row === activeRow) return;
-  if (activeRow >= 0) {
-    const oldLink = wheelLinks[activeRow];
-    oldLink.classList.remove('is-current');
-  }
-  activeRow = row;
-  selectedField = row % fieldCount;
-  const link = wheelLinks[row];
-  link.classList.add('is-current');
-  fieldMeasure.textContent = link.textContent;
-}
-function showField(index) {
-  discipline.scrollTop = (middleLap + index) * rowHeight;
-  updateWheel();
-}
-const reducedWheelMotion = matchMedia('(prefers-reduced-motion: reduce)');
-let wheelVisible = false;
-let pointerOverWheel = false;
-let touchingWheel = false;
-let resumeAfter = 0;
-let wheelTimer;
-function scheduleWheel() {
-  clearTimeout(wheelTimer);
-  if (!wheelVisible || document.hidden || reducedWheelMotion.matches) return;
-  wheelTimer = setTimeout(() => {
-    if (rowHeight && !pointerOverWheel && !touchingWheel && !discipline.matches(':focus-visible') && performance.now() >= resumeAfter) {
-      const next = Math.round(discipline.scrollTop / rowHeight) + 1;
-      discipline.scrollTo({top:next * rowHeight, behavior:'smooth'});
-    }
-    scheduleWheel();
-  }, 2800);
-}
-new IntersectionObserver(([entry]) => {
-  wheelVisible = entry.isIntersecting;
-  scheduleWheel();
-}).observe(discipline);
-document.addEventListener('visibilitychange', scheduleWheel);
-reducedWheelMotion.addEventListener('change', scheduleWheel);
-function pauseAfterInput() { resumeAfter = performance.now() + 2200; }
-discipline.addEventListener('pointerenter', e => { pointerOverWheel = e.pointerType === 'mouse'; });
-discipline.addEventListener('pointerleave', () => { pointerOverWheel = false; });
-discipline.addEventListener('touchstart', () => { touchingWheel = true; }, {passive:true});
-for (const event of ['touchend','touchcancel']) {
-  discipline.addEventListener(event, () => { touchingWheel = false; pauseAfterInput(); }, {passive:true});
-}
-discipline.addEventListener('wheel', pauseAfterInput, {passive:true});
-function settleWheel() {
-  if (performance.now() >= resumeAfter && !reducedWheelMotion.matches) return;
-  if (!rowHeight || !discipline.clientHeight) return;
-  const top = Math.round(discipline.scrollTop / rowHeight) * rowHeight;
-  if (Math.abs(top - discipline.scrollTop) > 1) {
-    const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
-    discipline.scrollTo({top, behavior});
-  }
-}
-const hasScrollEnd = 'onscrollend' in discipline;
-if (hasScrollEnd) discipline.addEventListener('scrollend', settleWheel);
-discipline.addEventListener('scroll', () => {
-  updateWheel();
-  if (!hasScrollEnd) {
-    clearTimeout(settleTimer);
-    settleTimer = setTimeout(settleWheel, 250);
-  }
-}, { passive: true });
-new ResizeObserver(() => {
-  if (!discipline.clientHeight) return;
-  const measured = (wheelLinks[fieldCount].offsetTop - wheelLinks[0].offsetTop) / fieldCount;
-  if (!measured || rowHeight === measured) return;
-  rowHeight = measured;
-  showField(selectedField);
-}).observe(discipline);
-discipline.addEventListener('keydown', event => {
-  if (!rowHeight) return;
-  let next;
-  switch (event.key) {
-    case 'ArrowDown': next = (selectedField + 1) % fieldCount; break;
-    case 'ArrowUp': next = (selectedField + fieldCount - 1) % fieldCount; break;
-    case 'Home': next = 0; break;
-    case 'End': next = fieldCount - 1; break;
-    case 'Enter':
-    case ' ':
-      if (event.target !== discipline) return;
-      event.preventDefault();
-      fieldLinks[selectedField].click();
-      return;
-    default: return;
-  }
-  event.preventDefault();
-  showField(next);
-});
-const cardMotion = matchMedia('(any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference)');
-function resetCardTilt() {
-  cardStage.style.removeProperty('--tilt-x');
-  cardStage.style.removeProperty('--tilt-y');
-}
-cardCover.addEventListener('pointermove', event => {
-  if (!cardMotion.matches || event.pointerType === 'touch') return;
-  const bounds = cardStage.getBoundingClientRect();
-  const x = Math.max(-1, Math.min(1, 2 * (event.clientX - bounds.left) / bounds.width - 1));
-  const y = Math.max(-1, Math.min(1, 2 * (event.clientY - bounds.top) / bounds.height - 1));
-  cardStage.style.setProperty('--tilt-x', `${-y * 5}deg`);
-  cardStage.style.setProperty('--tilt-y', `${x * 6}deg`);
-});
-cardCover.addEventListener('pointerleave', resetCardTilt);
-cardCover.addEventListener('pointercancel', resetCardTilt);
-cardMotion.addEventListener('change', resetCardTilt);
-window.addEventListener('blur', resetCardTilt);
 const links = [...document.querySelectorAll('nav a[data-project]')];
 // Keep these projects at the end in the listed order.
 const allProjects = [...document.querySelectorAll('.project')].reverse();
@@ -1283,31 +948,20 @@ let hoveredProject = null;
 let focusedProject = null;
 function updateCategoryHighlight() {
   const activeProject = hoveredProject || focusedProject;
-  const categories = fields.has(location.hash) ? [] : projectCategories.get(activeProject) || [];
+  const categories = projectCategories.get(activeProject) || [];
   categoryList.classList.toggle('has-highlight', categories.length > 0);
   categoryItems.forEach(item => item.classList.toggle('is-active', categories.includes(item.dataset.category)));
 }
-let lastWorkList = '#main';
-function syncLandingView() {
-  resetCardTilt();
-  const projectSelected = projects.some(project => location.hash === `#${project.id}`);
-  const field = fields.get(location.hash);
-  if (!projectSelected) lastWorkList = field ? location.hash : '#main';
-  document.body.classList.toggle('landing-view', !projectSelected);
-  document.body.classList.toggle('works-filtered', Boolean(field));
+window.addEventListener('hashchange', () => {
   hoveredProject = focusedProject = null;
   updateCategoryHighlight();
-  for (const item of categoryItems) {
-    const label = item.querySelector('.category-label');
-    if (item.dataset.category === field?.types[0]) label.setAttribute('aria-current', 'true');
-    else label.removeAttribute('aria-current');
-  }
-  overview.setAttribute('aria-label', field ? field.label + ' 작업' : '전체 작업');
-  projects.forEach((project, index) => {
-    overview.children[index].hidden = Boolean(field && !field.types.some(type => projectCategories.get(project).includes(type)));
-  });
+});
+function syncLandingView() {
+  const projectSelected = projects.some(project => location.hash === `#${project.id}`);
+  document.body.classList.toggle('landing-view', !projectSelected);
   projects.forEach(project => { project.hidden = !projectSelected || location.hash !== `#${project.id}`; });
 }
+syncLandingView();
 // Swap decoded project images directly, without fades or movement.
 function initializeThumbnailPreview(card, frame, image, project) {
   const cover = { src: image.src, alt: image.alt };
@@ -1390,23 +1044,18 @@ projects.forEach((project, index) => {
   image.loading = 'eager';
   frame.append(image);
   initializeThumbnailPreview(card, frame, image, project);
-  const caption = document.createElement('span');
-  caption.className = 'work-caption';
-  caption.textContent = project.getAttribute('aria-label');
-  card.append(frame, caption);
+  card.append(frame);
   overview.append(card);
 });
 document.querySelector('main').prepend(overview);
-syncLandingView();
 const backButton = document.createElement('button');
 backButton.className = 'portfolio-back';
 backButton.type = 'button';
 backButton.textContent = '← Back';
-backButton.setAttribute('aria-label', '작업 목록으로 돌아가기');
+backButton.setAttribute('aria-label', '메인페이지로 돌아가기');
 header.append(backButton);
 backButton.addEventListener('click', () => {
-  const returnTo = history.state?.returnTo;
-  location.hash = fields.has(returnTo) || returnTo === '#main' ? returnTo : lastWorkList;
+  location.hash = 'top';
 });
 
 // Each PDF page owns its top information. Only the current page is shown in the fixed bar.
@@ -1646,7 +1295,7 @@ for (const link of [...overview.querySelectorAll('a'), ...links]) {
   link.addEventListener('click', event => {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
-    history.pushState({portfolioDetail:true, returnTo: lastWorkList}, '', link.getAttribute('href'));
+    history.pushState({portfolioDetail:true}, '', link.getAttribute('href'));
     navigateView();
   });
 }
