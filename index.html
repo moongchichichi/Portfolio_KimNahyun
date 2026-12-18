@@ -442,11 +442,8 @@ body:not(.landing-view) .page-context .context-project{padding-top:28px;display:
 .description .copy-en{padding-top:0;border-top:0;color:inherit;opacity:1;font-size:inherit;font-weight:inherit;line-height:inherit;letter-spacing:inherit}
 
 /* Stack full-width artwork in a single column. */
-#naver-series .paired-image-group,#nori .paired-image-group,#lettering-postcard .paired-image-group{grid-template-columns:minmax(0,1fr)}
+#naver-series .paired-image-group,#lettering-postcard .paired-image-group{grid-template-columns:minmax(0,1fr)}
 #jongienara .paired-image-group>.media[data-image="jongienara-collection"]{grid-column:1/-1;margin-top:24px}
-/* Start the nori gallery flush with its content area's top edge. */
-#nori .sheet.gallery{margin-top:0;padding-top:0}
-#nori .paired-image-group .image-button:focus-visible{outline-offset:-2px}
 
 /* A fixed image box prevents the book slideshow from moving adjacent artwork. */
 .sheet .paired-image-group .slideshow .image-button{aspect-ratio:4000 / 4962}
@@ -545,7 +542,7 @@ body:not(.landing-view) .sheet.intro:empty{display:none}
 #morning-juice .book-film video{aspect-ratio:8/7}
 .project .film-toggle video::-webkit-media-controls{display:none!important}
 .project .film-toggle video::-webkit-media-controls-start-playback-button{display:none!important}
-.project .image-button,.project .film-toggle,.viewer-frame{padding:var(--art-inset);background:#000}
+.project .slideshow .image-button,#jongienara .parcel-logo .image-button{background:#000}
 </style>
 </head>
 <body id="top">
@@ -750,17 +747,6 @@ body:not(.landing-view) .sheet.intro:empty{display:none}
   </figure>
  </div>
 </section>
-<section id="nori" class="project" data-type="Typeface" data-cover="nori-wordmark" aria-label="놀이 (nori)">
- <div class="sheet gallery" aria-label="놀이 (nori)">
-  <div class="at metadata"><dl><div><dt>유형</dt><dd>서체디자인</dd></div></dl></div>
-  <figure class="at media" data-image="nori-wordmark">
-   <button class="image-button" type="button" aria-label="놀이 서체 제목 크게 보기"><img src="images/nori_2.png" alt="놀이 서체 제목" loading="lazy" decoding="async" width="4000" height="4700"></button>
-  </figure>
-  <figure class="at media" data-image="nori-specimen">
-   <button class="image-button" type="button" aria-label="놀이 서체 글자와 문장 견본 크게 보기"><img src="images/nori_1.png" alt="놀이 서체 글자와 문장 견본" loading="lazy" decoding="async" width="4001" height="4700"></button>
-  </figure>
- </div>
-</section>
 <section id="posterr" class="project" data-type="Poster" aria-label="일월오봉도">
  <div class="sheet gallery" aria-label="일월오봉도 포스터">
   <div class="at metadata"><dl><div><dt>유형</dt><dd>포스터 디자인, 굿즈디자인</dd></div></dl></div>
@@ -880,7 +866,7 @@ const header = document.querySelector('.site-header');
 const links = [...document.querySelectorAll('nav a[data-project]')];
 // Keep these projects at the end in the listed order.
 const allProjects = [...document.querySelectorAll('.project')].reverse();
-const lastProjectIds = ['nori', 'the-sense-of-music', 'attack-on-titan-analysis'];
+const lastProjectIds = ['the-sense-of-music', 'attack-on-titan-analysis'];
 const projects = [
   ...allProjects.filter(project => !lastProjectIds.includes(project.id)),
   ...lastProjectIds.map(id => allProjects.find(project => project.id === id)).filter(Boolean)
