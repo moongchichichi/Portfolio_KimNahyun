@@ -228,7 +228,7 @@ footer{min-height:220px;padding:40px 20px;font-size:24px}footer p:nth-child(2){b
 .landing-view .landing-overview{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:auto;align-items:start;gap:24px 28px;margin:0 var(--text-inset);height:auto;padding:0 0 24px}
 .project-thumbnail{display:flex;flex-direction:column;gap:0;min-height:0;min-width:0;font-size:12px;line-height:1.5}
 .thumbnail-image{flex:0 0 auto;position:relative;width:100%;aspect-ratio:1;overflow:hidden;border-radius:4px;background:#000}
-.thumbnail-image img{position:absolute;top:0;left:50%;transform:translateX(-50%);display:block;height:100%;width:auto;max-width:none}
+.thumbnail-image img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;object-position:center}
 .portfolio-back{
  display:none;position:fixed;z-index:21;top:max(9px,env(safe-area-inset-top,0px));right:max(var(--text-inset),env(safe-area-inset-right,0px));
  min-height:44px;min-width:44px;padding:0;border:0;background:transparent;cursor:pointer;
