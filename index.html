@@ -570,7 +570,7 @@ body:not(.landing-view) .sheet.intro:empty{display:none}
   position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);perspective:2200px;
   width:min(clamp(62vw,calc(52vw + 20svh),78vw),108svh);aspect-ratio:778/441;
 }
-.card-shot{position:absolute;inset:0;container-type:size;transform-origin:10% 50%}
+.card-shot{position:absolute;inset:0;container-type:size;transform-origin:center}
 /* Keep the photographed 778 × 441 face registered to the HTML card.
    On panoramic screens only the scenery to its left and right expands. */
 .card-photo{
@@ -592,6 +592,9 @@ body:not(.landing-view) .sheet.intro:empty{display:none}
 }
 .name-card{
   position:absolute;inset:0;container-type:inline-size;min-width:0;color:#201e1d;color-scheme:light;
+  mix-blend-mode:multiply;opacity:.91;filter:blur(clamp(.1px,.025cqw,.32px));
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128'%3E%3Cfilter id='ink' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.63' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .62 0 0 0 .59'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23ink)'/%3E%3C/svg%3E");
+  mask-size:128px 128px;
   font-family:'Baskerville','Times New Roman','AppleMyungjo','Batang',serif;font-weight:400;
 }
 .name-card__name{
@@ -619,6 +622,16 @@ body:not(.landing-view) .sheet.intro:empty{display:none}
 .name-card__contact dt{font-size:.67em}
 .name-card__contact dd{margin:0;white-space:nowrap}
 .name-card__contact a:focus-visible,.name-card__discipline:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.cover-contact{
+  position:absolute;top:max(22px,env(safe-area-inset-top));left:var(--text-inset);width:min(60%,384px);
+  display:grid;grid-template-columns:58% 27% 15%;margin:0;
+}
+.cover-contact img{display:block;grid-column:1/-1;grid-row:1;width:100%;height:auto;filter:invert(1);pointer-events:none}
+.cover-contact a{grid-row:1;min-height:24px}
+.cover-contact a:first-of-type{grid-column:1}
+.cover-contact a:last-of-type{grid-column:3}
+.cover-contact a:focus-visible{outline-color:#25292e}
+@media(max-width:760px){.cover-contact{top:max(16px,env(safe-area-inset-top))}}
 .card-cover__work{
   position:absolute;bottom:1.8svh;right:2.2vw;padding:4px 0;color:#20201f;font-size:13px;line-height:1.3;
 }
@@ -637,7 +650,7 @@ body:not(.landing-view) .sheet.intro:empty{display:none}
     transform:rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));
     transition:transform 260ms cubic-bezier(.2,.75,.3,1);
   }
-  .card-stage:hover .card-shot{transition-duration:110ms}
+  .card-cover:hover .card-shot{transition-duration:110ms}
 }
 </style>
 </head>
@@ -690,6 +703,11 @@ body:not(.landing-view) .sheet.intro:empty{display:none}
   </div>
   </div>
  </div>
+ <address class="cover-contact" aria-label="김나현 연락처">
+  <img src="images/titlelogo.png" alt="" width="2048" height="111">
+  <a href="mailto:nahyunkim.ee@gmail.com" aria-label="이메일 nahyunkim.ee@gmail.com"></a>
+  <a href="https://www.instagram.com/bonenlem/" aria-label="인스타그램 @bonenlem" target="_blank" rel="noopener noreferrer"></a>
+ </address>
  <a class="card-cover__work" href="#main">작업 보기<span aria-hidden="true">↓</span></a>
 </section>
 <header class="site-header">
@@ -1048,6 +1066,7 @@ body:not(.landing-view) .sheet.intro:empty{display:none}
 
 const header = document.querySelector('.site-header');
 const cardStage = document.querySelector('.card-stage');
+const cardCover = cardStage.closest('.card-cover');
 const cardFace = cardStage.querySelector('.name-card');
 const discipline = cardFace.querySelector('.name-card__discipline');
 const fieldLinks = [...discipline.children];
@@ -1184,16 +1203,16 @@ function resetCardTilt() {
   cardStage.style.removeProperty('--tilt-x');
   cardStage.style.removeProperty('--tilt-y');
 }
-cardStage.addEventListener('pointermove', event => {
+cardCover.addEventListener('pointermove', event => {
   if (!cardMotion.matches || event.pointerType === 'touch') return;
   const bounds = cardStage.getBoundingClientRect();
   const x = Math.max(-1, Math.min(1, 2 * (event.clientX - bounds.left) / bounds.width - 1));
   const y = Math.max(-1, Math.min(1, 2 * (event.clientY - bounds.top) / bounds.height - 1));
-  cardStage.style.setProperty('--tilt-x', `${-y * 1.8}deg`);
-  cardStage.style.setProperty('--tilt-y', `${x * 2.6}deg`);
+  cardStage.style.setProperty('--tilt-x', `${-y * 5}deg`);
+  cardStage.style.setProperty('--tilt-y', `${x * 6}deg`);
 });
-cardStage.addEventListener('pointerleave', resetCardTilt);
-cardStage.addEventListener('pointercancel', resetCardTilt);
+cardCover.addEventListener('pointerleave', resetCardTilt);
+cardCover.addEventListener('pointercancel', resetCardTilt);
 cardMotion.addEventListener('change', resetCardTilt);
 window.addEventListener('blur', resetCardTilt);
 const links = [...document.querySelectorAll('nav a[data-project]')];
