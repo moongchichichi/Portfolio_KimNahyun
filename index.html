@@ -225,10 +225,10 @@ footer{min-height:220px;padding:40px 20px;font-size:24px}footer p:nth-child(2){b
 .landing-overview{display:none}
 .landing-view .project,.landing-view footer,.landing-view .page-context{display:none}
 .landing-view main{padding-top:max(80px,calc(var(--header-height) + 20px))}
-.landing-view .landing-overview{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:auto;align-items:start;gap:10px;margin:0 var(--text-inset);height:auto;padding:0 0 24px}
+.landing-view .landing-overview{display:block;position:relative;--work-columns:4;--work-gap:4px;margin:0 var(--text-inset) 24px}
 .project-thumbnail{display:flex;flex-direction:column;gap:0;min-height:0;min-width:0;font-size:12px;line-height:1.5}
-.thumbnail-image{flex:0 0 auto;position:relative;width:100%;aspect-ratio:1;overflow:hidden;border-radius:4px;background:#000}
-.thumbnail-image img{position:absolute;inset:0;display:block;padding:var(--art-inset);width:100%;height:100%;object-fit:contain;object-position:center}
+.thumbnail-image{flex:0 0 auto;width:100%;padding:var(--art-inset);overflow:hidden;border-radius:4px;background:#000}
+.thumbnail-image img{display:block;width:100%;height:auto;aspect-ratio:var(--cover-ratio);object-fit:contain;object-position:center}
 .portfolio-back{
  display:none;position:fixed;z-index:21;top:max(9px,env(safe-area-inset-top,0px));right:max(var(--text-inset),env(safe-area-inset-right,0px));
  min-height:44px;min-width:44px;padding:0;border:0;background:transparent;cursor:pointer;
@@ -372,7 +372,7 @@ img[src$="/poster_mockup.png"]{filter:url(#archive-black-point)}
  #archive .archive-poster-group{order:101;grid-column:1}
  #archive .archive-cards-group{order:102;grid-column:2}
  .project-pagination{width:auto;right:var(--text-inset)}
- .landing-view .landing-overview{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:0 0 16px}
+ .landing-view .landing-overview{--work-columns:2;margin-bottom:16px}
 }
 @media(max-width:560px){
  :root{--text-inset:16px}
@@ -432,7 +432,7 @@ body:not(.landing-view) .page-context .context-project{padding-top:28px;display:
 
 
 /* Keep the hover information inside the exact artwork bounds. */
-.project-thumbnail{position:relative;align-items:center;justify-content:flex-start}
+.project-thumbnail{position:absolute;align-items:center;justify-content:flex-start}
 .project-thumbnail:hover,.project-thumbnail:focus-visible{text-decoration:none}
 .project-thumbnail,.project-thumbnail *{cursor:pointer}
 .project-thumbnail img{-webkit-user-drag:none;user-select:none}
@@ -692,7 +692,7 @@ body:not(.landing-view) .sheet.intro:empty{display:none}
 <div class="sheet intro" aria-label="종이나라 리브랜딩 소개"><div class="at date" style="--x:2.92857%;--y:5.07614%;--w:35.71429%;">2026.07.01–2026.09.04</div><div class="at project-title" style="--x:51.00000%;--y:5.07614%;--w:44.28571%;"><span>(4)</span><h2>종이나라 리브랜딩 프로젝트</h2></div><div class="at metadata" style="--x:2.92857%;--y:50.76142%;--w:50.71429%;"><dl><div><dt>장소</dt><dd>홍익대학교 홍문관 777</dd></div><div><dt>기간</dt><dd>2026.08.31 – 2026.09.04</dd></div><div><dt>주최</dt><dd>홍익대학교 시각디자인과 소모임 축제기간</dd></div><div><dt>기획</dt><dd>김나현</dd></div><div><dt>유형</dt><dd>브랜딩, 패키지디자인, 북디자인, 웹디자인</dd></div></dl></div><div class="at description" style="--x:59.50000%;--y:50.76142%;--w:36.42857%;"><div class="copy-ko" lang="ko"><p>2030 세대가 어린 시절의 추억을 떠올리며 종이접기를 할 수 있는 책을 만들었다. 종이 넥타이와 종이배 등 시그니처 종이접기 방법과 브랜드 이야기를 함께 담았다.</p></div><div class="copy-en" lang="en"><p>This book invites people in their twenties and thirties to rediscover paper folding through childhood memories. It introduces familiar activities such as folding paper neckties and boats, alongside the story of the brand.</p></div></div></div><div class="sheet gallery" aria-label="종이나라 브랜드북과 명함"><div class="at brand-list" style="--x:2.92857%;--y:5.07614%;--w:39.28571%;"><dl><div><dt>브랜드북: 종이접기</dt><dd>190 × 295mm</dd></div><div><dt>브랜드 명함</dt><dd>90 × 50mm</dd></div></dl></div><div class="at spec" style="--x:74.85714%;--y:5.07614%;--w:22.85714%;"><dl><div><dt>종이</dt><dd>표지&nbsp; 인스퍼M러프EU 160g<br>내지&nbsp; 프런티어터프 80g</dd></div><div><dt>인쇄</dt><dd>인디고 인쇄</dd></div><div><dt>제본</dt><dd>무선 제본</dd></div><div><dt>서체</dt><dd>Onul 삼화명조</dd></div></dl></div><figure class="at media" style="--x:6.07143%;--y:26.26904%;--w:29.85714%;--h:63.95939%;" data-image="jongienara-business-cards">
  <button class="image-button" type="button" aria-label="종이나라 명함 앞면과 뒷면 크게 보기"><img src="images/jongienara-business-cards.png" alt="종이나라 명함 앞면과 뒷면" loading="lazy" decoding="async" width="4880" height="6200"></button>
 </figure><figure class="at media" style="--x:39.57143%;--y:24.74619%;--w:25.78571%;--h:64.08629%;" data-image="jongienara-book-front">
- <button class="image-button" type="button" aria-label="종이나라 브랜드북 앞면 크게 보기"><img src="images/jongienara-book-front.png" alt="종이나라 브랜드북 앞면" loading="lazy" decoding="async" width="4000" height="4962"></button>
+ <button class="image-button" type="button" aria-label="종이나라 브랜드북 앞면 크게 보기"><img src="images/jongienara-book-front.png" alt="종이나라 브랜드북 앞면" loading="lazy" decoding="async" width="2752" height="3908"></button>
 </figure></div><div class="sheet photo-sheet" aria-label="종이나라 브랜드 응용 디자인"><figure class="at media" style="--x:0.00000%;--y:0.00000%;--w:100.00000%;--h:100.00000%;" data-image="jongienara-collection">
  <button class="image-button" type="button" aria-label="종이나라 패키지와 브랜드 응용 디자인 크게 보기"><img src="images/web/jongienara-collection-trim.jpg" data-viewer-src="images/web/jongienara-collection-trim-full.jpg" alt="종이나라 패키지와 브랜드 응용 디자인" loading="lazy" decoding="async" width="2150" height="1520"></button>
 </figure></div>
@@ -705,7 +705,7 @@ body:not(.landing-view) .sheet.intro:empty{display:none}
   </div></div>
   <div class="at metadata"><dl><div><dt>유형</dt><dd>레터링</dd></div></dl></div>
   <figure class="at media" data-image="naver-series-lettering">
-   <button class="image-button" type="button" aria-label="네이버 시리즈 명문장 레터링 크게 보기"><img src="images/lettering_naver%20series.png" alt="네이버 시리즈 명문장 레터링" loading="lazy" decoding="async" width="1620" height="971"></button>
+   <button class="image-button" type="button" aria-label="네이버 시리즈 명문장 레터링 크게 보기"><img src="images/lettering_naver%20series.png" alt="네이버 시리즈 명문장 레터링" loading="lazy" decoding="async" width="2374" height="1516"></button>
   </figure>
  </div>
 </section>
@@ -831,7 +831,7 @@ body:not(.landing-view) .sheet.intro:empty{display:none}
  <div class="sheet gallery" aria-label="진격의 거인 분석집">
   <div class="at metadata"><dl><div><dt>유형</dt><dd>북디자인</dd></div></dl></div>
   <figure class="at media" data-image="attack-on-titan-1">
-   <button class="image-button" type="button" aria-label="진격의 거인 분석집 이미지 1 크게 보기"><img src="images/진격의 거인_1.jpg" alt="진격의 거인 분석집 이미지 1" loading="lazy" decoding="async"></button>
+   <button class="image-button" type="button" aria-label="진격의 거인 분석집 이미지 1 크게 보기"><img src="images/진격의 거인_1.jpg" alt="진격의 거인 분석집 이미지 1" loading="lazy" decoding="async" width="2481" height="1548"></button>
   </figure>
   <figure class="at media" data-image="attack-on-titan-2">
    <button class="image-button" type="button" aria-label="진격의 거인 분석집 이미지 2 크게 보기"><img src="images/진격의 거인_2.jpg" alt="진격의 거인 분석집 이미지 2" loading="lazy" decoding="async"></button>
@@ -1027,6 +1027,7 @@ projects.forEach((project, index) => {
     image.width = Number(project.dataset.thumbnailWidth);
     image.height = Number(project.dataset.thumbnailHeight);
   }
+  frame.style.setProperty('--cover-ratio', image.getAttribute('width') + ' / ' + image.getAttribute('height'));
   image.loading = 'eager';
   frame.append(image);
   initializeThumbnailPreview(card, image, project);
@@ -1034,6 +1035,28 @@ projects.forEach((project, index) => {
   overview.append(card);
 });
 document.querySelector('main').prepend(overview);
+function placeThumbnails() {
+  const width = overview.getBoundingClientRect().width;
+  if (!width) return;
+  const style = getComputedStyle(overview);
+  const columns = Number(style.getPropertyValue('--work-columns'));
+  const gap = parseFloat(style.getPropertyValue('--work-gap'));
+  const cardWidth = (width - (columns - 1) * gap) / columns;
+  const cards = [...overview.children];
+  const bottoms = Array(columns).fill(0);
+  for (const card of cards) card.style.width = cardWidth + 'px';
+  const heights = cards.map(card => card.getBoundingClientRect().height);
+  cards.forEach((card, index) => {
+    const shortest = bottoms.indexOf(Math.min(...bottoms));
+    card.style.left = shortest * (cardWidth + gap) + 'px';
+    card.style.top = bottoms[shortest] + 'px';
+    bottoms[shortest] += heights[index] + gap;
+  });
+  overview.style.height = Math.max(...bottoms) - gap + 'px';
+}
+placeThumbnails();
+new ResizeObserver(placeThumbnails).observe(overview);
+window.addEventListener('resize', placeThumbnails, {passive:true});
 const backButton = document.createElement('button');
 backButton.className = 'portfolio-back';
 backButton.type = 'button';
