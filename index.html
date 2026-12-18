@@ -557,44 +557,49 @@ body:not(.landing-view) .sheet.intro:empty{display:none}
 
 .card-cover{display:none}
 .landing-view .card-cover{
-  display:grid;grid-template-rows:minmax(0,1fr) auto;gap:14px;
-  height:100vh;height:100svh;min-height:330px;
-  padding:clamp(16px,3.2vmin,48px) clamp(16px,3.4vw,80px) 12px;
-  overflow:hidden;background:#111210;
+  position:relative;display:grid;place-items:center;height:100vh;height:100svh;
+  min-height:330px;padding:0 1.12vw;overflow:hidden;background:#000;
 }
-.card-stage{display:grid;min-height:0;perspective:2200px}
+.card-stage{
+  display:grid;width:100%;max-width:151svh;aspect-ratio:16/9;
+  container-type:inline-size;perspective:2200px;
+}
 .name-card{
-  position:relative;isolation:isolate;display:grid;
-  grid-template-rows:auto minmax(0,1fr) auto;min-height:0;
-  padding:clamp(18px,4vmin,62px) clamp(20px,4.2vw,86px);
-  color:#1d201c;color-scheme:light;background:#f2efe6;
-  border-radius:4px;box-shadow:0 2px 0 #aca99f,0 10px 24px #0005;
-  font-family:'Helvetica Neue',Arial,'Apple SD Gothic Neo',sans-serif;
+  position:relative;min-width:0;background:#fff;color:#000;color-scheme:light;
+  font-family:Pretendard,'Apple SD Gothic Neo','Noto Sans KR',Arial,sans-serif;font-weight:700;
 }
-.name-card__top,.name-card__contact{
-  display:flex;align-items:baseline;justify-content:space-between;gap:16px;
-  font-size:clamp(14px,1.35vw,24px);font-weight:500;letter-spacing:-.035em;
-}
-.name-card__top{color:#293bc0}
-.name-card__body{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:center;gap:4%;min-height:0}
 .name-card__name{
-  margin:0;font-size:clamp(34px,min(11vw,20svh),270px);
-  font-weight:500;letter-spacing:-.085em;line-height:.85;
+  position:absolute;top:4%;inset-inline:0;margin:0;text-align:center;
+  font-size:5.4cqw;line-height:1.15;letter-spacing:-.055em;font-weight:inherit;
 }
-.name-card__name span{display:block}
-.name-card__fold{
-  position:relative;width:94%;min-width:0;max-width:100%;max-height:85%;aspect-ratio:1.34;justify-self:end;
-  background:linear-gradient(112deg,#172579 0%,#243eb5 37%,#263bb3 74%,#526ceb 100%);
-  clip-path:polygon(0 100%,16% 0,35% 0,67% 67%,78% 0,100% 0,84% 100%,64% 100%,33% 33%,22% 100%);
+.name-card__role{
+  position:absolute;top:44.5%;left:3%;transform:translateY(-50%);
+  display:flex;align-items:center;white-space:nowrap;margin:0;
+  font-size:5.55cqw;line-height:1.2;letter-spacing:-.045em;
 }
-.name-card__fold::after{
-  content:"";position:absolute;inset:0;
-  background:linear-gradient(128deg,#7188f3 12%,#4d66df 58%,#2b48b4 95%);
-  clip-path:polygon(16% 0,35% 0,84% 100%,64% 100%);
+.name-card__discipline{
+  display:block;position:relative;width:30.6cqw;height:1.2em;
+  overflow-x:hidden;overflow-y:auto;scroll-snap-type:y mandatory;
+  text-align:center;scrollbar-width:none;
 }
-.name-card__contact{padding-top:clamp(10px,1.7vmin,24px);border-top:1px solid #302f2b;font-style:normal}
-.name-card__contact a:focus-visible{outline-color:currentColor}
-.card-cover__work{justify-self:end;padding:4px 0;color:#eeede7;font-size:14px;line-height:1.4}
+.name-card__discipline::-webkit-scrollbar{display:none}
+.name-card__discipline span{
+  display:grid;place-items:center;height:100%;scroll-snap-align:start;
+  scroll-snap-stop:always;font-size:.92em;
+}
+.name-card__job{margin-left:1.55cqw}
+.name-card__contact{
+  position:absolute;left:3%;right:3%;bottom:5.1%;margin:0;
+  font-size:2.13cqw;line-height:1.16;letter-spacing:-.027em;font-style:normal;
+}
+.name-card__contact dl{margin:0}
+.name-card__contact dl>div{display:grid;grid-template-columns:13.1cqw minmax(0,1fr)}
+.name-card__contact dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.name-card__contact a{font-family:Arial,'Apple SD Gothic Neo',sans-serif;letter-spacing:0}
+.name-card__contact a:focus-visible,.name-card__discipline:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.card-cover__work{
+  position:absolute;bottom:1.25svh;right:1.7vw;padding:3px 0;color:#fff;font-size:13px;line-height:1.3;
+}
 .card-cover__work span{margin-inline-start:.55em}
 .landing-view .site-header{position:sticky;top:0}
 .landing-view main{padding-top:16px}
@@ -605,10 +610,15 @@ body:not(.landing-view) .sheet.intro:empty{display:none}
   .landing-view .site-header .wordmark{transform:none}
 }
 @media(max-aspect-ratio:4/5){
-  .name-card__body{grid-template-columns:1fr;grid-template-rows:1.1fr 1fr;gap:0;padding-block:6%}
-  .name-card__name{font-size:clamp(48px,min(19vw,13svh),150px)}
-  .name-card__fold{width:min(76%,44svh);height:auto;max-height:none;margin-right:1%}
-  .name-card__contact{flex-wrap:wrap;gap:4px 16px}
+  .landing-view .card-cover{padding:0 3vw}
+  .card-stage{aspect-ratio:auto;height:86svh}
+  .name-card__name{top:5%;font-size:11cqw}
+  .name-card__role{left:4%;font-size:7.6cqw}
+  .name-card__discipline{width:44cqw}
+  .name-card__job{margin-left:2cqw}
+  .name-card__contact{left:4%;right:4%;font-size:clamp(12px,3.75cqw,22px);line-height:1.32}
+  .name-card__contact dl>div{grid-template-columns:18cqw minmax(0,1fr)}
+  .card-cover__work{right:3vw}
 }
 @media(any-hover:hover) and (any-pointer:fine) and (prefers-reduced-motion:no-preference){
   .name-card{
@@ -636,14 +646,31 @@ body:not(.landing-view) .sheet.intro:empty{display:none}
 <section class="card-cover" aria-label="김나현 디자이너 명함">
  <div class="card-stage">
   <div class="name-card">
-   <div class="name-card__top"><span>김나현</span><span lang="en">Graphic Designer</span></div>
-   <div class="name-card__body">
-    <h1 class="name-card__name" lang="en"><span>Kim</span> <span>Nahyun</span></h1>
-    <div class="name-card__fold" aria-hidden="true"></div>
+   <h1 class="name-card__name">김나현</h1>
+   <div class="name-card__role">
+    <span aria-hidden="true">(</span>
+    <span class="name-card__discipline" role="group" tabindex="0" aria-label="디자인 분야, 스크롤 또는 위아래 방향키로 넘기기" title="스크롤해서 분야 넘기기">
+     <span>레터링</span>
+     <span>브랜딩</span>
+     <span>패키지</span>
+     <span>북디자인</span>
+     <span>포스터 디자인</span>
+     <span>굿즈디자인</span>
+     <span>패키지디자인</span>
+     <span>웹디자인</span>
+     <span>조판</span>
+     <span>공간디자인</span>
+     <span>서체디자인</span>
+    </span>
+    <span aria-hidden="true">)</span><span class="name-card__job">디자이너</span>
    </div>
    <address class="name-card__contact">
-    <a href="mailto:nahyunkim.ee@gmail.com">nahyunkim.ee@gmail.com</a>
-    <a href="https://www.instagram.com/bonenlem/" target="_blank" rel="noopener noreferrer" aria-label="인스타그램 @bonenlem">@bonenlem</a>
+    <dl>
+     <div><dt>전화번호</dt><dd><a href="tel:01095537990">010-9553-7990</a></dd></div>
+     <div><dt>이메일</dt><dd><a href="mailto:nahyunkim.ee@gmail.com">nahyunkim.ee@gmail.com</a></dd></div>
+     <div><dt>인스타</dt><dd><a href="https://www.instagram.com/bonenlem/" target="_blank" rel="noopener noreferrer">@bonenlem</a></dd></div>
+     <div><dt>웹</dt><dd><a href="https://moongchichichi.github.io/Portfolio_KimNahyun/">https://moongchichichi.github.io/Portfolio_KimNahyun/</a></dd></div>
+    </dl>
    </address>
   </div>
  </div>
@@ -985,6 +1012,21 @@ body:not(.landing-view) .sheet.intro:empty{display:none}
 const header = document.querySelector('.site-header');
 const cardStage = document.querySelector('.card-stage');
 const cardFace = cardStage.querySelector('.name-card');
+const discipline = cardFace.querySelector('.name-card__discipline');
+discipline.addEventListener('keydown', event => {
+  const words = discipline.children;
+  const index = Math.round(discipline.scrollTop / (words[1].offsetTop - words[0].offsetTop));
+  let next;
+  switch (event.key) {
+    case 'ArrowDown': next = Math.min(index + 1, words.length - 1); break;
+    case 'ArrowUp': next = Math.max(index - 1, 0); break;
+    case 'Home': next = 0; break;
+    case 'End': next = words.length - 1; break;
+    default: return;
+  }
+  event.preventDefault();
+  discipline.scrollTop = words[next].offsetTop;
+});
 const cardMotion = matchMedia('(any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference)');
 function resetCardTilt() {
   cardFace.style.removeProperty('--tilt-x');
