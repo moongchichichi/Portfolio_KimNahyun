@@ -474,6 +474,12 @@ body:not(.landing-view) .page-context .context-project{padding-top:28px;display:
 .landing-info .info-categories{list-style:none;padding:0;margin:16px 0 0}
 .landing-info .category-label{display:block;border:0;background:none;padding:0;font:inherit;text-align:left;cursor:pointer}
 .landing-info .category-label:hover,.landing-info .category-label[aria-expanded="true"]{text-decoration:underline;text-underline-offset:4px}
+.works-filtered .category-label:not([aria-current]){opacity:.65}
+.landing-info .category-label[aria-current]{position:relative;padding-inline-start:1.1em;font-weight:700}
+.landing-info .category-label[aria-current]::before{
+  content:"";position:absolute;left:0;top:50%;transform:translateY(-50%);
+  width:.55em;height:.55em;border-radius:50%;background:currentColor;
+}
 .landing-info .category-projects{list-style:none;margin:0;padding:4px 0 6px 12px}
 .landing-info .category-projects[hidden]{display:none}
 .landing-info .category-projects li{margin:0 0 4px}
@@ -556,13 +562,9 @@ body:not(.landing-view) .sheet.intro:empty{display:none}
 .project .film-toggle video::-webkit-media-controls{display:none!important}
 .project .film-toggle video::-webkit-media-controls-start-playback-button{display:none!important}
 
-.landing-view.works-filtered .card-cover,.work-filter[hidden],.project-thumbnail[hidden]{display:none}
-.work-filter{display:flex;align-items:baseline;gap:1.25em;margin:0 var(--text-inset) 24px}
-.work-filter h1{margin:0;font-weight:500;font-size:clamp(22px,3vw,42px);line-height:1.2}
-.work-filter a{font-size:13px;text-decoration:underline;text-underline-offset:.2em}
+.landing-view.works-filtered .card-cover,.project-thumbnail[hidden]{display:none}
 .work-caption{display:none}
 .works-filtered .work-caption{display:block;align-self:start;font-size:14px}
-@media(max-width:1000px){.works-filtered .landing-info{display:none}}
 .card-cover{display:none}
 .landing-view .card-cover{
   position:relative;display:block;height:100vh;height:100svh;overflow:hidden;background:#cfd7df;
@@ -682,7 +684,7 @@ body:not(.landing-view) .sheet.intro:empty{display:none}
      <a href="#works-book" data-types="북디자인" data-role-name="북" tabindex="-1"><span>북디자인</span></a>
      <a href="#works-poster" data-types="포스터 디자인" data-role-name="포스터" tabindex="-1"><span>포스터 디자인</span></a>
      <a href="#works-goods" data-types="굿즈디자인" data-role-name="굿즈" tabindex="-1"><span>굿즈디자인</span></a>
-     <a href="#works-package" data-types="패키지|패키지디자인" data-role-name="패키지" tabindex="-1"><span>패키지디자인</span></a>
+     <a href="#works-package-design" data-types="패키지디자인|패키지" data-role-name="패키지" tabindex="-1"><span>패키지디자인</span></a>
      <a href="#works-web" data-types="웹디자인" data-role-name="웹" tabindex="-1"><span>웹디자인</span></a>
      <a href="#works-typesetting" data-types="조판 디자인" tabindex="-1"><span>조판</span></a>
      <a href="#works-space" data-types="공간디자인" data-role-name="공간" tabindex="-1"><span>공간디자인</span></a>
@@ -1213,14 +1215,10 @@ let hoveredProject = null;
 let focusedProject = null;
 function updateCategoryHighlight() {
   const activeProject = hoveredProject || focusedProject;
-  const categories = projectCategories.get(activeProject) || [];
+  const categories = fields.has(location.hash) ? [] : projectCategories.get(activeProject) || [];
   categoryList.classList.toggle('has-highlight', categories.length > 0);
   categoryItems.forEach(item => item.classList.toggle('is-active', categories.includes(item.dataset.category)));
 }
-window.addEventListener('hashchange', () => {
-  hoveredProject = focusedProject = null;
-  updateCategoryHighlight();
-});
 let lastWorkList = '#main';
 function syncLandingView() {
   resetCardTilt();
@@ -1229,8 +1227,13 @@ function syncLandingView() {
   if (!projectSelected) lastWorkList = field ? location.hash : '#main';
   document.body.classList.toggle('landing-view', !projectSelected);
   document.body.classList.toggle('works-filtered', Boolean(field));
-  filterBar.hidden = !field;
-  if (field) filterTitle.textContent = field.label + ' 작업';
+  hoveredProject = focusedProject = null;
+  updateCategoryHighlight();
+  for (const item of categoryItems) {
+    const label = item.querySelector('.category-label');
+    if (item.dataset.category === field?.types[0]) label.setAttribute('aria-current', 'true');
+    else label.removeAttribute('aria-current');
+  }
   overview.setAttribute('aria-label', field ? field.label + ' 작업' : '전체 작업');
   projects.forEach((project, index) => {
     overview.children[index].hidden = Boolean(field && !field.types.some(type => projectCategories.get(project).includes(type)));
@@ -1325,15 +1328,7 @@ projects.forEach((project, index) => {
   card.append(frame, caption);
   overview.append(card);
 });
-const filterBar = document.createElement('div');
-filterBar.className = 'work-filter';
-filterBar.hidden = true;
-const filterTitle = document.createElement('h1');
-const allWork = document.createElement('a');
-allWork.href = '#main';
-allWork.textContent = '전체 작업 보기';
-filterBar.append(filterTitle, allWork);
-document.querySelector('main').prepend(filterBar, overview);
+document.querySelector('main').prepend(overview);
 syncLandingView();
 const backButton = document.createElement('button');
 backButton.className = 'portfolio-back';
