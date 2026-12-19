@@ -431,7 +431,7 @@ body:not(.landing-view) .page-context .context-project{padding-top:28px;display:
 .landing-info .info-title{font:inherit;line-height:1.6;margin:0 0 16px}
 .landing-info address{font:inherit;margin:0}
 .landing-info address a{margin:0 0 2px}
-.landing-view{--work-label-size:calc(1.44 * var(--info-font-size));--works-start:max(92px,calc(var(--header-height) + 32px))}
+.landing-view{--work-label-size:calc(1.44 * var(--info-font-size));--works-start:calc(var(--header-height) + clamp(50px,6vw,88px))}
 .thumbnail-title{display:block;align-self:stretch;padding:4px 0 5px;font-size:var(--work-label-size);font-weight:500;line-height:1.15;letter-spacing:-.04em;word-break:keep-all;overflow-wrap:anywhere}
 .landing-info .info-categories{position:relative;display:flex;flex-wrap:wrap;align-items:flex-start;gap:5px;list-style:none;padding:3px 0 0;margin:0}
 .landing-info .category-label{display:block;max-width:100%;border:1px solid var(--fg);border-radius:999px;background:transparent;padding:.17em .48em .10em;font:inherit;font-size:var(--work-label-size);line-height:1.16;letter-spacing:-.04em;cursor:pointer}
@@ -440,7 +440,7 @@ body:not(.landing-view) .page-context .context-project{padding-top:28px;display:
 .work-results{list-style:none;padding:0;margin:0 0 10px;max-height:36dvh;overflow:auto;font-size:calc(var(--info-font-size) * 1.08);line-height:1.55}
 .work-results:empty{display:none}
 .work-results a{display:block}
-.work-search{display:flex;align-items:center;border:1px solid var(--fg);border-radius:999px;background:var(--bg);font-size:var(--work-label-size);padding:0 .48em}
+.work-search{display:none;align-items:center;border:1px solid var(--fg);border-radius:999px;background:var(--bg);font-size:var(--work-label-size);padding:0 .48em}
 .work-search input,.work-search button{color:inherit;background:transparent;border:0;font:inherit}
 .work-search input{width:100%;min-width:0;padding:.15em 0}
 .work-search input::placeholder{color:#fff;opacity:1}
@@ -451,7 +451,7 @@ body:not(.landing-view) .page-context .context-project{padding-top:28px;display:
  .landing-view main{padding-bottom:70px}
 }
 @media(min-width:1001px){
- .landing-view .landing-info{position:fixed;top:calc(var(--works-start) + 3px - .17 * var(--work-label-size));right:var(--text-inset);width:calc((100vw - 2 * var(--text-inset) - 3 * var(--lane-gap)) * .25);max-height:calc(100dvh - 44px);overflow:auto}
+
  .landing-view .landing-overview{width:calc((100% - 2 * var(--text-inset) - 3 * var(--lane-gap)) * .75 + 2 * var(--lane-gap));margin-right:0}
 }
 @media(max-width:1000px){
@@ -533,9 +533,15 @@ body:not(.landing-view) #archive .sheet.gallery{gap:var(--media-gap)}
 .landing-tools details[open]>summary{text-decoration:underline;text-underline-offset:.2em}
 .landing-panel{position:absolute;top:calc(100% + 8px);right:0;z-index:3;background:var(--bg);width:max-content;max-width:88vw;max-height:60dvh;overflow:auto;padding:10px 14px;border:1px solid var(--fg);font-size:.9em}
 .landing-panel a,.landing-panel strong{display:block;padding:3px 0}
-@media(max-width:1000px){
- .landing-view .site-header .wordmark{grid-column:1/-1;width:min(calc(100% - 104px),510px)}
- .landing-view .landing-tools{grid-column:2;grid-row:1}
+.landing-view .site-header{grid-template-columns:minmax(0,1fr) auto minmax(150px,22%);align-items:center;row-gap:16px;background:var(--bg)}
+.landing-view .site-header .wordmark{grid-column:1;grid-row:1;width:min(100%,510px);transform:none}
+.landing-view .landing-tools{grid-column:2;align-self:center;z-index:1}
+.landing-view .work-search{display:flex;grid-column:3;grid-row:1;min-width:0;pointer-events:auto}
+.landing-view .site-header .landing-info{grid-column:1/-1;grid-row:2;justify-self:stretch;width:auto;padding:0}
+.landing-info .info-categories{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}
+.landing-info .category-label{white-space:nowrap}
+@media(max-width:760px){
+ .landing-view .site-header{grid-template-columns:minmax(0,1fr) auto minmax(78px,24%);gap:12px 8px}
 }
 .project-facts{margin-top:1.2em;font-size:.92em}
 .project-facts summary{cursor:pointer}
@@ -565,14 +571,15 @@ body:not(.landing-view) #archive .sheet.gallery{gap:var(--media-gap)}
   <details><summary>목차</summary><div class="landing-panel" id="work-index"></div></details>
   <details><summary>Info</summary><div class="landing-panel"><strong>김나현 · Kim Nahyun</strong><a href="mailto:nahyunkim.ee@gmail.com">nahyunkim.ee@gmail.com</a><a href="https://www.instagram.com/bonenlem/" target="_blank" rel="noopener noreferrer">@bonenlem</a></div></details>
  </div>
+<form class="work-search" role="search">
+    <input type="search" aria-label="작품명 또는 분류 검색" placeholder="Search:" autocomplete="off" aria-controls="work-results">
+    <button type="submit" aria-label="작품 검색"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 7"/></svg></button>
+   </form>
  <aside class="identity landing-info" aria-label="작품 분류와 검색">
   <ul class="info-categories" aria-label="작품 분류"></ul>
   <div class="work-finder">
    <ul class="work-results" id="work-results" aria-label="작품 목록" aria-live="polite"></ul>
-   <form class="work-search" role="search">
-    <input type="search" aria-label="작품명 또는 분류 검색" placeholder="Search:" autocomplete="off" aria-controls="work-results">
-    <button type="submit" aria-label="작품 검색"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 7"/></svg></button>
-   </form>
+
   </div>
  </aside>
  
