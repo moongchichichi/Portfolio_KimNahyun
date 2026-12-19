@@ -5,7 +5,7 @@
 <meta name="color-scheme" content="dark"><meta name="description" content="김나현의 그래픽 디자인 포트폴리오. 한글 세로쓰기, 한국의 옛 문장부호 아카이브, 에디션, 종이나라 리브랜딩, 네이버 시리즈 명문장 레터링.">
 <title>Kim Nahyun — Portfolio</title>
 <style>@font-face{font-family:Portfolio Sans;src:local('Pretendard Medium'),local('Pretendard-Medium');font-weight:500;font-display:swap}
-:root{--art-inset:clamp(6px,.7vw,10px);--bg:#1c1c1c;--fg:#fff;--muted:#c5c5c5;--header-height:196px;--gutter:2.93vw;color-scheme:dark;font-family:'Portfolio Sans',Pretendard,'Apple SD Gothic Neo','Noto Sans KR',Arial,sans-serif;font-weight:500;background:var(--bg);color:var(--fg)}
+:root{--art-inset:clamp(6px,.7vw,10px);--bg:#000;--fg:#fff;--work-stroke:1px solid var(--fg);--muted:#c5c5c5;--header-height:196px;--gutter:2.93vw;color-scheme:dark;font-family:'Portfolio Sans',Pretendard,'Apple SD Gothic Neo','Noto Sans KR',Arial,sans-serif;font-weight:500;background:var(--bg);color:var(--fg)}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:var(--header-height)}body{margin:0;background:var(--bg)}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}a:hover{text-decoration:underline;text-underline-offset:.18em}button,a{-webkit-tap-highlight-color:transparent}button:focus-visible,a:focus-visible{outline:1px solid white;outline-offset:5px}p,h2,figure,dl,dd{margin:0}button{border:0;border-radius:0}::selection{background:white;color:black}
 .skip-link{position:fixed;z-index:100;left:20px;top:-100px;background:white;color:black;padding:12px}.skip-link:focus{top:15px}
 .site-header{position:fixed;top:0;left:0;width:100%;z-index:20;background:transparent;display:grid;grid-template-columns:42% 30% 28%;align-items:start;padding:30px var(--gutter) 35px;min-height:196px;gap:0}
@@ -214,7 +214,7 @@ footer{min-height:220px;padding:40px 20px;font-size:24px}footer p:nth-child(2){b
 .landing-view main{padding-top:var(--works-start)}
 .landing-view .landing-overview{display:block;position:relative;--work-columns:4;--work-gap:4px;margin:0 var(--text-inset) 24px}
 .project-thumbnail{display:flex;flex-direction:column;gap:0;min-height:0;min-width:0;font-size:12px;line-height:1.5}
-.thumbnail-image{flex:0 0 auto;width:100%;padding:var(--art-inset);overflow:hidden;border-radius:0;background:#000}
+.thumbnail-image{flex:0 0 auto;width:100%;padding:var(--art-inset);overflow:hidden;border:var(--work-stroke);border-radius:0;background:var(--bg)}
 .thumbnail-image img{display:block;width:100%;height:auto;aspect-ratio:var(--cover-ratio);object-fit:contain;object-position:center}
 .portfolio-back{
  display:none;position:fixed;z-index:21;top:max(9px,env(safe-area-inset-top,0px));right:max(var(--text-inset),env(safe-area-inset-right,0px));
@@ -434,7 +434,7 @@ body:not(.landing-view) .page-context .context-project{padding-top:28px;display:
 .landing-view{--work-label-size:calc(1.44 * var(--info-font-size));--works-start:calc(var(--header-height) + clamp(50px,6vw,88px))}
 .thumbnail-title{display:block;align-self:stretch;padding:4px 0 5px;font-size:var(--work-label-size);font-weight:500;line-height:1.15;letter-spacing:-.04em;word-break:keep-all;overflow-wrap:anywhere}
 .landing-info .info-categories{position:relative;display:flex;flex-wrap:wrap;align-items:flex-start;gap:5px;list-style:none;padding:3px 0 0;margin:0}
-.landing-info .category-label{display:block;max-width:100%;border:1px solid var(--fg);border-radius:999px;background:transparent;padding:.17em .48em .10em;font:inherit;font-size:var(--work-label-size);line-height:1.16;letter-spacing:-.04em;cursor:pointer}
+.landing-info .category-label{display:block;max-width:100%;border:var(--work-stroke);border-radius:999px;background:transparent;padding:.17em .48em .10em;font:inherit;font-size:var(--work-label-size);line-height:1.16;letter-spacing:-.04em;cursor:pointer}
 .landing-info .is-active>.category-label,.landing-info .category-label[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
 .work-finder{position:fixed;bottom:max(18px,env(safe-area-inset-bottom));right:var(--text-inset);width:calc((100vw - 2 * var(--text-inset) - 3 * var(--lane-gap)) * .25);padding-right:16px}
 .work-results{list-style:none;padding:0;margin:0 0 10px;max-height:36dvh;overflow:auto;font-size:calc(var(--info-font-size) * 1.08);line-height:1.55}
