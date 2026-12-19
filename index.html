@@ -208,26 +208,13 @@ footer{min-height:220px;padding:40px 20px;font-size:24px}footer p:nth-child(2){b
  .side-gallery .image-rail>.media{order:var(--image-order)}
 }
 
-/* Project 1: half the spacing between gallery images. */
-#hangeul .image-rail{gap:16px}
-@media(min-width:1001px){
- #hangeul .sheet.gallery,#hangeul .sheet.photo-sheet{row-gap:calc(var(--lane-gap) / 2);margin-bottom:40px}
-}
-@media(max-width:1000px){
- #hangeul .sheet.gallery,#hangeul .sheet.photo-sheet{gap:12px;margin-bottom:24px}
-}
-@media(max-width:760px){
- #hangeul .sheet.gallery,#hangeul .sheet.photo-sheet{gap:9px}
-}
-
-
 /* Five desktop thumbnails per row, with compact spacing based on image height. */
 .landing-overview{display:none}
 .landing-view .project,.landing-view footer,.landing-view .page-context{display:none}
 .landing-view main{padding-top:var(--works-start)}
 .landing-view .landing-overview{display:block;position:relative;--work-columns:4;--work-gap:4px;margin:0 var(--text-inset) 24px}
 .project-thumbnail{display:flex;flex-direction:column;gap:0;min-height:0;min-width:0;font-size:12px;line-height:1.5}
-.thumbnail-image{flex:0 0 auto;width:100%;padding:var(--art-inset);overflow:hidden;border-radius:4px;background:#000}
+.thumbnail-image{flex:0 0 auto;width:100%;padding:var(--art-inset);overflow:hidden;border-radius:0;background:#000}
 .thumbnail-image img{display:block;width:100%;height:auto;aspect-ratio:var(--cover-ratio);object-fit:contain;object-position:center}
 .portfolio-back{
  display:none;position:fixed;z-index:21;top:max(9px,env(safe-area-inset-top,0px));right:max(var(--text-inset),env(safe-area-inset-right,0px));
@@ -293,31 +280,22 @@ body:not(.landing-view) .project{padding-bottom:calc(64px + env(safe-area-inset-
  body:not(.landing-view) .sheet{width:56%;margin-left:var(--text-inset);margin-right:0;padding-left:0;padding-right:0}
 }
 
-/* Match the visible book width, excluding the spreads' black surroundings. */
-#edition .sheet .image-rail .media[data-image="edition-cover"]{width:100%;align-self:center}
 #edition .sheet.intro{min-height:0;margin-bottom:32px;padding:0}
 @media(max-width:1000px){
  #edition .sheet.gallery{grid-template-columns:minmax(0,1fr)}
  #edition .sheet .image-rail .media{grid-column:1!important}
- #edition .sheet .image-rail .media[data-image="edition-cover"]{justify-self:center}
 }
 
-/* Use the same gutters for the archive and the paired product galleries. */
-:is(#archive,#morning-juice,#posterr,#jongienara){--media-gap:10px}
+/* Artwork spacing across all project detail pages. */
+.project{--media-gap:10px}
 @media(max-width:1000px){
- :is(#archive,#morning-juice,#posterr,#jongienara){--media-gap:6px}
+ .project{--media-gap:6px}
 }
-#archive .sheet.gallery{gap:var(--media-gap)}
 img[src$="/poster_mockup.png"]{filter:url(#archive-black-point)}
 
-/* Leave five eighths of each successive sheet visible behind the one on its left. */
-#archive .archive-image-group{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;min-width:0}
-#archive .archive-sheet-group{grid-column:1/-1;grid-row:2;grid-template-columns:repeat(4,minmax(0,5fr)) minmax(0,8fr);isolation:isolate}
-#archive .archive-sheet-group>.media:not(:last-child){width:160%;max-width:none}
-#archive .archive-sheet-group>.media:not(:last-child)::after{
- content:"";position:absolute;inset:0 auto 0 100%;width:24%;pointer-events:none;
- background:linear-gradient(to right,rgba(0,0,0,.36),rgba(0,0,0,.22) 32%,rgba(0,0,0,.08) 68%,transparent)
-}
+#archive .archive-image-group{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;min-width:0;gap:var(--media-gap)}
+#archive .archive-sheet-group{grid-column:1/-1;grid-row:2;grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:760px){#archive .archive-sheet-group{grid-template-columns:repeat(2,minmax(0,1fr))}}
 #archive .archive-sheet-group .image-button:focus-visible{outline-offset:-3px;outline-color:#3573de}
 #archive .rail-hero{
  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-column:1/-1;grid-row:1;
@@ -330,9 +308,6 @@ img[src$="/poster_mockup.png"]{filter:url(#archive-black-point)}
 #archive .rail-hero .image-button,#archive .rail-hero img{width:100%;height:auto;aspect-ratio:auto}
 #archive .archive-poster-group{grid-column:1;grid-row:3}
 #archive .archive-cards-group{grid-column:2;grid-row:3}
-@media(min-width:561px){
- #archive .archive-cards-group{margin-top:calc(2 * var(--media-gap))}
-}
 @media(min-width:1001px){
  /* Keep the original three-lane artwork width and the separate copy gutter. */
  #archive .sheet.gallery{
@@ -391,20 +366,17 @@ img[src$="/poster_mockup.png"]{filter:url(#archive-black-point)}
 @media(max-width:1000px){.description .copy-en{margin-top:24px;padding-top:18px}}
 
 /* Shared archive-style paired galleries, leaving the fixed copy column free. */
-.sheet .paired-image-group{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:24px;min-width:0;grid-column:1/4;grid-row:1}
+.sheet .paired-image-group{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:var(--media-gap);min-width:0;grid-column:1/4;grid-row:1}
 .sheet .paired-image-group>.media{position:relative;left:auto;top:auto;width:100%;height:auto;max-width:none;margin:0;grid-column:auto;grid-row:auto;order:initial;min-width:0}
 .sheet .paired-image-group .image-button{width:100%;height:auto;aspect-ratio:auto}
 .sheet .paired-image-group img{width:100%;height:auto;object-fit:contain}
-#hangeul .paired-image-group{gap:12px}
-:is(#morning-juice,#posterr) .paired-image-group,#jongienara .product-films .paired-image-group{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--media-gap)}
-#edition .paired-image-group>.media[data-image="edition-cover"]{width:100%;justify-self:center}
+:is(#morning-juice,#posterr) .paired-image-group,#jongienara .product-films .paired-image-group{grid-template-columns:repeat(2,minmax(0,1fr))}
+#edition .paired-image-group{grid-template-columns:minmax(0,1fr)}
 @media(max-width:1000px){
- .sheet .paired-image-group{grid-column:1/-1;gap:12px}
- #hangeul .paired-image-group{gap:10px}
+ .sheet .paired-image-group{grid-column:1/-1}
 }
 @media(max-width:560px){
- .sheet .paired-image-group{grid-template-columns:minmax(0,1fr);gap:20px}
- #hangeul .paired-image-group{gap:10px}
+ .sheet .paired-image-group{grid-template-columns:minmax(0,1fr)}
 }
 
 /* Shared label and value alignment across all project information. */
@@ -443,7 +415,7 @@ body:not(.landing-view) .page-context .context-project{padding-top:28px;display:
 
 /* Stack full-width artwork in a single column. */
 #naver-series .paired-image-group,#lettering-postcard .paired-image-group{grid-template-columns:minmax(0,1fr)}
-#jongienara .paired-image-group>.media[data-image="jongienara-collection"]{grid-column:1/-1;margin-top:24px}
+#jongienara .paired-image-group>.media[data-image="jongienara-collection"]{grid-column:1/-1}
 
 /* A fixed image box prevents the book slideshow from moving adjacent artwork. */
 .sheet .paired-image-group .slideshow .image-button{aspect-ratio:4000 / 4962}
@@ -461,7 +433,7 @@ body:not(.landing-view) .page-context .context-project{padding-top:28px;display:
 .landing-info address a{margin:0 0 2px}
 .landing-view{--work-label-size:calc(1.44 * var(--info-font-size));--works-start:max(92px,calc(var(--header-height) + 32px))}
 .thumbnail-title{display:block;align-self:stretch;padding:4px 0 5px;font-size:var(--work-label-size);font-weight:500;line-height:1.15;letter-spacing:-.04em;word-break:keep-all;overflow-wrap:anywhere}
-.landing-info .info-categories{position:relative;display:flex;flex-wrap:wrap;align-items:flex-start;gap:5px;list-style:none;padding:0;margin:0}
+.landing-info .info-categories{position:relative;display:flex;flex-wrap:wrap;align-items:flex-start;gap:5px;list-style:none;padding:3px 0 0;margin:0}
 .landing-info .category-label{display:block;max-width:100%;border:1px solid var(--fg);border-radius:999px;background:transparent;padding:.17em .48em .10em;font:inherit;font-size:var(--work-label-size);line-height:1.16;letter-spacing:-.04em;cursor:pointer}
 .landing-info .is-active>.category-label,.landing-info .category-label[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
 .work-finder{position:fixed;bottom:max(18px,env(safe-area-inset-bottom));right:var(--text-inset);width:calc((100vw - 2 * var(--text-inset) - 3 * var(--lane-gap)) * .25);padding-right:16px}
@@ -517,7 +489,10 @@ button:focus-visible,a:focus-visible{outline-color:var(--fg)}
  body:not(.landing-view) .page-context .context-project{transform:translateY(var(--masthead-scroll-offset,0px))}
 }
 /* Keep the first artwork below the contact masthead. */
-body:not(.landing-view) .sheet.intro:empty{display:none}
+body:not(.landing-view) .project>.sheet.intro:not(:has(.media)){display:none}
+body:not(.landing-view) .project>.sheet{margin-block:0 var(--media-gap)}
+body:not(.landing-view) .project>.sheet.intro{min-height:0;padding-block:0}
+body:not(.landing-view) #archive .sheet.gallery{gap:var(--media-gap)}
 @media(min-width:1001px){
  body:not(.landing-view) main{padding-top:62px}
  body:not(.landing-view) .project>.sheet:first-of-type{margin-top:0;padding-top:0}
@@ -666,13 +641,11 @@ body:not(.landing-view) .sheet.intro:empty{display:none}
  <button class="image-button" type="button" aria-label="한국의 옛 문장부호 아카이브 포스터 목업 크게 보기"><img src="images/poster_mockup.png" alt="한국의 옛 문장부호 아카이브 포스터 목업" loading="lazy" decoding="async" width="2500" height="3500"></button>
 </figure></div>
 </section>
-<section id="edition" class="project" data-type="Editorial" aria-label="에디션(Edit: tion)">
-<div class="sheet intro" aria-label="에디션 소개"><div class="at date" style="--x:2.92857%;--y:5.07614%;--w:35.71429%;">2026.02.01–2026.09.23</div><div class="at project-title" style="--x:51.00000%;--y:5.07614%;--w:44.28571%;"><span>(3)</span><h2>에디션(Edit: tion)</h2></div><div class="at metadata" style="--x:2.92857%;--y:50.76142%;--w:47.85714%;"><dl><div><dt>장소</dt><dd>홍익대학교 홍문관 777</dd></div><div><dt>기간</dt><dd>2026.08.31 – 2026.09.04</dd></div><div><dt>주최</dt><dd><img class="sponsor-marks" src="images/web/logo-dark-transparent.png" alt="한글꼴연구회 × 프로토"></dd></div><div><dt>기획</dt><dd>김나현 / 김다현</dd></div><div><dt>유형</dt><dd>북디자인, 웹디자인</dd></div><div><dt>매체</dt><dd>진(zine), 웹사이트</dd></div></dl></div><div class="at description" style="--x:59.50000%;--y:13.95939%;--w:36.42857%;"><div class="copy-ko" lang="ko"><p>하나의 원본을 진(zine)과 웹사이트로 각각 편집했습니다. 두 편집본을 오가며, 매체가 달라질 때 원본에서 어떤 부분이 남고 어떤 부분이 사라지는지 살펴보는 작업입니다.</p><p>신문과 일기, 지도에서 일부를 잘라내거나 확대하고, 남은 요소를 반복하거나 순서를 바꿨습니다. 같은 자료에서도 무엇을 골라 어디에 놓느냐에 따라 전혀 다른 해석이 생기는 과정을 두 매체에 담았습니다.</p></div><div class="copy-en" lang="en"><p>We edited the same source material twice, once as a zine and once as a website. Moving between the two editions reveals what each medium preserves and what it leaves out.</p><p>We cropped and enlarged fragments of newspapers, diaries, and maps, then repeated or reordered what remained. The two editions trace how a change in selection or placement can lead to a different reading of the same material.</p><details class="project-facts"><summary>Project details · Edit: tion</summary><dl><div><dt>Venue</dt><dd>Room 777, Hongmun Hall, Hongik University</dd></div><div><dt>Dates</dt><dd>2026.08.31 – 2026.09.04</dd></div><div><dt>Host</dt><dd>Hangeul Letterform Research Society × Proto</dd></div><div><dt>Planning</dt><dd>Kim Nahyun / Kim Dahyun</dd></div><div><dt>Disciplines</dt><dd>Book design, Web design</dd></div><div><dt>Paper</dt><dd>Cover: INSPER M Rough EU, 160 gsm. Text: Frontier Tough, 80 gsm.</dd></div><div><dt>Printing</dt><dd>Indigo digital printing</dd></div><div><dt>Binding</dt><dd>Perfect binding</dd></div><div><dt>Typefaces</dt><dd>Onul Samhwa Myeongjo</dd></div><div><dt>Media</dt><dd>Zine and website</dd></div></dl></details></div></div></div><div class="sheet gallery" aria-label="에디션 표지와 내지"><div class="at chapter-list" style="--x:2.92857%;--y:5.07614%;--w:45.71429%;"><dl><div><dt>챕터1</dt><dd>‘홈런 공장장’ 대신 짠물 마스크 필요하다</dd></div><div><dt>챕터2</dt><dd>Antifreeze</dd></div><div><dt>챕터3</dt><dd>[네이버지도] 홍익대 부근 3km</dd></div><div><dt>챕터4</dt><dd>2015년 11월 17일 김나현 일기</dd></div></dl></div><div class="at spec" style="--x:74.85714%;--y:5.07614%;--w:22.85714%;"><dl><div><dt>종이</dt><dd>표지&nbsp; 인스퍼M러프EU 160g<br>내지&nbsp; 프런티어터프 80g</dd></div><div><dt>인쇄</dt><dd>인디고 인쇄</dd></div><div><dt>제본</dt><dd>무선 제본</dd></div><div><dt>서체</dt><dd>Onul 삼화명조</dd></div></dl></div><div class="at label" style="--x:11.35714%;--y:21.82741%;--w:17.85714%;">표지</div><div class="at label" style="--x:31.00000%;--y:21.82741%;--w:17.85714%;">챕터1</div><figure class="at media" style="--x:11.28571%;--y:25.12690%;--w:12.50000%;--h:34.64467%;" data-image="edition-cover">
- <button class="image-button" type="button" aria-label="에디션 표지 크게 보기"><img src="images/edition-cover.png" alt="에디션 표지" loading="lazy" decoding="async" width="428" height="669"></button>
-</figure><figure class="at media" style="--x:31.00000%;--y:25.50761%;--w:19.78571%;--h:29.31472%;" data-image="edition-spread-01">
- <button class="image-button" type="button" aria-label="에디션 챕터1 펼침면 1 크게 보기"><img src="images/edition-spread-01.png" alt="에디션 챕터1 펼침면 1" loading="lazy" decoding="async" width="4962" height="3507"></button>
+<section id="edition" class="project" data-thumbnail-src="images/edition-spread-022.png" data-thumbnail-width="4962" data-thumbnail-height="3507" data-type="Editorial" aria-label="에디션(Edit: tion)">
+<div class="sheet intro" aria-label="에디션 소개"><div class="at date" style="--x:2.92857%;--y:5.07614%;--w:35.71429%;">2026.02.01–2026.09.23</div><div class="at project-title" style="--x:51.00000%;--y:5.07614%;--w:44.28571%;"><span>(3)</span><h2>에디션(Edit: tion)</h2></div><div class="at metadata" style="--x:2.92857%;--y:50.76142%;--w:47.85714%;"><dl><div><dt>장소</dt><dd>홍익대학교 홍문관 777</dd></div><div><dt>기간</dt><dd>2026.08.31 – 2026.09.04</dd></div><div><dt>주최</dt><dd><img class="sponsor-marks" src="images/web/logo-dark-transparent.png" alt="한글꼴연구회 × 프로토"></dd></div><div><dt>기획</dt><dd>김나현 / 김다현</dd></div><div><dt>유형</dt><dd>북디자인, 웹디자인</dd></div><div><dt>매체</dt><dd>진(zine), 웹사이트</dd></div></dl></div><div class="at description" style="--x:59.50000%;--y:13.95939%;--w:36.42857%;"><div class="copy-ko" lang="ko"><p>하나의 원본을 진(zine)과 웹사이트로 각각 편집했습니다. 두 편집본을 오가며, 매체가 달라질 때 원본에서 어떤 부분이 남고 어떤 부분이 사라지는지 살펴보는 작업입니다.</p><p>신문과 일기, 지도에서 일부를 잘라내거나 확대하고, 남은 요소를 반복하거나 순서를 바꿨습니다. 같은 자료에서도 무엇을 골라 어디에 놓느냐에 따라 전혀 다른 해석이 생기는 과정을 두 매체에 담았습니다.</p></div><div class="copy-en" lang="en"><p>We edited the same source material twice, once as a zine and once as a website. Moving between the two editions reveals what each medium preserves and what it leaves out.</p><p>We cropped and enlarged fragments of newspapers, diaries, and maps, then repeated or reordered what remained. The two editions trace how a change in selection or placement can lead to a different reading of the same material.</p><details class="project-facts"><summary>Project details · Edit: tion</summary><dl><div><dt>Venue</dt><dd>Room 777, Hongmun Hall, Hongik University</dd></div><div><dt>Dates</dt><dd>2026.08.31 – 2026.09.04</dd></div><div><dt>Host</dt><dd>Hangeul Letterform Research Society × Proto</dd></div><div><dt>Planning</dt><dd>Kim Nahyun / Kim Dahyun</dd></div><div><dt>Disciplines</dt><dd>Book design, Web design</dd></div><div><dt>Paper</dt><dd>Cover: INSPER M Rough EU, 160 gsm. Text: Frontier Tough, 80 gsm.</dd></div><div><dt>Printing</dt><dd>Indigo digital printing</dd></div><div><dt>Binding</dt><dd>Perfect binding</dd></div><div><dt>Typefaces</dt><dd>Onul Samhwa Myeongjo</dd></div><div><dt>Media</dt><dd>Zine and website</dd></div></dl></details></div></div></div><div class="sheet gallery" aria-label="에디션 내지 펼침면"><div class="at chapter-list" style="--x:2.92857%;--y:5.07614%;--w:45.71429%;"><dl><div><dt>챕터1</dt><dd>‘홈런 공장장’ 대신 짠물 마스크 필요하다</dd></div><div><dt>챕터2</dt><dd>Antifreeze</dd></div><div><dt>챕터3</dt><dd>[네이버지도] 홍익대 부근 3km</dd></div><div><dt>챕터4</dt><dd>2015년 11월 17일 김나현 일기</dd></div></dl></div><div class="at spec" style="--x:74.85714%;--y:5.07614%;--w:22.85714%;"><dl><div><dt>종이</dt><dd>표지&nbsp; 인스퍼M러프EU 160g<br>내지&nbsp; 프런티어터프 80g</dd></div><div><dt>인쇄</dt><dd>인디고 인쇄</dd></div><div><dt>제본</dt><dd>무선 제본</dd></div><div><dt>서체</dt><dd>Onul 삼화명조</dd></div></dl></div><div class="at label" style="--x:31.00000%;--y:21.82741%;--w:17.85714%;">챕터1</div><figure class="at media" style="--x:31.00000%;--y:25.50761%;--w:19.78571%;--h:29.31472%;" data-image="edition-spread-01">
+ <button class="image-button" type="button" aria-label="에디션 챕터1 펼침면 1 크게 보기"><img src="images/web/edition-spread-01-cropped.png" alt="에디션 챕터1 펼침면 1" loading="lazy" decoding="async" width="3549" height="3004"></button>
 </figure><figure class="at media" style="--x:31.00000%;--y:57.48731%;--w:19.78571%;--h:29.31472%;" data-image="edition-spread-02">
- <button class="image-button" type="button" aria-label="에디션 챕터1 펼침면 2 크게 보기"><img src="images/edition-spread-02.png" alt="에디션 챕터1 펼침면 2" loading="lazy" decoding="async" width="4962" height="3507"></button>
+ <button class="image-button" type="button" aria-label="에디션 챕터1 펼침면 2 크게 보기"><img src="images/edition-spread-022.png" alt="에디션 챕터1 펼침면 2" loading="lazy" decoding="async" width="3549" height="3004"></button>
 </figure></div>
 </section>
 <section id="jongienara" class="project" data-cover="jongienara-book-front" data-type="Branding" aria-label="종이나라 리브랜딩 프로젝트">
@@ -1249,7 +1222,6 @@ if (archiveGallery) {
       const figure = archiveGallery.querySelector(`[data-image="${key}"]`);
       if (figure) {
         figure.classList.remove('featured');
-        if (className === 'archive-sheet-group') figure.style.zIndex = keys.length - group.childElementCount;
         group.append(figure);
       }
     }
