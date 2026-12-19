@@ -208,20 +208,12 @@ footer{min-height:220px;padding:40px 20px;font-size:24px}footer p:nth-child(2){b
  .side-gallery .image-rail>.media{order:var(--image-order)}
 }
 
-/* Five desktop thumbnails per row, with compact spacing based on image height. */
+/* Masonry thumbnails with open grid intersections. */
 .landing-overview{display:none}
 .landing-view .project,.landing-view footer,.landing-view .page-context{display:none}
 .landing-view main{padding-top:var(--works-start)}
 .landing-view .landing-overview{display:block;position:relative;--work-columns:4;--work-gap:4px;--work-row-gap:8px;margin:0 var(--text-inset) 24px}
-.landing-overview::before,.landing-overview::after{content:"";position:absolute;pointer-events:none}
-.landing-overview::before{inset:-12px 0 auto;border-top:var(--work-stroke)}
-.landing-overview::after{
- inset:0;
- /* One tile per masonry column, with a rule centered in its trailing gutter. */
- background-image:linear-gradient(to right,transparent calc(100% - var(--work-gap) / 2 - var(--work-stroke-width) / 2),var(--fg) 0 calc(100% - var(--work-gap) / 2 + var(--work-stroke-width) / 2),transparent 0);
- background-size:calc((100% + var(--work-gap)) / var(--work-columns)) 100%;
- background-repeat:repeat-x
-}
+.work-grid{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;fill:none;stroke:var(--fg);stroke-width:var(--work-stroke-width)}
 .project-thumbnail{display:flex;flex-direction:column;gap:0;min-height:0;min-width:0;font-size:12px;line-height:1.5}
 .thumbnail-image{flex:0 0 auto;width:100%;padding:var(--art-inset);overflow:hidden;border-radius:var(--work-corner-radius);background:var(--bg)}
 .thumbnail-image img{display:block;width:100%;height:auto;aspect-ratio:var(--cover-ratio);object-fit:contain;object-position:center}
@@ -441,11 +433,6 @@ body:not(.landing-view) .page-context .context-project{padding-top:28px;display:
 /* Half the category button height: line box, vertical padding, and both borders. */
 :root{--work-label-size:calc(1.44 * var(--info-font-size));--work-corner-radius:calc(.715 * var(--work-label-size) + 1px);}
 .landing-view{--works-start:calc(var(--header-height) + clamp(50px,6vw,88px))}
-.project-thumbnail.has-work-above::before{
- content:"";position:absolute;pointer-events:none;
- top:calc((0px - var(--work-row-gap) - var(--work-stroke-width)) / 2);
- left:var(--rule-left);right:var(--rule-right);border-top:var(--work-stroke)
-}
 .thumbnail-title{display:block;align-self:stretch;padding:4px 0 5px 8px;font-size:calc(.9 * var(--work-label-size));font-family:Pretendard,'Apple SD Gothic Neo','Noto Sans KR',Arial,sans-serif;font-weight:400;line-height:1.15;letter-spacing:-.04em;word-break:keep-all;overflow-wrap:anywhere}
 .landing-info .info-categories{position:relative;display:flex;flex-wrap:wrap;align-items:flex-start;gap:5px;list-style:none;padding:3px 0 0;margin:0}
 .landing-info .category-label{display:block;max-width:100%;border:var(--work-stroke);border-radius:var(--work-corner-radius);background:transparent;padding:.17em .48em .10em;font:inherit;font-size:var(--work-label-size);line-height:1.16;letter-spacing:-.04em;cursor:pointer}
@@ -1095,6 +1082,14 @@ projects.forEach((project, index) => {
   card.append(title, frame);
   overview.append(card);
 });
+const thumbnails = [...overview.children];
+const grid = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+grid.classList.add('work-grid');
+grid.setAttribute('aria-hidden', 'true');
+grid.setAttribute('focusable', 'false');
+const gridLines = document.createElementNS(grid.namespaceURI, 'path');
+grid.append(gridLines);
+overview.append(grid);
 document.querySelector('main').prepend(overview);
 function placeThumbnails() {
   const width = overview.getBoundingClientRect().width;
@@ -1104,20 +1099,42 @@ function placeThumbnails() {
   const gap = parseFloat(style.getPropertyValue('--work-gap'));
   const rowGap = parseFloat(style.getPropertyValue('--work-row-gap'));
   const cardWidth = (width - (columns - 1) * gap) / columns;
-  const cards = [...overview.children];
+  const pitch = cardWidth + gap;
+  const clearance = 6;
+  const headerLineY = -12 + parseFloat(style.getPropertyValue('--work-stroke-width')) / 2;
+  const dividers = Array.from({length: columns - 1}, (_, index) => ({
+    x: (index + 1) * pitch - gap / 2, cuts: []
+  }));
+  const segments = [];
+  function addHorizontal(column, y) {
+    const left = dividers[column - 1];
+    const right = dividers[column];
+    segments.push(`M${left ? left.x + clearance : 0} ${y}H${right ? right.x - clearance : width}`);
+    if (left) left.cuts.push(y);
+    if (right) right.cuts.push(y);
+  }
+  for (let column = 0; column < columns; column++) addHorizontal(column, headerLineY);
   const bottoms = Array(columns).fill(0);
-  for (const card of cards) card.style.width = cardWidth + 'px';
-  const heights = cards.map(card => card.getBoundingClientRect().height);
-  cards.forEach((card, index) => {
+  for (const card of thumbnails) card.style.width = cardWidth + 'px';
+  const heights = thumbnails.map(card => card.getBoundingClientRect().height);
+  thumbnails.forEach((card, index) => {
     const shortest = bottoms.indexOf(Math.min(...bottoms));
-    card.classList.toggle('has-work-above', bottoms[shortest] > 0);
-    card.style.setProperty('--rule-left', (shortest === 0 ? 0 : -gap / 2) + 'px');
-    card.style.setProperty('--rule-right', (shortest === columns - 1 ? 0 : -gap / 2) + 'px');
-    card.style.left = shortest * (cardWidth + gap) + 'px';
+    if (bottoms[shortest] > 0) addHorizontal(shortest, bottoms[shortest] - rowGap / 2);
+    card.style.left = shortest * pitch + 'px';
     card.style.top = bottoms[shortest] + 'px';
     bottoms[shortest] += heights[index] + rowGap;
   });
-  overview.style.height = Math.max(...bottoms) - rowGap + 'px';
+  const height = Math.max(...bottoms) - rowGap;
+  overview.style.height = height + 'px';
+  for (const {x, cuts} of dividers) {
+    let start = headerLineY;
+    for (const y of cuts) {
+      if (y - clearance > start) segments.push(`M${x} ${start}V${y - clearance}`);
+      start = Math.max(start, y + clearance);
+    }
+    if (height > start) segments.push(`M${x} ${start}V${height}`);
+  }
+  gridLines.setAttribute('d', segments.join(' '));
 }
 placeThumbnails();
 document.fonts.ready.then(placeThumbnails);
