@@ -5,7 +5,7 @@
 <meta name="color-scheme" content="dark"><meta name="description" content="김나현의 그래픽 디자인 포트폴리오. 한글 세로쓰기, 한국의 옛 문장부호 아카이브, 에디션, 종이나라 리브랜딩, 네이버 시리즈 명문장 레터링.">
 <title>Kim Nahyun — Portfolio</title>
 <style>@font-face{font-family:Portfolio Sans;src:local('Pretendard Medium'),local('Pretendard-Medium');font-weight:500;font-display:swap}
-:root{--art-inset:clamp(6px,.7vw,10px);--bg:#000;--fg:#fff;--work-stroke:1px solid var(--fg);--muted:#c5c5c5;--header-height:196px;--gutter:2.93vw;color-scheme:dark;font-family:'Portfolio Sans',Pretendard,'Apple SD Gothic Neo','Noto Sans KR',Arial,sans-serif;font-weight:500;background:var(--bg);color:var(--fg)}
+:root{--art-inset:clamp(6px,.7vw,10px);--bg:#000;--fg:#fff;--work-stroke-width:1px;--work-stroke:var(--work-stroke-width) solid var(--fg);--muted:#c5c5c5;--header-height:196px;--gutter:2.93vw;color-scheme:dark;font-family:'Portfolio Sans',Pretendard,'Apple SD Gothic Neo','Noto Sans KR',Arial,sans-serif;font-weight:500;background:var(--bg);color:var(--fg)}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:var(--header-height)}body{margin:0;background:var(--bg)}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}a:hover{text-decoration:underline;text-underline-offset:.18em}button,a{-webkit-tap-highlight-color:transparent}button:focus-visible,a:focus-visible{outline:1px solid white;outline-offset:5px}p,h2,figure,dl,dd{margin:0}button{border:0;border-radius:0}::selection{background:white;color:black}
 .skip-link{position:fixed;z-index:100;left:20px;top:-100px;background:white;color:black;padding:12px}.skip-link:focus{top:15px}
 .site-header{position:fixed;top:0;left:0;width:100%;z-index:20;background:transparent;display:grid;grid-template-columns:42% 30% 28%;align-items:start;padding:30px var(--gutter) 35px;min-height:196px;gap:0}
@@ -212,9 +212,18 @@ footer{min-height:220px;padding:40px 20px;font-size:24px}footer p:nth-child(2){b
 .landing-overview{display:none}
 .landing-view .project,.landing-view footer,.landing-view .page-context{display:none}
 .landing-view main{padding-top:var(--works-start)}
-.landing-view .landing-overview{display:block;position:relative;--work-columns:4;--work-gap:4px;margin:0 var(--text-inset) 24px}
+.landing-view .landing-overview{display:block;position:relative;--work-columns:4;--work-gap:4px;--work-row-gap:8px;margin:0 var(--text-inset) 24px}
+.landing-overview::before,.landing-overview::after{content:"";position:absolute;pointer-events:none}
+.landing-overview::before{inset:-12px 0 auto;border-top:var(--work-stroke)}
+.landing-overview::after{
+ inset:0;
+ /* One tile per masonry column, with a rule centered in its trailing gutter. */
+ background-image:linear-gradient(to right,transparent calc(100% - var(--work-gap) / 2 - var(--work-stroke-width) / 2),var(--fg) 0 calc(100% - var(--work-gap) / 2 + var(--work-stroke-width) / 2),transparent 0);
+ background-size:calc((100% + var(--work-gap)) / var(--work-columns)) 100%;
+ background-repeat:repeat-x
+}
 .project-thumbnail{display:flex;flex-direction:column;gap:0;min-height:0;min-width:0;font-size:12px;line-height:1.5}
-.thumbnail-image{flex:0 0 auto;width:100%;padding:var(--art-inset);overflow:hidden;border:var(--work-stroke);border-radius:0;background:var(--bg)}
+.thumbnail-image{flex:0 0 auto;width:100%;padding:var(--art-inset);overflow:hidden;border-radius:var(--work-corner-radius);background:var(--bg)}
 .thumbnail-image img{display:block;width:100%;height:auto;aspect-ratio:var(--cover-ratio);object-fit:contain;object-position:center}
 .portfolio-back{
  display:none;position:fixed;z-index:21;top:max(9px,env(safe-area-inset-top,0px));right:max(var(--text-inset),env(safe-area-inset-right,0px));
@@ -266,17 +275,17 @@ body:not(.landing-view) .site-header .wordmark{grid-row:1;align-self:start;margi
 
 /* One project per view, with stationary text and a scrolling image gallery. */
 .project[hidden],body:not(.landing-view) footer{display:none!important}
-.fixed-project-copy{position:fixed;z-index:10;top:calc(var(--header-height) + 24px);right:var(--text-inset);width:calc((100vw - 2 * var(--text-inset) - 3 * var(--lane-gap)) * .25);bottom:24px;pointer-events:none}
-.fixed-project-copy>.description{position:static;width:100%;max-width:22em;margin:0;font-size:14px;line-height:1.85;columns:auto;display:block;max-height:100%;overflow:auto;pointer-events:auto;scrollbar-width:thin}
-.fixed-project-copy .description p+p{margin-top:1em}
+.project-reading>.description{position:static;width:100%;max-width:22em;margin:0;font-size:var(--reading-base);line-height:var(--reading-leading);columns:auto;display:block;height:auto;overflow:visible}
+.project-reading .description p+p{margin-top:1em}
 /* Keep navigation at the viewport bottom while the artwork scrolls. */
 .project-pagination{display:flex;justify-content:space-between;gap:24px;margin:0;padding:0;font-size:12px;width:calc(75% - var(--text-inset));position:fixed;left:var(--text-inset);bottom:max(4px,env(safe-area-inset-bottom,0px));z-index:11;pointer-events:none}
 body:not(.landing-view) .project{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
 .project-pagination .next-project{margin-left:auto}
-.project-pagination a:hover{text-decoration:underline;text-underline-offset:4px}
+.project-pagination .arrow-chip{display:grid;place-items:center;width:2.6em;height:calc(2 * var(--work-corner-radius));font-size:var(--work-label-size);border:var(--work-stroke);border-radius:var(--work-corner-radius);background:transparent;color:var(--fg);-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px)}
+.project-pagination svg{display:block;width:1.1em;height:1.1em;filter:drop-shadow(0 1px 1px rgb(0 0 0 / .65))}
+.project-pagination .previous-project svg{transform:rotate(180deg)}
+.project-pagination a:is(:hover,:focus-visible) .arrow-chip{box-shadow:inset 0 0 0 1px currentColor}
 @media(max-width:1000px){
- .fixed-project-copy{width:calc(40vw - var(--text-inset));top:calc(var(--header-height) + 12px);bottom:16px}
- .fixed-project-copy>.description{font-size:12px;line-height:1.6}
  body:not(.landing-view) .sheet{width:56%;margin-left:var(--text-inset);margin-right:0;padding-left:0;padding-right:0}
 }
 
@@ -333,8 +342,7 @@ img[src$="/poster_mockup.png"]{filter:url(#archive-black-point)}
  body:not(.landing-view) .context-main{grid-column:1;grid-row:2}
  body:not(.landing-view) .context-spec{grid-column:2;grid-row:2}
  body:not(.landing-view) main{padding-top:32px}
- .fixed-project-copy{position:static;width:auto;margin:0 var(--text-inset) 32px;pointer-events:auto}
- .fixed-project-copy>.description{max-width:36em;max-height:none;overflow:visible;font-size:14px;line-height:1.8}
+ .project-reading>.description{max-width:36em;max-height:none;overflow:visible}
  body:not(.landing-view) .sheet{width:calc(100% - 2 * var(--text-inset));margin-left:var(--text-inset);margin-right:var(--text-inset);padding:0;min-height:0}
  body:not(.landing-view) .sheet.intro{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:28px}
  body:not(.landing-view) .sheet.intro>.media{grid-column:1/-1;width:100%;max-width:520px;justify-self:center}
@@ -355,7 +363,6 @@ img[src$="/poster_mockup.png"]{filter:url(#archive-black-point)}
  #archive .sheet.gallery{grid-template-columns:minmax(0,1fr)}
  #archive .archive-poster-group{width:88%;justify-self:center}
  #archive .archive-cards-group{grid-column:1;order:100}
- .fixed-project-copy>.description{font-size:13px}
  .page-context .context-main,.page-context .context-spec{overflow-wrap:anywhere;min-width:0}
 }
 
@@ -409,7 +416,7 @@ body:not(.landing-view) .page-context .context-project{padding-top:28px;display:
 .project-thumbnail,.project-thumbnail *{cursor:pointer}
 .project-thumbnail img{-webkit-user-drag:none;user-select:none}
 /* Project heading leads the right-hand information column. */
-.page-context .context-spec>.project-title{font-size:inherit;line-height:1.6;margin:0 0 16px}
+.page-context .context-spec>.project-title{font-size:1.26em;line-height:1.6;margin:0 0 16px}
 /* English and Korean share the same typography without a divider. */
 .description .copy-en{padding-top:0;border-top:0;color:inherit;opacity:1;font-size:inherit;font-weight:inherit;line-height:inherit;letter-spacing:inherit}
 
@@ -431,10 +438,17 @@ body:not(.landing-view) .page-context .context-project{padding-top:28px;display:
 .landing-info .info-title{font:inherit;line-height:1.6;margin:0 0 16px}
 .landing-info address{font:inherit;margin:0}
 .landing-info address a{margin:0 0 2px}
-.landing-view{--work-label-size:calc(1.44 * var(--info-font-size));--works-start:calc(var(--header-height) + clamp(50px,6vw,88px))}
-.thumbnail-title{display:block;align-self:stretch;padding:4px 0 5px;font-size:var(--work-label-size);font-weight:500;line-height:1.15;letter-spacing:-.04em;word-break:keep-all;overflow-wrap:anywhere}
+/* Half the category button height: line box, vertical padding, and both borders. */
+:root{--work-label-size:calc(1.44 * var(--info-font-size));--work-corner-radius:calc(.715 * var(--work-label-size) + 1px);}
+.landing-view{--works-start:calc(var(--header-height) + clamp(50px,6vw,88px))}
+.project-thumbnail.has-work-above::before{
+ content:"";position:absolute;pointer-events:none;
+ top:calc((0px - var(--work-row-gap) - var(--work-stroke-width)) / 2);
+ left:var(--rule-left);right:var(--rule-right);border-top:var(--work-stroke)
+}
+.thumbnail-title{display:block;align-self:stretch;padding:4px 0 5px 8px;font-size:calc(.9 * var(--work-label-size));font-family:Pretendard,'Apple SD Gothic Neo','Noto Sans KR',Arial,sans-serif;font-weight:400;line-height:1.15;letter-spacing:-.04em;word-break:keep-all;overflow-wrap:anywhere}
 .landing-info .info-categories{position:relative;display:flex;flex-wrap:wrap;align-items:flex-start;gap:5px;list-style:none;padding:3px 0 0;margin:0}
-.landing-info .category-label{display:block;max-width:100%;border:var(--work-stroke);border-radius:999px;background:transparent;padding:.17em .48em .10em;font:inherit;font-size:var(--work-label-size);line-height:1.16;letter-spacing:-.04em;cursor:pointer}
+.landing-info .category-label{display:block;max-width:100%;border:var(--work-stroke);border-radius:var(--work-corner-radius);background:transparent;padding:.17em .48em .10em;font:inherit;font-size:var(--work-label-size);line-height:1.16;letter-spacing:-.04em;cursor:pointer}
 .landing-info .is-active>.category-label,.landing-info .category-label[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
 .work-finder{position:fixed;bottom:max(18px,env(safe-area-inset-bottom));right:var(--text-inset);width:calc((100vw - 2 * var(--text-inset) - 3 * var(--lane-gap)) * .25);padding-right:16px}
 .work-results{list-style:none;padding:0;margin:0 0 10px;max-height:36dvh;overflow:auto;font-size:calc(var(--info-font-size) * 1.08);line-height:1.55}
@@ -456,6 +470,8 @@ body:not(.landing-view) .page-context .context-project{padding-top:28px;display:
 }
 @media(max-width:760px){:root{--info-font-size:10px}}
 
+
+
 /* Borderless close control and image navigation within the open project. */
 #close-viewer,#close-viewer:focus,#close-viewer:focus-visible{border:0;outline:none;box-shadow:none}
 #close-viewer:hover,#close-viewer:focus-visible{text-decoration:underline;text-underline-offset:4px}
@@ -470,10 +486,9 @@ body:not(.landing-view) .page-context .context-project{padding-top:28px;display:
 
 /* Image masthead shared by the landing and detail pages. */
 .wordmark-text{display:none}
-.landing-view .site-header .wordmark,body:not(.landing-view) .site-header .wordmark{grid-column:1/4;width:min(60%,384px);min-width:0;align-self:start;line-height:0}
+.landing-view .site-header .wordmark,body:not(.landing-view) .site-header .wordmark{grid-column:1;grid-row:1;width:min(100%,510px);min-width:0;align-self:start;line-height:0}
 .wordmark-logo{display:block;width:100%;height:auto}
 @media(max-width:1000px){
- .landing-view .site-header .wordmark,body:not(.landing-view) .site-header .wordmark{grid-column:1/-1;grid-row:1}
  .landing-view .site-header .landing-info{grid-column:1/-1;grid-row:2}
 }
 #image-viewer,.page-context .spec{color:var(--fg)}
@@ -485,20 +500,19 @@ button:focus-visible,a:focus-visible{outline-color:var(--fg)}
  body:not(.landing-view) .page-context .context-project{transform:translateY(var(--masthead-scroll-offset,0px))}
 }
 /* Keep the first artwork below the contact masthead. */
-body:not(.landing-view) .project>.sheet.intro:not(:has(.media)){display:none}
-body:not(.landing-view) .project>.sheet{margin-block:0 var(--media-gap)}
-body:not(.landing-view) .project>.sheet.intro{min-height:0;padding-block:0}
+body:not(.landing-view) .project-artwork>.sheet.intro:not(:has(.media)){display:none}
+body:not(.landing-view) .project-artwork>.sheet{margin-block:0 var(--media-gap)}
+body:not(.landing-view) .project-artwork>.sheet.intro{min-height:0;padding-block:0}
 body:not(.landing-view) #archive .sheet.gallery{gap:var(--media-gap)}
 @media(min-width:1001px){
  body:not(.landing-view) main{padding-top:62px}
- body:not(.landing-view) .project>.sheet:first-of-type{margin-top:0;padding-top:0}
- body:not(.landing-view) .project>.sheet:first-of-type>.media{margin-top:0}
+ body:not(.landing-view) .project-artwork>.sheet:first-of-type{margin-top:0;padding-top:0}
+ body:not(.landing-view) .project-artwork>.sheet:first-of-type>.media{margin-top:0}
 }
 
 /* Final typography refinements: clearer profile labels and a slightly larger English translation. */
 :root{--info-font-size:13px}
 @media(max-width:760px){:root{--info-font-size:12px}}
-.description .copy-en{font-size:1.06em}
 #morning-juice .paired-image-group>.brand-logo,
 #morning-juice .paired-image-group>.can-lineup,
 #morning-juice .paired-image-group>.book-film{grid-column:1/-1}
@@ -521,30 +535,53 @@ body:not(.landing-view) #archive .sheet.gallery{gap:var(--media-gap)}
 .project .film-toggle video::-webkit-media-controls{display:none!important}
 .project .film-toggle video::-webkit-media-controls-start-playback-button{display:none!important}
 .project .slideshow .image-button,#jongienara .parcel-logo .image-button{background:#000}
-.landing-tools{display:none}
-.landing-view .site-header .wordmark{width:min(78%,510px)}
-.landing-view .landing-tools{display:flex;align-self:start;justify-self:end;grid-column:4;grid-row:1;gap:.8em;pointer-events:auto;position:relative;font-size:var(--work-label-size);line-height:1.2}
+/* Reserve the menu track on detail pages so the contact graphic keeps its landing width. */
+body:not(.landing-view) .landing-tools{visibility:hidden}
+.landing-tools{display:flex;align-self:center;justify-self:end;grid-column:2;z-index:1;grid-row:1;gap:.8em;pointer-events:auto;position:relative;font-size:var(--work-label-size);line-height:1.2}
 .landing-tools summary{cursor:pointer;list-style:none}
 .landing-tools summary::-webkit-details-marker{display:none}
 .landing-tools details[open]>summary{text-decoration:underline;text-underline-offset:.2em}
 .landing-panel{position:absolute;top:calc(100% + 8px);right:0;z-index:3;background:var(--bg);width:max-content;max-width:88vw;max-height:60dvh;overflow:auto;padding:10px 14px;border:1px solid var(--fg);font-size:.9em}
 .landing-panel a,.landing-panel strong{display:block;padding:3px 0}
-.landing-view .site-header{grid-template-columns:minmax(0,1fr) auto minmax(150px,22%);align-items:center;row-gap:16px;background:var(--bg)}
-.landing-view .site-header .wordmark{grid-column:1;grid-row:1;width:min(100%,510px);transform:none}
-.landing-view .landing-tools{grid-column:2;align-self:center;z-index:1}
+.landing-view .site-header,body:not(.landing-view) .site-header{grid-template-columns:minmax(0,1fr) auto minmax(150px,22%)}
+.landing-view .site-header{align-items:center;row-gap:16px;background:var(--bg)}
+.landing-view .site-header .wordmark{transform:none}
 .landing-view .work-search{display:flex;grid-column:3;grid-row:1;min-width:0;pointer-events:auto}
 .landing-view .site-header .landing-info{grid-column:1/-1;grid-row:2;justify-self:stretch;width:auto;padding:0}
 .landing-info .info-categories{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}
 .landing-info .category-label{white-space:nowrap}
 @media(max-width:760px){
- .landing-view .site-header{grid-template-columns:minmax(0,1fr) auto minmax(78px,24%);gap:12px 8px}
+ .landing-view .site-header,body:not(.landing-view) .site-header{grid-template-columns:minmax(0,1fr) auto minmax(78px,24%);column-gap:8px}
+ .landing-view .site-header{row-gap:12px}
 }
-.project-facts{margin-top:1.2em;font-size:.92em}
-.project-facts summary{cursor:pointer}
-.project-facts dl{margin:1em 0 0}
-.project-facts dl>div{margin-bottom:.65em}
-.project-facts dt{font-weight:600}
-.project-facts dd{margin:0}
+.project-reading,#image-viewer{
+ --reading-base:17.64px;--reading-leading:1.85;--reading-family:Pretendard,'Apple SD Gothic Neo','Noto Sans KR',Arial,sans-serif;
+}
+.project-reading{min-width:0;margin:0 var(--text-inset) 32px}
+@media(max-width:1000px){.project-reading,#image-viewer{--reading-leading:1.8}}
+@media(max-width:560px){.project-reading,#image-viewer{--reading-base:16.38px}}
+body:not(.landing-view) .project-reading .page-context{display:block;min-height:0;margin:0;padding:0}
+.project-reading .description{margin:1lh 0 0;font-family:var(--reading-family);font-weight:400}
+.project-reading .copy-ko,
+.project-reading .page-context .context-spec :is(.project-title,.metadata,.spec),
+#image-viewer .viewer-toolbar{
+ font:400 calc(var(--reading-base) * .8462068)/var(--reading-leading) var(--reading-family);
+ letter-spacing:calc(var(--reading-base) * -.025)
+}
+.project-reading .context-spec :is(h2,dt,dd),.project-reading .copy-ko p,
+#image-viewer .viewer-toolbar :is(p,button){font:inherit;letter-spacing:inherit;color:inherit}
+.project-reading .copy-en{font-size:.95665em;line-height:1.6}
+.project-reading .description.has-continuation{
+ --reading-mask:linear-gradient(to bottom,#000 var(--fade-start),transparent var(--fade-end));
+ -webkit-mask-image:var(--reading-mask);mask-image:var(--reading-mask)
+}
+@media print{.project-reading .description.has-continuation{-webkit-mask-image:none;mask-image:none}}
+.project-reading .context-spec > :last-child dl > :last-child{margin-bottom:0}
+@media(min-width:1001px){
+ body:not(.landing-view) .project:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr);align-items:start}
+ .project-artwork,.project-reading{grid-area:1/1}
+ .project-reading{justify-self:end;position:relative;z-index:1;width:calc((100% - 2 * var(--text-inset) - 3 * var(--lane-gap)) * .25);margin:0 var(--text-inset) 0 0}
+}
 </style>
 </head>
 <body id="top">
@@ -583,7 +620,7 @@ body:not(.landing-view) #archive .sheet.gallery{gap:var(--media-gap)}
 <main id="main" tabindex="-1"><section id="hangeul" class="project" data-type="Editorial" aria-label="「한글 세로쓰기」전">
 <div class="sheet intro" aria-label="한글 세로쓰기 전시 소개"><div class="at date" style="--x:2.92857%;--y:5.07614%;--w:35.71429%;">2026.02.01–2026.09.23</div><div class="at project-title" style="--x:51.00000%;--y:5.07614%;--w:44.28571%;"><span>(1)</span><h2>「한글 세로쓰기」전</h2></div><figure class="at media" style="--x:3.21429%;--y:13.70558%;--w:9.21429%;--h:23.09645%;" data-image="hangeul-poster">
  <button class="image-button" type="button" aria-label="「한글 세로쓰기」전 포스터 크게 보기"><img src="images/hangeul-poster.jpg" alt="「한글 세로쓰기」전 포스터" loading="lazy" decoding="async" width="5105" height="7160"></button>
-</figure><div class="at metadata" style="--x:2.92857%;--y:44.41624%;--w:52.85714%;"><dl><div><dt>장소</dt><dd>도쿄도 다이토구 아사쿠사 Book Design</dd></div><div><dt>기간</dt><dd>2026.09.20 – 2026.09.23</dd></div><div><dt>지원</dt><dd>일본 문부과학성 과학연구비 조성사업(가켄히, 기반연구 C)</dd></div><div><dt>기획</dt><dd>박지훈 / 이용제</dd></div><div><dt>유형</dt><dd>북디자인, 조판 디자인, 공간디자인</dd></div><div><dt>역할</dt><dd>공간 기획, 책·벽면 조판</dd></div><div><dt>판형</dt><dd>책 1 · 115 × 244 mm<br>책 2 · 170 × 230 mm<br>책 3 · 190 × 295 mm<br>조판 가이드 포스터 · A2, 20종</dd></div></dl></div><div class="at description two-columns" style="--x:59.50000%;--y:43.14721%;--w:36.42857%;"><div class="copy-ko" lang="ko"><p>일본 도쿄에서 열린 「한글 세로쓰기」전에 조판 디자이너로 참여했습니다. 전시 공간을 함께 기획하고, 전시장에 놓인 책과 벽면에 실릴 글을 조판했습니다.</p><p>8개월간 회의와 연구를 이어가며 일본어·중국어 세로쓰기와 구별되는 한글의 글자 구조와 읽는 흐름을 살폈습니다. 연구한 내용을 서로 판형이 다른 책 세 권과 조판 가이드 포스터에 적용해, 한글을 세로로 읽는 여러 방식을 제안했습니다.</p></div><div class="copy-en" lang="en"><p>I worked on the Exhibition of Vertical Typesetting in Hangeul in Tokyo. I helped plan the exhibition space and typeset the books and wall texts.</p><p>Over eight months of discussion and research, we studied how the structure of Hangeul shapes the reading of a vertical line and how it differs from vertical Japanese and Chinese text. We explored these findings in three books of different dimensions and a series of typesetting guide posters.</p><details class="project-facts"><summary>Project details · Exhibition of Vertical Typesetting in Hangeul</summary><dl><div><dt>Venue</dt><dd>Book Design, Asakusa, Taito City, Tokyo</dd></div><div><dt>Dates</dt><dd>2026.09.20 – 2026.09.23</dd></div><div><dt>Funding</dt><dd>Japan’s Grants-in-Aid for Scientific Research (KAKENHI, Scientific Research C)</dd></div><div><dt>Planning</dt><dd>Park Jihoon / Lee Yongje</dd></div><div><dt>Disciplines</dt><dd>Book design, Typesetting, Spatial design</dd></div><div><dt>Paper</dt><dd>Cover: Rendezvous Ultra White, 160 gsm. Text: B7, 92 gsm.</dd></div><div><dt>Printing</dt><dd>Indigo digital printing</dd></div><div><dt>Binding</dt><dd>Thread-sewn through the fold</dd></div><div><dt>Typefaces</dt><dd>Onul Samhwa Myeongjo</dd></div><div><dt>Paper</dt><dd>Matte photographic paper</dd></div><div><dt>Printing</dt><dd>Plotter printing</dd></div><div><dt>Typefaces</dt><dd>Hiragino Kaku Gothic Pro, Hiragino Kaku Mincho Pro, SM3 Jungmyeongjo</dd></div><div><dt>Role</dt><dd>Spatial planning; book and wall typography</dd></div><div><dt>Formats</dt><dd>Books 1–3: 115 × 244, 170 × 230, and 190 × 295 mm. Typesetting guides: 20 A2 posters.</dd></div></dl></details></div></div></div><div class="sheet gallery" aria-label="가로쓰기의 등장과 배경"><div class="at book-list" style="--x:2.92857%;--y:5.07614%;--w:40.00000%;"><dl><div><dt>책1</dt><dd>가로쓰기의 등장과 배경 <span>115 × 244mm</span></dd></div><div><dt>책2</dt><dd>내가 쓰는 한글, 당신이 쓰던 한글 <span>170 × 230mm</span></dd></div><div><dt>책3</dt><dd>타이포그라피 기초 원리 <span>190 × 295mm</span></dd></div></dl></div><div class="at spec" style="--x:74.85714%;--y:5.07614%;--w:22.85714%;"><dl><div><dt>종이</dt><dd>표지&nbsp; 랑데뷰 울트라화이트 160g<br>내지&nbsp; 비세븐 92g</dd></div><div><dt>인쇄</dt><dd>인디고 인쇄</dd></div><div><dt>제본</dt><dd>중철 실제본</dd></div><div><dt>서체</dt><dd>Onul 삼화명조</dd></div></dl></div><div class="at label" style="--x:12.78571%;--y:19.03553%;--w:7.14286%;">책1</div><figure class="at media" data-image="hangeul-book1-01"><button class="image-button" type="button" aria-label="책1 펼침면 1 크게 보기"><img src="images/hangeul-book1-01-spread.jpg" alt="책1 펼침면 1" width="1712" height="1800" loading="lazy"></button></figure><figure class="at media" data-image="hangeul-book1-02"><button class="image-button" type="button" aria-label="책1 펼침면 2 크게 보기"><img src="images/hangeul-book1-02-spread.jpg" alt="책1 펼침면 2" width="1712" height="1800" loading="lazy"></button></figure><figure class="at media" data-image="hangeul-book1-03"><button class="image-button" type="button" aria-label="책1 펼침면 3 크게 보기"><img src="images/hangeul-book1-03-spread.jpg" alt="책1 펼침면 3" width="1712" height="1800" loading="lazy"></button></figure></div><div class="sheet gallery" aria-label="내가 쓰는 한글, 당신이 쓰던 한글"><div class="at book-list" style="--x:2.92857%;--y:5.07614%;--w:40.00000%;"><dl><div><dt>책1</dt><dd>가로쓰기의 등장과 배경 <span>115 × 244mm</span></dd></div><div><dt>책2</dt><dd>내가 쓰는 한글, 당신이 쓰던 한글 <span>170 × 230mm</span></dd></div><div><dt>책3</dt><dd>타이포그라피 기초 원리 <span>190 × 295mm</span></dd></div></dl></div><div class="at spec" style="--x:74.85714%;--y:5.07614%;--w:22.85714%;"><dl><div><dt>종이</dt><dd>표지&nbsp; 랑데뷰 울트라화이트 160g<br>내지&nbsp; 비세븐 92g</dd></div><div><dt>인쇄</dt><dd>인디고 인쇄</dd></div><div><dt>제본</dt><dd>중철 실제본</dd></div><div><dt>서체</dt><dd>Onul 삼화명조</dd></div></dl></div><div class="at label" style="--x:5.14286%;--y:20.81218%;--w:7.14286%;">책2</div><figure class="at media" style="--x:5.14286%;--y:24.36548%;--w:50.14286%;--h:60.40609%;" data-image="hangeul-book2-01">
+</figure><div class="at metadata" style="--x:2.92857%;--y:44.41624%;--w:52.85714%;"><dl><div><dt>장소</dt><dd>도쿄도 다이토구 아사쿠사 Book Design</dd></div><div><dt>기간</dt><dd>2026.09.20 – 2026.09.23</dd></div><div><dt>지원</dt><dd>일본 문부과학성 과학연구비 조성사업(가켄히, 기반연구 C)</dd></div><div><dt>기획</dt><dd>박지훈 / 이용제</dd></div><div><dt>유형</dt><dd>북디자인, 조판 디자인, 공간디자인</dd></div><div><dt>역할</dt><dd>공간 기획, 책·벽면 조판</dd></div><div><dt>판형</dt><dd>책 1 · 115 × 244 mm<br>책 2 · 170 × 230 mm<br>책 3 · 190 × 295 mm<br>조판 가이드 포스터 · A2, 20종</dd></div></dl></div><div class="at description two-columns" style="--x:59.50000%;--y:43.14721%;--w:36.42857%;"><div class="copy-ko" lang="ko"><p>일본 도쿄에서 열린 「한글 세로쓰기」전에 조판 디자이너로 참여했습니다. 전시 공간을 함께 기획하고, 전시장에 놓인 책과 벽면에 실릴 글을 조판했습니다.</p><p>8개월간 회의와 연구를 이어가며 일본어·중국어 세로쓰기와 구별되는 한글의 글자 구조와 읽는 흐름을 살폈습니다. 연구한 내용을 서로 판형이 다른 책 세 권과 조판 가이드 포스터에 적용해, 한글을 세로로 읽는 여러 방식을 제안했습니다.</p></div><div class="copy-en" lang="en"><p>I worked on the Exhibition of Vertical Typesetting in Hangeul in Tokyo. I helped plan the exhibition space and typeset the books and wall texts.</p><p>Over eight months of discussion and research, we studied how the structure of Hangeul shapes the reading of a vertical line and how it differs from vertical Japanese and Chinese text. We explored these findings in three books of different dimensions and a series of typesetting guide posters.</p></div></div></div><div class="sheet gallery" aria-label="가로쓰기의 등장과 배경"><div class="at book-list" style="--x:2.92857%;--y:5.07614%;--w:40.00000%;"><dl><div><dt>책1</dt><dd>가로쓰기의 등장과 배경 <span>115 × 244mm</span></dd></div><div><dt>책2</dt><dd>내가 쓰는 한글, 당신이 쓰던 한글 <span>170 × 230mm</span></dd></div><div><dt>책3</dt><dd>타이포그라피 기초 원리 <span>190 × 295mm</span></dd></div></dl></div><div class="at spec" style="--x:74.85714%;--y:5.07614%;--w:22.85714%;"><dl><div><dt>종이</dt><dd>표지&nbsp; 랑데뷰 울트라화이트 160g<br>내지&nbsp; 비세븐 92g</dd></div><div><dt>인쇄</dt><dd>인디고 인쇄</dd></div><div><dt>제본</dt><dd>중철 실제본</dd></div><div><dt>서체</dt><dd>Onul 삼화명조</dd></div></dl></div><div class="at label" style="--x:12.78571%;--y:19.03553%;--w:7.14286%;">책1</div><figure class="at media" data-image="hangeul-book1-01"><button class="image-button" type="button" aria-label="책1 펼침면 1 크게 보기"><img src="images/hangeul-book1-01-spread.jpg" alt="책1 펼침면 1" width="1712" height="1800" loading="lazy"></button></figure><figure class="at media" data-image="hangeul-book1-02"><button class="image-button" type="button" aria-label="책1 펼침면 2 크게 보기"><img src="images/hangeul-book1-02-spread.jpg" alt="책1 펼침면 2" width="1712" height="1800" loading="lazy"></button></figure><figure class="at media" data-image="hangeul-book1-03"><button class="image-button" type="button" aria-label="책1 펼침면 3 크게 보기"><img src="images/hangeul-book1-03-spread.jpg" alt="책1 펼침면 3" width="1712" height="1800" loading="lazy"></button></figure></div><div class="sheet gallery" aria-label="내가 쓰는 한글, 당신이 쓰던 한글"><div class="at book-list" style="--x:2.92857%;--y:5.07614%;--w:40.00000%;"><dl><div><dt>책1</dt><dd>가로쓰기의 등장과 배경 <span>115 × 244mm</span></dd></div><div><dt>책2</dt><dd>내가 쓰는 한글, 당신이 쓰던 한글 <span>170 × 230mm</span></dd></div><div><dt>책3</dt><dd>타이포그라피 기초 원리 <span>190 × 295mm</span></dd></div></dl></div><div class="at spec" style="--x:74.85714%;--y:5.07614%;--w:22.85714%;"><dl><div><dt>종이</dt><dd>표지&nbsp; 랑데뷰 울트라화이트 160g<br>내지&nbsp; 비세븐 92g</dd></div><div><dt>인쇄</dt><dd>인디고 인쇄</dd></div><div><dt>제본</dt><dd>중철 실제본</dd></div><div><dt>서체</dt><dd>Onul 삼화명조</dd></div></dl></div><div class="at label" style="--x:5.14286%;--y:20.81218%;--w:7.14286%;">책2</div><figure class="at media" style="--x:5.14286%;--y:24.36548%;--w:50.14286%;--h:60.40609%;" data-image="hangeul-book2-01">
  <button class="image-button" type="button" aria-label="책2 조판 1 크게 보기"><img src="images/hangeul-book2-01-spread.jpg" alt="책2 조판 1" loading="lazy" decoding="async" width="2956" height="2000"></button>
 </figure><figure class="at media" style="--x:58.78571%;--y:55.71066%;--w:24.07143%;--h:29.06091%;" data-image="hangeul-book2-03">
  <button class="image-button" type="button" aria-label="책2 조판 3 크게 보기"><img src="images/hangeul-book2-03-spread.jpg" alt="책2 조판 3" loading="lazy" decoding="async" width="2956" height="2000"></button>
@@ -608,7 +645,7 @@ body:not(.landing-view) #archive .sheet.gallery{gap:var(--media-gap)}
 <section id="archive" class="project" data-type="Web" aria-label="한국의 옛 문장부호 아카이브" data-thumbnail-src="images/archive-cover.png" data-thumbnail-width="8441" data-thumbnail-height="12063">
 <div class="sheet intro archive-intro" aria-label="한국의 옛 문장부호 아카이브 소개"><div class="at date" style="--x:2.92857%;--y:5.07614%;--w:35.71429%;">2026.07.01–2026.09.04</div><div class="at project-title" style="--x:51.00000%;--y:5.07614%;--w:44.28571%;"><span>(2)</span><h2>한국의 옛 문장부호 아카이브</h2></div><figure class="at media" style="--x:2.92857%;--y:11.16751%;--w:12.07143%;--h:30.71066%;" data-image="archive-cover">
  <button class="image-button" type="button" aria-label="한국의 옛 문장부호 아카이브 포스터 목업 크게 보기"><img src="images/Punctuation-Archive-Aligned.png" alt="계단 위에 겹쳐 놓은 한국의 옛 문장부호 아카이브 포스터" loading="lazy" decoding="async" width="4000" height="2800"></button>
-</figure><div class="at metadata" style="--x:2.92857%;--y:49.49239%;--w:47.85714%;"><dl><div><dt>기간</dt><dd>2026.08.31 – 2026.09.04</dd></div><div><dt>기획</dt><dd>김나현</dd></div><div><dt>유형</dt><dd>북디자인, 웹디자인</dd></div><div><dt>판형</dt><dd>이미지 모음 낱장 · A1</dd></div></dl></div><div class="at description" style="--x:59.50000%;--y:13.95939%;--w:36.42857%;"><div class="copy-ko" lang="ko"><p>옛 활자본과 필사본에서 문장부호를 찾아 그 형태와 쓰임을 웹 아카이브에 기록했습니다. 책을 펼친 뒤 A1 크기의 이미지 모음을 그 위에 얹으면, 서로 다른 문헌에서 쓰인 부호를 나란히 놓고 천천히 비교할 수 있습니다.</p><p>웹사이트에서는 마음에 드는 부호만 골라 출력할 수 있습니다. 독자가 고른 낱장을 다시 작은 책으로 엮을 수 있도록, 하나의 아카이브에서 저마다 다른 수집본이 만들어지는 방식을 설계했습니다.</p></div><div class="copy-en" lang="en"><p>I built a web archive to document the forms and uses of punctuation in historical Korean printed books and manuscripts. Readers can unfold an A1 sheet of images over the book to compare marks from different sources at their own pace.</p><p>On the website, readers can select individual marks to print. The loose sheets can be bound into a small book, so each reader can assemble a different collection from the same archive.</p><details class="project-facts"><summary>Project details · Archive of Historical Korean Punctuation</summary><dl><div><dt>Dates</dt><dd>2026.08.31 – 2026.09.04</dd></div><div><dt>Planning</dt><dd>Kim Nahyun</dd></div><div><dt>Disciplines</dt><dd>Book design, Web design</dd></div><div><dt>Paper</dt><dd>Cover: INSPER M Rough EU, 160 gsm. Text: Frontier Tough, 80 gsm.</dd></div><div><dt>Printing</dt><dd>Indigo digital printing</dd></div><div><dt>Binding</dt><dd>Perfect binding</dd></div><div><dt>Typefaces</dt><dd>Onul Samhwa Myeongjo</dd></div><div><dt>Format</dt><dd>A1 loose-leaf image collection</dd></div></dl></details></div></div></div><div class="sheet gallery" aria-label="아카이브 웹과 인쇄물"><div class="at prompt-list" style="--x:2.92857%;--y:5.07614%;--w:37.85714%;"><dl><div><dt>PROMPT A</dt><dd>99Collection</dd></div><div><dt>PROMPT B</dt><dd>Website</dd></div><div><dt>PROMPT C</dt><dd>Hard Copy</dd></div></dl></div><div class="at spec" style="--x:74.85714%;--y:5.07614%;--w:22.85714%;"><dl><div><dt>종이</dt><dd>표지&nbsp; 인스퍼M러프EU 160g<br>내지&nbsp; 프런티어터프 80g</dd></div><div><dt>인쇄</dt><dd>인디고 인쇄</dd></div><div><dt>제본</dt><dd>무선 제본</dd></div><div><dt>서체</dt><dd>Onul 삼화명조</dd></div></dl></div><div class="at label" style="--x:2.92857%;--y:24.36548%;--w:25.00000%;">PROMPT C</div><div class="at label" style="--x:41.00000%;--y:24.36548%;--w:25.00000%;">PROMPT C</div>
+</figure><div class="at metadata" style="--x:2.92857%;--y:49.49239%;--w:47.85714%;"><dl><div><dt>기간</dt><dd>2026.08.31 – 2026.09.04</dd></div><div><dt>기획</dt><dd>김나현</dd></div><div><dt>유형</dt><dd>북디자인, 웹디자인</dd></div><div><dt>판형</dt><dd>이미지 모음 낱장 · A1</dd></div></dl></div><div class="at description" style="--x:59.50000%;--y:13.95939%;--w:36.42857%;"><div class="copy-ko" lang="ko"><p>옛 활자본과 필사본에서 문장부호를 찾아 그 형태와 쓰임을 웹 아카이브에 기록했습니다. 책을 펼친 뒤 A1 크기의 이미지 모음을 그 위에 얹으면, 서로 다른 문헌에서 쓰인 부호를 나란히 놓고 천천히 비교할 수 있습니다.</p><p>웹사이트에서는 마음에 드는 부호만 골라 출력할 수 있습니다. 독자가 고른 낱장을 다시 작은 책으로 엮을 수 있도록, 하나의 아카이브에서 저마다 다른 수집본이 만들어지는 방식을 설계했습니다.</p></div><div class="copy-en" lang="en"><p>I built a web archive to document the forms and uses of punctuation in historical Korean printed books and manuscripts. Readers can unfold an A1 sheet of images over the book to compare marks from different sources at their own pace.</p><p>On the website, readers can select individual marks to print. The loose sheets can be bound into a small book, so each reader can assemble a different collection from the same archive.</p></div></div></div><div class="sheet gallery" aria-label="아카이브 웹과 인쇄물"><div class="at prompt-list" style="--x:2.92857%;--y:5.07614%;--w:37.85714%;"><dl><div><dt>PROMPT A</dt><dd>99Collection</dd></div><div><dt>PROMPT B</dt><dd>Website</dd></div><div><dt>PROMPT C</dt><dd>Hard Copy</dd></div></dl></div><div class="at spec" style="--x:74.85714%;--y:5.07614%;--w:22.85714%;"><dl><div><dt>종이</dt><dd>표지&nbsp; 인스퍼M러프EU 160g<br>내지&nbsp; 프런티어터프 80g</dd></div><div><dt>인쇄</dt><dd>인디고 인쇄</dd></div><div><dt>제본</dt><dd>무선 제본</dd></div><div><dt>서체</dt><dd>Onul 삼화명조</dd></div></dl></div><div class="at label" style="--x:2.92857%;--y:24.36548%;--w:25.00000%;">PROMPT C</div><div class="at label" style="--x:41.00000%;--y:24.36548%;--w:25.00000%;">PROMPT C</div>
 <figure class="at media archive-film">
  <button class="film-toggle" type="button" aria-label="문장부호 아카이브 서재 탐색 영상 재생" aria-pressed="false">
   <video width="3024" height="1616" muted playsinline loop preload="none" disablepictureinpicture disableremoteplayback
@@ -645,7 +682,7 @@ body:not(.landing-view) #archive .sheet.gallery{gap:var(--media-gap)}
 </figure></div>
 </section>
 <section id="edition" class="project" data-thumbnail-src="images/edition-spread-022.png" data-thumbnail-width="4962" data-thumbnail-height="3507" data-type="Editorial" aria-label="에디션(Edit: tion)">
-<div class="sheet intro" aria-label="에디션 소개"><div class="at date" style="--x:2.92857%;--y:5.07614%;--w:35.71429%;">2026.02.01–2026.09.23</div><div class="at project-title" style="--x:51.00000%;--y:5.07614%;--w:44.28571%;"><span>(3)</span><h2>에디션(Edit: tion)</h2></div><div class="at metadata" style="--x:2.92857%;--y:50.76142%;--w:47.85714%;"><dl><div><dt>장소</dt><dd>홍익대학교 홍문관 777</dd></div><div><dt>기간</dt><dd>2026.08.31 – 2026.09.04</dd></div><div><dt>주최</dt><dd><img class="sponsor-marks" src="images/web/logo-dark-transparent.png" alt="한글꼴연구회 × 프로토"></dd></div><div><dt>기획</dt><dd>김나현 / 김다현</dd></div><div><dt>유형</dt><dd>북디자인, 웹디자인</dd></div><div><dt>매체</dt><dd>진(zine), 웹사이트</dd></div></dl></div><div class="at description" style="--x:59.50000%;--y:13.95939%;--w:36.42857%;"><div class="copy-ko" lang="ko"><p>하나의 원본을 진(zine)과 웹사이트로 각각 편집했습니다. 두 편집본을 오가며, 매체가 달라질 때 원본에서 어떤 부분이 남고 어떤 부분이 사라지는지 살펴보는 작업입니다.</p><p>신문과 일기, 지도에서 일부를 잘라내거나 확대하고, 남은 요소를 반복하거나 순서를 바꿨습니다. 같은 자료에서도 무엇을 골라 어디에 놓느냐에 따라 전혀 다른 해석이 생기는 과정을 두 매체에 담았습니다.</p></div><div class="copy-en" lang="en"><p>We edited the same source material twice, once as a zine and once as a website. Moving between the two editions reveals what each medium preserves and what it leaves out.</p><p>We cropped and enlarged fragments of newspapers, diaries, and maps, then repeated or reordered what remained. The two editions trace how a change in selection or placement can lead to a different reading of the same material.</p><details class="project-facts"><summary>Project details · Edit: tion</summary><dl><div><dt>Venue</dt><dd>Room 777, Hongmun Hall, Hongik University</dd></div><div><dt>Dates</dt><dd>2026.08.31 – 2026.09.04</dd></div><div><dt>Host</dt><dd>Hangeul Letterform Research Society × Proto</dd></div><div><dt>Planning</dt><dd>Kim Nahyun / Kim Dahyun</dd></div><div><dt>Disciplines</dt><dd>Book design, Web design</dd></div><div><dt>Paper</dt><dd>Cover: INSPER M Rough EU, 160 gsm. Text: Frontier Tough, 80 gsm.</dd></div><div><dt>Printing</dt><dd>Indigo digital printing</dd></div><div><dt>Binding</dt><dd>Perfect binding</dd></div><div><dt>Typefaces</dt><dd>Onul Samhwa Myeongjo</dd></div><div><dt>Media</dt><dd>Zine and website</dd></div></dl></details></div></div></div><div class="sheet gallery" aria-label="에디션 내지 펼침면"><div class="at chapter-list" style="--x:2.92857%;--y:5.07614%;--w:45.71429%;"><dl><div><dt>챕터1</dt><dd>‘홈런 공장장’ 대신 짠물 마스크 필요하다</dd></div><div><dt>챕터2</dt><dd>Antifreeze</dd></div><div><dt>챕터3</dt><dd>[네이버지도] 홍익대 부근 3km</dd></div><div><dt>챕터4</dt><dd>2015년 11월 17일 김나현 일기</dd></div></dl></div><div class="at spec" style="--x:74.85714%;--y:5.07614%;--w:22.85714%;"><dl><div><dt>종이</dt><dd>표지&nbsp; 인스퍼M러프EU 160g<br>내지&nbsp; 프런티어터프 80g</dd></div><div><dt>인쇄</dt><dd>인디고 인쇄</dd></div><div><dt>제본</dt><dd>무선 제본</dd></div><div><dt>서체</dt><dd>Onul 삼화명조</dd></div></dl></div><div class="at label" style="--x:31.00000%;--y:21.82741%;--w:17.85714%;">챕터1</div><figure class="at media" style="--x:31.00000%;--y:25.50761%;--w:19.78571%;--h:29.31472%;" data-image="edition-spread-01">
+<div class="sheet intro" aria-label="에디션 소개"><div class="at date" style="--x:2.92857%;--y:5.07614%;--w:35.71429%;">2026.02.01–2026.09.23</div><div class="at project-title" style="--x:51.00000%;--y:5.07614%;--w:44.28571%;"><span>(3)</span><h2>에디션(Edit: tion)</h2></div><div class="at metadata" style="--x:2.92857%;--y:50.76142%;--w:47.85714%;"><dl><div><dt>장소</dt><dd>홍익대학교 홍문관 777</dd></div><div><dt>기간</dt><dd>2026.08.31 – 2026.09.04</dd></div><div><dt>주최</dt><dd><img class="sponsor-marks" src="images/web/logo-dark-transparent.png" alt="한글꼴연구회 × 프로토"></dd></div><div><dt>기획</dt><dd>김나현 / 김다현</dd></div><div><dt>유형</dt><dd>북디자인, 웹디자인</dd></div><div><dt>매체</dt><dd>진(zine), 웹사이트</dd></div></dl></div><div class="at description" style="--x:59.50000%;--y:13.95939%;--w:36.42857%;"><div class="copy-ko" lang="ko"><p>하나의 원본을 진(zine)과 웹사이트로 각각 편집했습니다. 두 편집본을 오가며, 매체가 달라질 때 원본에서 어떤 부분이 남고 어떤 부분이 사라지는지 살펴보는 작업입니다.</p><p>신문과 일기, 지도에서 일부를 잘라내거나 확대하고, 남은 요소를 반복하거나 순서를 바꿨습니다. 같은 자료에서도 무엇을 골라 어디에 놓느냐에 따라 전혀 다른 해석이 생기는 과정을 두 매체에 담았습니다.</p></div><div class="copy-en" lang="en"><p>We edited the same source material twice, once as a zine and once as a website. Moving between the two editions reveals what each medium preserves and what it leaves out.</p><p>We cropped and enlarged fragments of newspapers, diaries, and maps, then repeated or reordered what remained. The two editions trace how a change in selection or placement can lead to a different reading of the same material.</p></div></div></div><div class="sheet gallery" aria-label="에디션 내지 펼침면"><div class="at chapter-list" style="--x:2.92857%;--y:5.07614%;--w:45.71429%;"><dl><div><dt>챕터1</dt><dd>‘홈런 공장장’ 대신 짠물 마스크 필요하다</dd></div><div><dt>챕터2</dt><dd>Antifreeze</dd></div><div><dt>챕터3</dt><dd>[네이버지도] 홍익대 부근 3km</dd></div><div><dt>챕터4</dt><dd>2015년 11월 17일 김나현 일기</dd></div></dl></div><div class="at spec" style="--x:74.85714%;--y:5.07614%;--w:22.85714%;"><dl><div><dt>종이</dt><dd>표지&nbsp; 인스퍼M러프EU 160g<br>내지&nbsp; 프런티어터프 80g</dd></div><div><dt>인쇄</dt><dd>인디고 인쇄</dd></div><div><dt>제본</dt><dd>무선 제본</dd></div><div><dt>서체</dt><dd>Onul 삼화명조</dd></div></dl></div><div class="at label" style="--x:31.00000%;--y:21.82741%;--w:17.85714%;">챕터1</div><figure class="at media" style="--x:31.00000%;--y:25.50761%;--w:19.78571%;--h:29.31472%;" data-image="edition-spread-01">
  <button class="image-button" type="button" aria-label="에디션 챕터1 펼침면 1 크게 보기"><img src="images/web/edition-spread-01-cropped.png" alt="에디션 챕터1 펼침면 1" loading="lazy" decoding="async" width="3549" height="3004"></button>
 </figure><figure class="at media" style="--x:31.00000%;--y:57.48731%;--w:19.78571%;--h:29.31472%;" data-image="edition-spread-02">
  <button class="image-button" type="button" aria-label="에디션 챕터1 펼침면 2 크게 보기"><img src="images/edition-spread-022.png" alt="에디션 챕터1 펼침면 2" loading="lazy" decoding="async" width="3549" height="3004"></button>
@@ -684,7 +721,7 @@ body:not(.landing-view) #archive .sheet.gallery{gap:var(--media-gap)}
    </figure>
   </div>
  </div>
-<div class="sheet intro" aria-label="종이나라 리브랜딩 소개"><div class="at date" style="--x:2.92857%;--y:5.07614%;--w:35.71429%;">2026.07.01–2026.09.04</div><div class="at project-title" style="--x:51.00000%;--y:5.07614%;--w:44.28571%;"><span>(4)</span><h2>종이나라 리브랜딩 프로젝트</h2></div><div class="at metadata" style="--x:2.92857%;--y:50.76142%;--w:50.71429%;"><dl><div><dt>장소</dt><dd>홍익대학교 홍문관 777</dd></div><div><dt>기간</dt><dd>2026.08.31 – 2026.09.04</dd></div><div><dt>행사</dt><dd>홍익대학교 시각디자인과 소모임 축제</dd></div><div><dt>기획</dt><dd>김나현</dd></div><div><dt>유형</dt><dd>브랜딩, 패키지디자인, 북디자인, 웹디자인</dd></div><div><dt>판형</dt><dd>브랜드북 · 190 × 295 mm<br>명함 · 90 × 50 mm</dd></div></dl></div><div class="at description" style="--x:59.50000%;--y:50.76142%;--w:36.42857%;"><div class="copy-ko" lang="ko"><p>어린 시절 접던 양면 색종이는 한쪽을 접으면 뒷면의 색이 드러납니다. 이때 함께 보이던 두 색을 종이나라의 브랜드 배색으로 삼아, 로고를 보기 전에도 색종이를 떠올릴 수 있도록 명함과 포장재, 브랜드북에 적용했습니다.</p><p>브랜드북은 어린 시절 종이접기를 즐겼던 20·30대가 다시 종이를 펼쳐 볼 수 있도록 구성했습니다. 종이 넥타이와 종이배를 접는 방법 사이에 종이나라의 이야기를 담았습니다.</p></div><div class="copy-en" lang="en"><p>Folding a sheet of double-sided origami paper brings the colour on its reverse into view. I drew the brand palette from those familiar pairs and used them on business cards, packaging, and the brand book so that the colours themselves could call the paper to mind.</p><p>I designed the brand book for readers in their twenties and thirties who grew up folding paper. Instructions for folding a paper necktie and a boat sit alongside stories about Jongienara.</p><details class="project-facts"><summary>Project details · Jongienara Rebranding</summary><dl><div><dt>Venue</dt><dd>Room 777, Hongmun Hall, Hongik University</dd></div><div><dt>Dates</dt><dd>2026.08.31 – 2026.09.04</dd></div><div><dt>Event</dt><dd>Hongik University Visual Communication Design student group festival</dd></div><div><dt>Planning</dt><dd>Kim Nahyun</dd></div><div><dt>Disciplines</dt><dd>Branding, Packaging, Book design, Web design</dd></div><div><dt>Paper</dt><dd>Cover: INSPER M Rough EU, 160 gsm. Text: Frontier Tough, 80 gsm.</dd></div><div><dt>Printing</dt><dd>Indigo digital printing</dd></div><div><dt>Binding</dt><dd>Perfect binding</dd></div><div><dt>Typefaces</dt><dd>Onul Samhwa Myeongjo</dd></div><div><dt>Formats</dt><dd>Brand book: 190 × 295 mm. Business card: 90 × 50 mm.</dd></div></dl></details></div></div></div><div class="sheet gallery" aria-label="종이나라 브랜드북과 명함"><div class="at brand-list" style="--x:2.92857%;--y:5.07614%;--w:39.28571%;"><dl><div><dt>브랜드북: 종이접기</dt><dd>190 × 295mm</dd></div><div><dt>브랜드 명함</dt><dd>90 × 50mm</dd></div></dl></div><div class="at spec" style="--x:74.85714%;--y:5.07614%;--w:22.85714%;"><dl><div><dt>종이</dt><dd>표지&nbsp; 인스퍼M러프EU 160g<br>내지&nbsp; 프런티어터프 80g</dd></div><div><dt>인쇄</dt><dd>인디고 인쇄</dd></div><div><dt>제본</dt><dd>무선 제본</dd></div><div><dt>서체</dt><dd>Onul 삼화명조</dd></div></dl></div><figure class="at media" style="--x:6.07143%;--y:26.26904%;--w:29.85714%;--h:63.95939%;" data-image="jongienara-business-cards">
+<div class="sheet intro" aria-label="종이나라 리브랜딩 소개"><div class="at date" style="--x:2.92857%;--y:5.07614%;--w:35.71429%;">2026.07.01–2026.09.04</div><div class="at project-title" style="--x:51.00000%;--y:5.07614%;--w:44.28571%;"><span>(4)</span><h2>종이나라 리브랜딩 프로젝트</h2></div><div class="at metadata" style="--x:2.92857%;--y:50.76142%;--w:50.71429%;"><dl><div><dt>장소</dt><dd>홍익대학교 홍문관 777</dd></div><div><dt>기간</dt><dd>2026.08.31 – 2026.09.04</dd></div><div><dt>행사</dt><dd>홍익대학교 시각디자인과 소모임 축제</dd></div><div><dt>기획</dt><dd>김나현</dd></div><div><dt>유형</dt><dd>브랜딩, 패키지디자인, 북디자인, 웹디자인</dd></div><div><dt>판형</dt><dd>브랜드북 · 190 × 295 mm<br>명함 · 90 × 50 mm</dd></div></dl></div><div class="at description" style="--x:59.50000%;--y:50.76142%;--w:36.42857%;"><div class="copy-ko" lang="ko"><p>어린 시절 접던 양면 색종이는 한쪽을 접으면 뒷면의 색이 드러납니다. 이때 함께 보이던 두 색을 종이나라의 브랜드 배색으로 삼아, 로고를 보기 전에도 색종이를 떠올릴 수 있도록 명함과 포장재, 브랜드북에 적용했습니다.</p><p>브랜드북은 어린 시절 종이접기를 즐겼던 20·30대가 다시 종이를 펼쳐 볼 수 있도록 구성했습니다. 종이 넥타이와 종이배를 접는 방법 사이에 종이나라의 이야기를 담았습니다.</p></div><div class="copy-en" lang="en"><p>Folding a sheet of double-sided origami paper brings the colour on its reverse into view. I drew the brand palette from those familiar pairs and used them on business cards, packaging, and the brand book so that the colours themselves could call the paper to mind.</p><p>I designed the brand book for readers in their twenties and thirties who grew up folding paper. Instructions for folding a paper necktie and a boat sit alongside stories about Jongienara.</p></div></div></div><div class="sheet gallery" aria-label="종이나라 브랜드북과 명함"><div class="at brand-list" style="--x:2.92857%;--y:5.07614%;--w:39.28571%;"><dl><div><dt>브랜드북: 종이접기</dt><dd>190 × 295mm</dd></div><div><dt>브랜드 명함</dt><dd>90 × 50mm</dd></div></dl></div><div class="at spec" style="--x:74.85714%;--y:5.07614%;--w:22.85714%;"><dl><div><dt>종이</dt><dd>표지&nbsp; 인스퍼M러프EU 160g<br>내지&nbsp; 프런티어터프 80g</dd></div><div><dt>인쇄</dt><dd>인디고 인쇄</dd></div><div><dt>제본</dt><dd>무선 제본</dd></div><div><dt>서체</dt><dd>Onul 삼화명조</dd></div></dl></div><figure class="at media" style="--x:6.07143%;--y:26.26904%;--w:29.85714%;--h:63.95939%;" data-image="jongienara-business-cards">
  <button class="image-button" type="button" aria-label="종이나라 명함 앞면과 뒷면 크게 보기"><img src="images/jongienara-business-cards.png" alt="종이나라 명함 앞면과 뒷면" loading="lazy" decoding="async" width="4880" height="6200"></button>
 </figure><figure class="at media" style="--x:39.57143%;--y:24.74619%;--w:25.78571%;--h:64.08629%;" data-image="jongienara-book-front">
  <button class="image-button" type="button" aria-label="종이나라 브랜드북 앞면 크게 보기"><img src="images/jongienara-book-front.png" alt="종이나라 브랜드북 앞면" loading="lazy" decoding="async" width="2752" height="3908"></button>
@@ -694,7 +731,7 @@ body:not(.landing-view) #archive .sheet.gallery{gap:var(--media-gap)}
 <div class="sheet gallery" aria-label="종이나라 브랜드북 전체 내지"><figure class="at media slideshow" data-image="jongienara-spread-7" data-slide-pages="7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,26"><button class="image-button" type="button" aria-label="종이나라 브랜드북 내지 7 크게 보기"><img src="images/7.png" width="4000" height="4962" alt="종이나라 브랜드북 내지 7" loading="lazy" decoding="async"></button></figure></div></section>
 <section id="naver-series" class="project" data-type="Lettering" aria-label="네이버 시리즈 명문장 레터링">
  <div class="sheet gallery" aria-label="네이버 시리즈 명문장 레터링">
-  <div class="at description"><div class="copy-ko" lang="ko"><p>네이버 시리즈 웹툰 「울어봐, 빌어도 좋고」의 명대사 41자와 캠페인 제목을 레터링했습니다. 어둡고 극적인 장면의 분위기를 살리기 위해 획의 굵기 차이가 큰 세리프 글자 사이에 자유롭게 이어지는 손글씨를 섞었습니다. 한 문장 안에서 두 글씨의 리듬이 바뀌며 감정의 흐름이 드러나도록 했습니다.</p><p>옥외광고를 멀리서 볼 때와 작은 화면에서 볼 때를 함께 고려했습니다. 두 글씨가 만나는 곳에서도 문장을 한눈에 읽을 수 있도록 자간과 글자 비례, 획의 무게를 조정했습니다.</p></div><div class="copy-en" lang="en"><p>I drew a 41-character quotation and the campaign title for the Naver Series webtoon Cry, or Better Yet, Beg. To evoke the dark, dramatic mood of the scene, I interspersed high-contrast serif letters with flowing handwriting. The shift between the two rhythms follows the emotional turns within the line.</p><p>I adjusted the spacing, proportions, and weight of the letters so the line stays legible both on outdoor displays seen from a distance and on smaller screens, especially where the two styles meet.</p><details class="project-facts"><summary>Project details · Naver Series Campaign Lettering</summary><dl><div><dt>Disciplines</dt><dd>Lettering</dd></div><div><dt>Medium</dt><dd>Outdoor advertising</dd></div><div><dt>Deliverables</dt><dd>Hand lettering for a 41-character quotation and the campaign title</dd></div></dl></details></div></div>
+  <div class="at description"><div class="copy-ko" lang="ko"><p>네이버 시리즈 웹툰 「울어봐, 빌어도 좋고」의 명대사 41자와 캠페인 제목을 레터링했습니다. 어둡고 극적인 장면의 분위기를 살리기 위해 획의 굵기 차이가 큰 세리프 글자 사이에 자유롭게 이어지는 손글씨를 섞었습니다. 한 문장 안에서 두 글씨의 리듬이 바뀌며 감정의 흐름이 드러나도록 했습니다.</p><p>옥외광고를 멀리서 볼 때와 작은 화면에서 볼 때를 함께 고려했습니다. 두 글씨가 만나는 곳에서도 문장을 한눈에 읽을 수 있도록 자간과 글자 비례, 획의 무게를 조정했습니다.</p></div><div class="copy-en" lang="en"><p>I drew a 41-character quotation and the campaign title for the Naver Series webtoon Cry, or Better Yet, Beg. To evoke the dark, dramatic mood of the scene, I interspersed high-contrast serif letters with flowing handwriting. The shift between the two rhythms follows the emotional turns within the line.</p><p>I adjusted the spacing, proportions, and weight of the letters so the line stays legible both on outdoor displays seen from a distance and on smaller screens, especially where the two styles meet.</p></div></div>
   <div class="at metadata"><dl><div><dt>유형</dt><dd>레터링</dd></div><div><dt>매체</dt><dd>옥외광고</dd></div><div><dt>작업</dt><dd>명대사 41자, 캠페인 제목 레터링</dd></div></dl></div>
   <figure class="at media" data-image="naver-series-lettering">
    <button class="image-button" type="button" aria-label="네이버 시리즈 명문장 레터링 크게 보기"><img src="images/lettering_naver%20series.png" alt="네이버 시리즈 명문장 레터링" loading="lazy" decoding="async" width="2374" height="1516"></button>
@@ -703,7 +740,7 @@ body:not(.landing-view) #archive .sheet.gallery{gap:var(--media-gap)}
 </section>
 <section id="the-sense-of-music" class="project" data-type="Editorial" data-year="2025" aria-label="the sense of music">
  <div class="sheet gallery" aria-label="the sense of music">
-  <div class="at description"><div class="copy-ko" lang="ko"><p>음악을 눈으로 읽는다는 것은 어떤 경험일지 책으로 탐구했습니다. 표지에서는 제목을 세 덩어리로 나누고 그 사이를 길게 비웠습니다. 내지에서는 가사의 리듬과 소리의 파동을 글자의 형태와 간격으로 옮길 수 있는지 살펴보고, 마주 보는 페이지에 한국어와 영어를 나란히 실었습니다.</p></div><div class="copy-en" lang="en"><p>This book asks what it might feel like to read music with the eyes. On the cover, I split the title into three parts and left a long pause between each. Inside, Korean and English texts face each other across the fold, exploring how letterforms and spacing might convey the rhythm of lyrics and the movement of sound waves.</p><details class="project-facts"><summary>Project details · the sense of music</summary><dl><div><dt>Dates</dt><dd>2025</dd></div><div><dt>Disciplines</dt><dd>Book design, Merchandise design</dd></div><div><dt>Cover date</dt><dd>31 July 2025</dd></div><div><dt>Languages</dt><dd>Korean and English</dd></div></dl></details></div></div>
+  <div class="at description"><div class="copy-ko" lang="ko"><p>음악을 눈으로 읽는다는 것은 어떤 경험일지 책으로 탐구했습니다. 표지에서는 제목을 세 덩어리로 나누고 그 사이를 길게 비웠습니다. 내지에서는 가사의 리듬과 소리의 파동을 글자의 형태와 간격으로 옮길 수 있는지 살펴보고, 마주 보는 페이지에 한국어와 영어를 나란히 실었습니다.</p></div><div class="copy-en" lang="en"><p>This book asks what it might feel like to read music with the eyes. On the cover, I split the title into three parts and left a long pause between each. Inside, Korean and English texts face each other across the fold, exploring how letterforms and spacing might convey the rhythm of lyrics and the movement of sound waves.</p></div></div>
   <div class="at metadata"><dl><div><dt>기간</dt><dd>2025</dd></div><div><dt>유형</dt><dd>북디자인, 굿즈디자인</dd></div><div><dt>표지 표기일</dt><dd>2025.07.31</dd></div><div><dt>언어</dt><dd>한국어, 영어</dd></div></dl></div>
   <figure class="at media" data-image="senseofmusic-cover">
    <button class="image-button" type="button" aria-label="the sense of music 표지 크게 보기"><img src="images/web/senseofmusic-upright.png" alt="the sense of music 표지" loading="lazy" decoding="async" width="1413" height="2000"></button>
@@ -745,7 +782,7 @@ body:not(.landing-view) #archive .sheet.gallery{gap:var(--media-gap)}
 </section>
 <section id="posterr" class="project" data-type="Poster" aria-label="일월오봉도">
  <div class="sheet gallery" aria-label="일월오봉도 포스터">
-  <div class="at description"><div class="copy-ko" lang="ko"><p>일월오봉도의 해와 달, 다섯 봉우리와 물결을 세로 포스터에 다시 그렸습니다. 검은 바탕에 해와 달을 두 개의 원으로 띄우고, 봉우리의 윤곽은 색이 조금씩 바뀌는 짧은 띠를 반복해 쌓았습니다. 화면 아래에서는 반원 모양의 물결이 겹치며 산과 다른 리듬을 만듭니다.</p><p>키링에서는 풍경을 좁고 긴 조각으로 나누어 은색 와이어에 연결했습니다. 조각을 부채처럼 펼치거나 포개는 손동작에 따라 그림에서 보이는 부분이 달라집니다.</p></div><div class="copy-en" lang="en"><p>I redrew the sun, moon, five peaks, and waves of Ilwolobongdo as a vertical poster. Two discs hang against a black ground. Short bands of shifting colour build up the mountain contours, while overlapping semicircles give the water below a rhythm of its own.</p><p>For the key ring, I divided the landscape into narrow strips and threaded them onto a silver-coloured wire loop. Fanning the strips out or folding them together reveals different parts of the picture.</p><details class="project-facts"><summary>Project details · Sun, Moon and Five Peaks</summary><dl><div><dt>Disciplines</dt><dd>Poster design, Merchandise design</dd></div><div><dt>Formats</dt><dd>Vertical poster and folding key ring</dd></div><div><dt>Material</dt><dd>Silver-coloured wire loop for the key ring</dd></div></dl></details></div></div>
+  <div class="at description"><div class="copy-ko" lang="ko"><p>일월오봉도의 해와 달, 다섯 봉우리와 물결을 세로 포스터에 다시 그렸습니다. 검은 바탕에 해와 달을 두 개의 원으로 띄우고, 봉우리의 윤곽은 색이 조금씩 바뀌는 짧은 띠를 반복해 쌓았습니다. 화면 아래에서는 반원 모양의 물결이 겹치며 산과 다른 리듬을 만듭니다.</p><p>키링에서는 풍경을 좁고 긴 조각으로 나누어 은색 와이어에 연결했습니다. 조각을 부채처럼 펼치거나 포개는 손동작에 따라 그림에서 보이는 부분이 달라집니다.</p></div><div class="copy-en" lang="en"><p>I redrew the sun, moon, five peaks, and waves of Ilwolobongdo as a vertical poster. Two discs hang against a black ground. Short bands of shifting colour build up the mountain contours, while overlapping semicircles give the water below a rhythm of its own.</p><p>For the key ring, I divided the landscape into narrow strips and threaded them onto a silver-coloured wire loop. Fanning the strips out or folding them together reveals different parts of the picture.</p></div></div>
   <div class="at metadata"><dl><div><dt>유형</dt><dd>포스터 디자인, 굿즈디자인</dd></div><div><dt>구성</dt><dd>세로형 포스터, 부채처럼 펼치는 키링</dd></div><div><dt>재료</dt><dd>키링 연결부 · 은색 와이어</dd></div></dl></div>
   <figure class="at media" data-image="posterr-poster">
    <button class="image-button" type="button" aria-label="일월오봉도 포스터 크게 보기"><img src="images/moonposterr.png" alt="일월오봉도 포스터" loading="lazy" decoding="async" width="4763" height="7983"></button>
@@ -764,7 +801,7 @@ body:not(.landing-view) #archive .sheet.gallery{gap:var(--media-gap)}
 </section>
 <section id="morning-juice" class="project" data-type="Branding" data-cover="morning-juice-1" aria-label="아침에주스 브랜딩">
  <div class="sheet gallery" aria-label="아침에주스 브랜딩">
-  <div class="at description"><div class="copy-ko" lang="ko"><p>아침에주스의 ‘아침’을 캔에 빛이 닿는 순간으로 표현했습니다. 푸른 바탕 위에 포도·오렌지·토마토를 나타내는 선명한 색을 얹고, 과일의 단면과 한글 레터링을 캔의 곡면을 따라 배치했습니다. 캔을 돌리면 빛이 맺히는 자리와 눈에 들어오는 글자가 함께 달라집니다.</p><p>캔에서 사용한 배색과 글자를 브랜드북과 모션그래픽으로 확장했습니다. 영상에서는 라벨의 일부를 먼저 보여준 뒤 캔 전체로 시야를 넓혀, 평면의 그래픽이 용기를 감싸는 모습을 보여줬습니다.</p></div><div class="copy-en" lang="en"><p>I took the word “morning” in the juice brand’s name as a cue to design for the moment light hits a can. Vivid colours distinguish grape, orange, and tomato against a blue ground. Fruit cross-sections and Korean lettering wrap around the curved surface, so turning the can shifts both the highlights and the letters in view.</p><p>I carried the colours and lettering into a brand book and motion graphics. One sequence opens on a detail of the label, then pulls back to show how the flat artwork wraps around the can.</p><details class="project-facts"><summary>Project details · Morning Juice Rebranding</summary><dl><div><dt>Disciplines</dt><dd>Branding, Packaging, Lettering, Book design</dd></div><div><dt>Deliverables</dt><dd>Three can designs, a brand book, and motion graphics</dd></div><div><dt>Packaging</dt><dd>Metal beverage can</dd></div></dl></details></div></div>
+  <div class="at description"><div class="copy-ko" lang="ko"><p>아침에주스의 ‘아침’을 캔에 빛이 닿는 순간으로 표현했습니다. 푸른 바탕 위에 포도·오렌지·토마토를 나타내는 선명한 색을 얹고, 과일의 단면과 한글 레터링을 캔의 곡면을 따라 배치했습니다. 캔을 돌리면 빛이 맺히는 자리와 눈에 들어오는 글자가 함께 달라집니다.</p><p>캔에서 사용한 배색과 글자를 브랜드북과 모션그래픽으로 확장했습니다. 영상에서는 라벨의 일부를 먼저 보여준 뒤 캔 전체로 시야를 넓혀, 평면의 그래픽이 용기를 감싸는 모습을 보여줬습니다.</p></div><div class="copy-en" lang="en"><p>I took the word “morning” in the juice brand’s name as a cue to design for the moment light hits a can. Vivid colours distinguish grape, orange, and tomato against a blue ground. Fruit cross-sections and Korean lettering wrap around the curved surface, so turning the can shifts both the highlights and the letters in view.</p><p>I carried the colours and lettering into a brand book and motion graphics. One sequence opens on a detail of the label, then pulls back to show how the flat artwork wraps around the can.</p></div></div>
   <div class="at metadata"><dl><div><dt>유형</dt><dd>브랜딩, 패키지, 레터링, 북디자인</dd></div><div><dt>구성</dt><dd>캔 패키지 3종, 브랜드북, 모션그래픽</dd></div><div><dt>용기</dt><dd>음료용 금속 캔</dd></div></dl></div>
   <figure class="at media can-film">
    <button class="film-toggle" type="button" aria-label="아침에주스 토마토 캔 회전 영상 재생" aria-pressed="false"
@@ -813,7 +850,7 @@ body:not(.landing-view) #archive .sheet.gallery{gap:var(--media-gap)}
 
 <section id="attack-on-titan-analysis" class="project" data-type="Editorial" data-cover="attack-on-titan-1" aria-label="진격의 거인 분석집">
  <div class="sheet gallery" aria-label="진격의 거인 분석집">
-  <div class="at description"><div class="copy-ko" lang="ko"><p>「진격의 거인」에 등장하는 거인과 성벽 등의 상징을 칼 융의 분석심리학으로 읽는 분석집을 편집했습니다. 한국어와 영어 본문은 같은 폭의 단에 배치하고, 개념을 풀이하는 짧은 주석은 본문 위에 분홍색 글씨로 따로 두었습니다. 독자가 긴 분석을 읽다가도 필요한 용어를 같은 펼침면에서 찾아볼 수 있도록 했습니다.</p></div><div class="copy-en" lang="en"><p>I designed a bilingual study of Attack on Titan that reads the Titans, the walls, and other symbols through Carl Jung’s analytical psychology. Korean and English passages occupy columns of equal width. Short definitions appear in pink above the main text, allowing readers to look up a term without leaving the spread.</p><details class="project-facts"><summary>Project details · A Study of Attack on Titan</summary><dl><div><dt>Disciplines</dt><dd>Book design</dd></div><div><dt>Languages</dt><dd>Korean and English</dd></div><div><dt>Contents</dt><dd>Symbolic analysis, an interpretation of audience responses, and a timeline</dd></div></dl></details></div></div>
+  <div class="at description"><div class="copy-ko" lang="ko"><p>「진격의 거인」에 등장하는 거인과 성벽 등의 상징을 칼 융의 분석심리학으로 읽는 분석집을 편집했습니다. 한국어와 영어 본문은 같은 폭의 단에 배치하고, 개념을 풀이하는 짧은 주석은 본문 위에 분홍색 글씨로 따로 두었습니다. 독자가 긴 분석을 읽다가도 필요한 용어를 같은 펼침면에서 찾아볼 수 있도록 했습니다.</p></div><div class="copy-en" lang="en"><p>I designed a bilingual study of Attack on Titan that reads the Titans, the walls, and other symbols through Carl Jung’s analytical psychology. Korean and English passages occupy columns of equal width. Short definitions appear in pink above the main text, allowing readers to look up a term without leaving the spread.</p></div></div>
   <div class="at metadata"><dl><div><dt>유형</dt><dd>북디자인</dd></div><div><dt>언어</dt><dd>한국어, 영어</dd></div><div><dt>구성</dt><dd>상징 분석, 독자 반응에 대한 해석, 연표</dd></div></dl></div>
   <figure class="at media" data-image="attack-on-titan-1">
    <button class="image-button" type="button" aria-label="진격의 거인 분석집 이미지 1 크게 보기"><img src="images/진격의 거인_1.jpg" alt="진격의 거인 분석집 이미지 1" loading="lazy" decoding="async" width="2481" height="1548"></button>
@@ -837,7 +874,7 @@ body:not(.landing-view) #archive .sheet.gallery{gap:var(--media-gap)}
 </section>
 <section id="lettering-postcard" class="project" data-type="Lettering" data-cover="lettering-postcard-2" aria-label="레터링 엽서">
  <div class="sheet gallery" aria-label="레터링 엽서">
-  <div class="at description"><div class="copy-ko" lang="ko"><p>새벽의 차가운 공기를 표현한 문장을 가는 갈색 획으로 그려 엽서에 담았습니다. 한 장에서는 두 줄의 세로쓰기 사이로 획을 길게 흘리고, 다른 한 장에서는 같은 글자를 촘촘히 반복했습니다. 같은 문장도 한 번 읽을 때와 무늬처럼 바라볼 때의 인상이 어떻게 달라지는지 살폈습니다.</p></div><div class="copy-en" lang="en"><p>I drew a phrase about the cold air at dawn in slender brown strokes for a pair of postcards. On one card, long strokes sweep between two vertical lines of text. On the other, the same lettering repeats in close succession. Together they explore how a phrase changes when the eye moves from reading it once to seeing it as a pattern.</p><details class="project-facts"><summary>Project details · Lettering Postcards</summary><dl><div><dt>Disciplines</dt><dd>Lettering</dd></div><div><dt>Medium</dt><dd>Paper postcards</dd></div><div><dt>Layouts</dt><dd>Vertical lettering and a repeating type pattern</dd></div></dl></details></div></div>
+  <div class="at description"><div class="copy-ko" lang="ko"><p>새벽의 차가운 공기를 표현한 문장을 가는 갈색 획으로 그려 엽서에 담았습니다. 한 장에서는 두 줄의 세로쓰기 사이로 획을 길게 흘리고, 다른 한 장에서는 같은 글자를 촘촘히 반복했습니다. 같은 문장도 한 번 읽을 때와 무늬처럼 바라볼 때의 인상이 어떻게 달라지는지 살폈습니다.</p></div><div class="copy-en" lang="en"><p>I drew a phrase about the cold air at dawn in slender brown strokes for a pair of postcards. On one card, long strokes sweep between two vertical lines of text. On the other, the same lettering repeats in close succession. Together they explore how a phrase changes when the eye moves from reading it once to seeing it as a pattern.</p></div></div>
   <div class="at metadata"><dl><div><dt>유형</dt><dd>레터링</dd></div><div><dt>매체</dt><dd>종이 엽서</dd></div><div><dt>구성</dt><dd>세로쓰기 레터링, 반복 배열</dd></div></dl></div>
   <figure class="at media" data-image="lettering-postcard-1">
    <button class="image-button" type="button" aria-label="레터링 엽서 이미지 1 크게 보기"><img src="images/7%202.png" alt="레터링 엽서 이미지 1" width="4000" height="5000" loading="lazy" decoding="async"></button>
@@ -1065,6 +1102,7 @@ function placeThumbnails() {
   const style = getComputedStyle(overview);
   const columns = Number(style.getPropertyValue('--work-columns'));
   const gap = parseFloat(style.getPropertyValue('--work-gap'));
+  const rowGap = parseFloat(style.getPropertyValue('--work-row-gap'));
   const cardWidth = (width - (columns - 1) * gap) / columns;
   const cards = [...overview.children];
   const bottoms = Array(columns).fill(0);
@@ -1072,11 +1110,14 @@ function placeThumbnails() {
   const heights = cards.map(card => card.getBoundingClientRect().height);
   cards.forEach((card, index) => {
     const shortest = bottoms.indexOf(Math.min(...bottoms));
+    card.classList.toggle('has-work-above', bottoms[shortest] > 0);
+    card.style.setProperty('--rule-left', (shortest === 0 ? 0 : -gap / 2) + 'px');
+    card.style.setProperty('--rule-right', (shortest === columns - 1 ? 0 : -gap / 2) + 'px');
     card.style.left = shortest * (cardWidth + gap) + 'px';
     card.style.top = bottoms[shortest] + 'px';
-    bottoms[shortest] += heights[index] + gap + 4;
+    bottoms[shortest] += heights[index] + rowGap;
   });
-  overview.style.height = Math.max(...bottoms) - gap - 4 + 'px';
+  overview.style.height = Math.max(...bottoms) - rowGap + 'px';
 }
 placeThumbnails();
 document.fonts.ready.then(placeThumbnails);
@@ -1092,11 +1133,6 @@ backButton.addEventListener('click', () => {
   location.hash = 'top';
 });
 
-// Each PDF page owns its top information. Only the current page is shown in the fixed bar.
-const contextBar = document.createElement('div');
-contextBar.className = 'page-context';
-contextBar.setAttribute('aria-label', '현재 페이지 정보');
-header.append(contextBar);
 // 작품별로 이어지는 사진을 한 갤러리에 모읍니다.
 for (const project of projects) {
   const galleries = [...project.querySelectorAll('.gallery,.photo-sheet')];
@@ -1247,16 +1283,25 @@ for (const sheet of sheets) {
   sheet.classList.remove('side-gallery');
   sheet.append(group);
 }
-// Keep each project's description stationary beside its image gallery.
+// Keep the gallery and its reading column in the same document scroll.
 for (const [index, project] of projects.entries()) {
-  const copy = project.querySelector('.sheet > .description');
-  if (copy) {
-    const panel = document.createElement('aside');
-    panel.className = 'fixed-project-copy';
-    panel.setAttribute('aria-label', '작업 소개');
-    panel.append(copy);
-    project.prepend(panel);
-  }
+  const gallery = document.createElement('div');
+  gallery.className = 'project-artwork';
+  gallery.append(...project.querySelectorAll(':scope > .sheet'));
+
+  const panel = document.createElement('aside');
+  panel.className = 'project-reading';
+  panel.setAttribute('aria-label', '작업 소개');
+  const facts = document.createElement('div');
+  facts.className = 'page-context';
+  const context = projectContexts.get(project);
+  const spec = context.querySelector('.context-spec');
+  spec.prepend(context.querySelector('.project-title'));
+  facts.append(spec);
+  panel.append(facts);
+  const copy = gallery.querySelector('.sheet > .description');
+  if (copy) panel.append(copy);
+  project.prepend(panel, gallery);
   const navigation = document.createElement('nav');
   navigation.className = 'project-pagination';
   navigation.setAttribute('aria-label', '이전 다음 작업');
@@ -1266,23 +1311,13 @@ for (const [index, project] of projects.entries()) {
     const link = document.createElement('a');
     link.href = `#${target.id}`;
     link.className = offset < 0 ? 'previous-project' : 'next-project';
-    link.textContent = offset < 0 ? '←' : '→';
+    link.innerHTML = '<span class="arrow-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span>';
     link.setAttribute('aria-label', `${label} · ${target.getAttribute('aria-label')}`);
     navigation.append(link);
   }
   project.append(navigation);
 }
 document.documentElement.classList.add('context-ready');
-let activeProject = null;
-function showContext(sheet) {
-  const project = sheet.closest('.project');
-  if (project === activeProject) return;
-  activeProject = project;
-  contextBar.replaceChildren(...[...projectContexts.get(project).children].map(node => node.cloneNode(true)));
-  const title = contextBar.querySelector('.context-project .project-title');
-  contextBar.querySelector('.context-spec').prepend(title);
-}
-showContext(sheets[0]);
 function measureHeader() {
   document.documentElement.style.setProperty('--header-height', `${Math.ceil(header.getBoundingClientRect().height)}px`);
 }
@@ -1301,17 +1336,40 @@ function syncMastheadScroll() {
   document.documentElement.style.setProperty('--masthead-scroll-offset', `${-Math.max(0, window.scrollY)}px`);
 }
 syncMastheadScroll();
+// Fade only the part of the description that continues below the viewport.
+function updateReadingFade(project) {
+  const copy = project.querySelector('.project-reading > .description');
+  if (!copy) return;
+  const bounds = copy.getBoundingClientRect();
+  const viewport = window.visualViewport;
+  const bottom = viewport ? viewport.offsetTop + viewport.height : window.innerHeight;
+  const visible = bottom - bounds.top;
+  const remaining = bounds.bottom - bottom;
+  const continues = visible > 0 && remaining > 0;
+  copy.classList.toggle('has-continuation', continues);
+  if (continues) {
+    const depth = Math.min(48, visible, remaining);
+    copy.style.setProperty('--fade-start', (visible - depth) + 'px');
+    copy.style.setProperty('--fade-end', visible + 'px');
+  }
+}
 function updateActive() {
   syncMastheadScroll();
   if (document.body.classList.contains('landing-view')) { markActive(null); pendingFrame = false; return; }
   const project = projects.find(project => !project.hidden);
-  if (project) { showContext(project.querySelector('.sheet')); markActive(project.id); }
+  if (project) {
+    markActive(project.id);
+    updateReadingFade(project);
+  }
   pendingFrame = false;
 }
 window.addEventListener('scroll', () => {
   if (!pendingFrame) { pendingFrame = true; requestAnimationFrame(updateActive); }
 }, { passive: true });
 window.addEventListener('resize', updateActive, { passive: true });
+window.visualViewport?.addEventListener('resize', updateActive, {passive:true});
+window.visualViewport?.addEventListener('scroll', updateActive, {passive:true});
+document.fonts.ready.then(updateActive);
 function navigateView() {
   syncLandingView();
   measureHeader();
