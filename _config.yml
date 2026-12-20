@@ -1,0 +1,15 @@
+# Keep unused full-resolution source files in Git and out of the Pages build.
+exclude:
+  - images/jongienara-collection.png
+  - images/senseofmusic.png
+  - images/senseofmusic_1.png
+  - images/senseofmusic_10.png
+  - images/senseofmusic_11.png
+  - images/senseofmusic_2.png
+  - images/senseofmusic_3.png
+  - images/senseofmusic_4.png
+  - images/senseofmusic_5.png
+  - images/senseofmusic_6.png
+  - images/senseofmusic_7.png
+  - images/senseofmusic_8.png
+  - images/senseofmusic_9.png
