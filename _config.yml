@@ -13,3 +13,15 @@ exclude:
   - images/senseofmusic_7.png
   - images/senseofmusic_8.png
   - images/senseofmusic_9.png
+  # Superseded previews, recordings and print originals.
+  - images/web/archive-browser-3.mp4
+  - images/web/archive-browser-4.mp4
+  - images/web/ilwolobongdo-keyring-blue.mp4
+  - images/web/morning-juice-sunrise.mp4
+  - images/Ilwolobongdo-Step.png
+  - images/10.jpg
+  - images/12.jpg
+  - images/15.jpg
+  - images/hangeul-poster.jpg
+  - images/jongienara-book-back.png
+  - images/edition-spread-02.png
