@@ -459,6 +459,14 @@ body:not(.landing-view) .page-context .context-project{padding-top:28px;display:
 .landing-view .work-index-toggle img{filter:contrast(1.25) invert(1);mix-blend-mode:multiply}
 .dark-preview .landing-view .work-index-toggle img{filter:contrast(1.25);mix-blend-mode:screen}
 
+/* Enlarge the logo's touch target without shifting the header. */
+@media (any-pointer:coarse){
+ .landing-view:not(.overlay-open) .wordmark{
+  padding-block:14px;margin-block:-14px;touch-action:manipulation;
+  -webkit-touch-callout:none;-webkit-user-select:none;user-select:none;
+ }
+ .landing-view:not(.overlay-open) .wordmark-logo{pointer-events:none}
+}
 /* Keep the preview controls in the existing gap above the first row. */
 .background-picker{display:none}
 .landing-view:not(.overlay-open) .background-picker:not([hidden]){
@@ -1461,11 +1469,12 @@ searchForm.addEventListener('submit', event => {
   searchInput.focus();
   renderWorkResults();
 });
-window.addEventListener('hashchange', () => {
+function clearWorkSearch() {
   selectedCategory = '';
   searchInput.value = '';
   renderWorkResults();
-});
+}
+window.addEventListener('hashchange', clearWorkSearch);
 let hoveredProject = null;
 let focusedProject = null;
 function updateCategoryHighlight() {
@@ -1581,18 +1590,63 @@ document.querySelector('main').prepend(overview);
 // Preview colors only on the landing page. Reloading restores the default background.
 const palette = document.querySelector('.background-picker');
 overview.prepend(palette);
-document.addEventListener('keydown', event => {
-  if (!event.shiftKey || event.altKey || event.ctrlKey || event.metaKey ||
-      event.repeat || event.isComposing || event.defaultPrevented) return;
-  if (event.code !== 'Digit0' && event.code !== 'Numpad0') return;
-  if (!document.body.matches('.landing-view:not(.overlay-open)') ||
-      event.target.matches('input:not([type="color"]), textarea, select') || event.target.isContentEditable) return;
-  event.preventDefault();
+function canPreviewBackground() {
+  return document.body.matches('.landing-view:not(.overlay-open)');
+}
+function togglePalette() {
   palette.hidden = !palette.hidden;
   if (!palette.hidden && palette.getBoundingClientRect().top < header.getBoundingClientRect().bottom) {
     window.scrollTo({top:0, behavior:'instant'});
   }
+}
+document.addEventListener('keydown', event => {
+  if (!event.shiftKey || event.altKey || event.ctrlKey || event.metaKey ||
+      event.repeat || event.isComposing || event.defaultPrevented) return;
+  if (event.code !== 'Digit0' && event.code !== 'Numpad0') return;
+  if (!canPreviewBackground() ||
+      event.target.matches('input:not([type="color"]), textarea, select') || event.target.isContentEditable) return;
+  event.preventDefault();
+  togglePalette();
 });
+
+// Keep a short tap as the home link. A stationary two-second touch toggles the palette.
+const wordmark = header.querySelector('.wordmark');
+let logoHold = null;
+function cancelLogoHold() {
+  if (logoHold) clearTimeout(logoHold.timer);
+  logoHold = null;
+}
+document.addEventListener('touchstart', event => {
+  cancelLogoHold();
+  if (event.touches.length !== 1 || !wordmark.contains(event.target) || !canPreviewBackground()) return;
+  const {clientX, clientY} = event.touches[0];
+  logoHold = {clientX, clientY, triggered:false};
+  logoHold.timer = setTimeout(() => {
+    if (!canPreviewBackground()) return;
+    logoHold.triggered = true;
+    if (palette.hidden) {
+      // The mobile results panel can cover the swatches.
+      searchInput.blur();
+      if (results.childElementCount) clearWorkSearch();
+    }
+    togglePalette();
+  }, 2000);
+}, {passive:true});
+wordmark.addEventListener('touchmove', event => {
+  if (!logoHold || logoHold.triggered) return;
+  const {clientX, clientY} = event.touches[0];
+  if (Math.hypot(clientX - logoHold.clientX, clientY - logoHold.clientY) > 10) cancelLogoHold();
+}, {passive:true});
+wordmark.addEventListener('contextmenu', event => {
+  if (logoHold) event.preventDefault();
+});
+wordmark.addEventListener('touchend', event => {
+  if (logoHold?.triggered && event.cancelable) event.preventDefault();
+  cancelLogoHold();
+}, {passive:false});
+wordmark.addEventListener('touchcancel', cancelLogoHold);
+window.addEventListener('blur', cancelLogoHold);
+document.addEventListener('visibilitychange', cancelLogoHold);
 const customColor = palette.querySelector('input');
 const colorCode = palette.querySelector('output');
 function previewBackground(hex) {
