@@ -433,7 +433,8 @@ body:not(.landing-view) .page-context .context-project{padding-top:28px;display:
 .description .copy-en{padding-top:0;border-top:0;color:inherit;opacity:1;font-size:inherit;font-weight:inherit;line-height:inherit;letter-spacing:inherit}
 
 /* Stack full-width artwork in a single column. */
-#naver-series .paired-image-group,#lettering-postcard .paired-image-group{grid-template-columns:minmax(0,1fr)}
+#naver-series .paired-image-group,#lettering-postcard .paired-image-group,#the-sense-of-music .paired-image-group{grid-template-columns:minmax(0,1fr)}
+.music-film video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000}
 #jongienara .paired-image-group>.media[data-image="jongienara-collection"]{grid-column:1/-1}
 
 /* A fixed image box prevents the book slideshow from moving adjacent artwork. */
@@ -454,7 +455,7 @@ body:not(.landing-view) .page-context .context-project{padding-top:28px;display:
 :root{--work-label-size:calc(1.44 * var(--info-font-size));--work-corner-radius:calc(.715 * var(--work-label-size) + 1px);}
 :root:has(> body.landing-view){--bg:var(--landing-bg,#121212);--fg:#121212;--muted:#606060;color-scheme:light}
 :root.dark-preview:has(> body.landing-view){--fg:#fff;--muted:#eee;color-scheme:dark}
-:root:not(.dark-preview) .landing-view .wordmark-logo{filter:invert(1)}
+:root:not(.dark-preview) .landing-view .wordmark{filter:invert(1)}
 .landing-view .landing-tools .work-index-toggle{background:var(--bg)}
 .landing-view .work-index-toggle img{filter:contrast(1.25) invert(1);mix-blend-mode:multiply}
 .dark-preview .landing-view .work-index-toggle img{filter:contrast(1.25);mix-blend-mode:screen}
@@ -641,18 +642,39 @@ body:not(.landing-view) .landing-tools{visibility:hidden}
 .landing-view .work-search{display:flex;grid-column:3;grid-row:1;min-width:0;pointer-events:auto}
 .landing-view .site-header .landing-info{grid-column:1/-1;grid-row:2;justify-self:stretch;width:auto;padding:0}
 .landing-view .site-header:has(.work-results:not(:empty)) .landing-info{grid-column:1/3;align-self:start;align-items:flex-start}
-.landing-info .info-categories{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}
 .landing-info .category-label{white-space:nowrap;color:var(--fg)}
 .info-categories [data-category=""]>.category-label{border-radius:2px;padding:.13em .41em .06em;margin-block:.04em;transform:translateY(-1px)}
 .info-categories [data-category=""]>.category-label>span{display:block;transform:translateY(1px)}
 .landing-info .category-label[aria-pressed="true"],.landing-info .is-active>.category-label{background:var(--fg);color:var(--bg)}
 .landing-view .landing-info{min-width:0}
-.landing-info .info-categories{max-width:100%;min-width:0}
+.landing-info .info-categories{max-width:100%;min-width:0;row-gap:7px}
 @media(max-width:760px){
  .landing-view .site-header,body:not(.landing-view) .site-header{grid-template-columns:minmax(0,1fr) auto minmax(78px,24%);column-gap:8px}
  .landing-view .site-header{row-gap:12px}
  .landing-view .work-search{font-size:clamp(12px,3.4vw,15px);padding-inline:.35em}
- .landing-view .site-header:has(.work-results:not(:empty)){grid-template-columns:minmax(0,1fr) auto minmax(128px,42%)}
+ .landing-tools{font-size:clamp(14px,3.9vw,17px);gap:.5em}
+ .landing-info .info-categories{column-gap:clamp(3px,1vw,5px)}
+ .landing-info .category-label{font-size:clamp(11px,3.04vw,17.28px);padding-inline:.32em}
+}
+@media(max-width:359px){
+ .landing-info .info-categories{column-gap:2px}
+ .landing-info .category-label{font-size:10.5px;padding-inline:.21em}
+ .landing-view .site-header,body:not(.landing-view) .site-header{column-gap:5px}
+ .landing-tools{gap:.25em}
+}
+@media(min-width:761px) and (max-width:1000px){
+ .landing-view .site-header,body:not(.landing-view) .site-header{column-gap:18px}
+}
+@media(max-width:1000px){
+ /* Keep the original lettering, showing the two parts of titlelogo.png on separate lines. */
+ .landing-view .site-header .wordmark,body:not(.landing-view) .site-header .wordmark{width:min(100%,245px);align-self:center}
+ .wordmark-logo{display:none}
+ .wordmark::before,.wordmark::after{content:"";display:block;background:url("images/titlelogo.png") no-repeat 1% center / auto 100%}
+ .wordmark::before{aspect-ratio:1340/118}
+ .wordmark::after{width:47%;aspect-ratio:630/118;background-position:right center;margin-top:2.4%}
+ /* Keep the full category width when the search panel opens. */
+ .landing-view .site-header:has(.work-results:not(:empty)) .landing-info{grid-column:1/-1}
+ .landing-view .work-results{grid-column:1/-1;inset:calc(100% + 6px) 0 auto auto;width:min(82vw,300px);padding:.5em .7em;border:var(--work-stroke)}
 }
 .project-reading,#image-viewer{
  --reading-base:17.64px;--reading-leading:1.85;--reading-family:Pretendard,'Apple SD Gothic Neo','Noto Sans KR',Arial,sans-serif;
@@ -696,7 +718,7 @@ body:not(.landing-view) .project-reading .page-context{display:block;min-height:
 /* Match adjoining photo frames to the tallest image in each row. */
 @media(min-width:561px){
  #archive :is(.archive-poster-group,.archive-cards-group){align-self:stretch;align-items:stretch}
- :is(#hangeul,#the-sense-of-music,#attack-on-titan-analysis) .paired-image-group>.media:is(:nth-child(even),:not(:last-child)),
+ :is(#hangeul,#attack-on-titan-analysis) .paired-image-group>.media:is(:nth-child(even),:not(:last-child)),
  #jongienara .paired-image-group>.media:is([data-image="jongienara-business-cards"],[data-image="jongienara-book-front"]),
  #archive :is(.archive-poster-group,.archive-cards-group)>.media{
   align-self:stretch;background:#000;
@@ -726,7 +748,7 @@ body:not(.landing-view) .project-reading .page-context{display:block;min-height:
 </svg>
 <a href="#main" class="skip-link" data-en="Skip to projects">작업으로 바로 이동</a>
 <header class="site-header">
- <a class="wordmark" href="#top" aria-label="포트폴리오 처음으로" data-en-label="Portfolio home"><span class="wordmark-text">Portfolio</span><img class="wordmark-logo" src="images/titlelogo.png" alt="nahyunkim.ee@gmail.com · @bonenlem" width="2048" height="111" decoding="async"></a>
+ <a class="wordmark" href="#top" aria-label="포트폴리오 처음으로" data-en-label="Portfolio home"><span class="wordmark-text">Portfolio</span><img class="wordmark-logo" src="images/titlelogo.png" alt="nahyunkim.ee@gmail.com · @bonenlem" width="2343" height="118" decoding="async"></a>
  <div class="landing-tools" role="navigation" aria-label="포트폴리오 안내" data-en-label="Portfolio navigation">
   <button type="button" class="work-index-toggle" data-view="index" aria-label="목차" data-en-label="Contents" aria-controls="work-index" aria-expanded="false"><img src="images/web/work-index.jpg" width="120" height="88" alt=""></button>
   <button type="button" class="profile-toggle" data-view="info" aria-controls="landing-profile" aria-expanded="false">INFO</button>
@@ -1007,7 +1029,7 @@ body:not(.landing-view) .project-reading .page-context{display:block;min-height:
   </figure>
  </div>
 </section>
-<section id="the-sense-of-music" class="project" data-type="Editorial" data-year="2025" aria-label="the sense of music">
+<section id="the-sense-of-music" class="project" data-cover="senseofmusic-cover" data-type="Editorial" data-year="2025" aria-label="the sense of music">
  <div class="sheet gallery" aria-label="the sense of music">
   <div class="at description"><div class="copy-ko" lang="ko"><p>음악을 눈으로 읽는다는 것은 어떤 경험일지 책으로 탐구했습니다. 표지에서는 제목을 세 덩어리로 나누고 그 사이를 길게 비웠습니다. 내지에서는 가사의 리듬과 소리의 파동을 글자의 형태와 간격으로 옮길 수 있는지 살펴보고, 마주 보는 페이지에 한국어와 영어를 나란히 실었습니다.</p></div><div class="copy-en" lang="en"><p>This book asks what it might feel like to read music with the eyes. On the cover, I split the title into three parts and left a long pause between each. Inside, Korean and English texts face each other across the fold, exploring how letterforms and spacing might convey the rhythm of lyrics and the movement of sound waves.</p></div></div>
   <div class="at metadata"><dl>
@@ -1020,14 +1042,15 @@ body:not(.landing-view) .project-reading .page-context{display:block;min-height:
     <div><dt>인쇄</dt><dd>형광 인쇄</dd></div>
     <div><dt>제본</dt><dd>미싱 제본</dd></div>
   </dl></div>
+  <figure class="at media music-film">
+   <video controls muted playsinline loop preload="none" width="1920" height="1080"
+          aria-label="the sense of music 작품 영상" poster="images/web/senseofmusic-film.jpg" src="images/web/senseofmusic-film.mp4"></video>
+  </figure>
   <figure class="at media" data-image="senseofmusic-cover">
    <button class="image-button" type="button" aria-label="the sense of music 표지 크게 보기"><img src="images/web/senseofmusic-upright.png" alt="the sense of music 표지" loading="lazy" decoding="async" width="1413" height="2000"></button>
   </figure>
   <figure class="at media" data-image="senseofmusic-spread-1">
    <button class="image-button" type="button" aria-label="the sense of music 내지 1 크게 보기"><img src="images/web/senseofmusic_1-cropped-v2.png" alt="the sense of music 내지 1" loading="lazy" decoding="async" width="1600" height="1131"></button>
-  </figure>
-  <figure class="at media" data-image="senseofmusic-spread-2">
-   <button class="image-button" type="button" aria-label="the sense of music 내지 2 크게 보기"><img src="images/web/senseofmusic_2-cropped-v2.png" alt="the sense of music 내지 2" loading="lazy" decoding="async" width="1600" height="1131"></button>
   </figure>
   <figure class="at media" data-image="senseofmusic-spread-3">
    <button class="image-button" type="button" aria-label="the sense of music 내지 3 크게 보기"><img src="images/web/senseofmusic_3-cropped-v2.png" alt="the sense of music 내지 3" loading="lazy" decoding="async" width="1600" height="1131"></button>
@@ -1035,17 +1058,8 @@ body:not(.landing-view) .project-reading .page-context{display:block;min-height:
   <figure class="at media" data-image="senseofmusic-spread-4">
    <button class="image-button" type="button" aria-label="the sense of music 내지 4 크게 보기"><img src="images/web/senseofmusic_4-cropped-v2.png" alt="the sense of music 내지 4" loading="lazy" decoding="async" width="1600" height="1131"></button>
   </figure>
-  <figure class="at media" data-image="senseofmusic-spread-5">
-   <button class="image-button" type="button" aria-label="the sense of music 내지 5 크게 보기"><img src="images/web/senseofmusic_5-cropped-v2.png" alt="the sense of music 내지 5" loading="lazy" decoding="async" width="1600" height="1131"></button>
-  </figure>
-  <figure class="at media" data-image="senseofmusic-spread-6">
-   <button class="image-button" type="button" aria-label="the sense of music 내지 6 크게 보기"><img src="images/web/senseofmusic_6-cropped-v2.png" alt="the sense of music 내지 6" loading="lazy" decoding="async" width="1600" height="1131"></button>
-  </figure>
   <figure class="at media" data-image="senseofmusic-spread-7">
    <button class="image-button" type="button" aria-label="the sense of music 내지 7 크게 보기"><img src="images/web/senseofmusic_7-cropped-v2.png" alt="the sense of music 내지 7" loading="lazy" decoding="async" width="1600" height="1131"></button>
-  </figure>
-  <figure class="at media" data-image="senseofmusic-spread-8">
-   <button class="image-button" type="button" aria-label="the sense of music 내지 8 크게 보기"><img src="images/web/senseofmusic_8-cropped-v2.png" alt="the sense of music 내지 8" loading="lazy" decoding="async" width="1600" height="1131"></button>
   </figure>
   <figure class="at media" data-image="senseofmusic-spread-9">
    <button class="image-button" type="button" aria-label="the sense of music 내지 9 크게 보기"><img src="images/web/senseofmusic_9-cropped-v2.png" alt="the sense of music 내지 9" loading="lazy" decoding="async" width="1600" height="1131"></button>
@@ -1058,7 +1072,7 @@ body:not(.landing-view) .project-reading .page-context{display:block;min-height:
   </figure>
  </div>
 </section>
-<section id="posterr" class="project" data-year="2025" data-type="Poster" aria-label="일월오봉도">
+<section id="posterr" class="project" data-thumbnail-src="images/일월오봉도 포스터.png" data-thumbnail-width="1122" data-thumbnail-height="1402" data-year="2025" data-type="Poster" aria-label="일월오봉도">
  <div class="sheet gallery" aria-label="일월오봉도 포스터">
   <div class="at description">
     <div class="copy-ko" lang="ko">
@@ -1447,6 +1461,11 @@ const categoryItems = ['', ...categoryOrder].map(category => {
   const text = document.createElement('span');
   text.textContent = category || '전체';
   text.dataset.en = category ? (categoryEnglish[category] || category) : 'All';
+  if (text.dataset.en.endsWith(' Design')) {
+    text.dataset.enShort = text.dataset.en.replace(/ Design$/, '');
+    label.setAttribute('aria-label', text.textContent);
+    label.dataset.enLabel = text.dataset.en;
+  }
   label.append(text);
   label.setAttribute('aria-controls', results.id);
   label.setAttribute('aria-pressed', String(category === selectedCategory));
@@ -1681,10 +1700,15 @@ previewBackground(customColor.defaultValue);
 const translatedText = [...document.querySelectorAll('[data-en]')].map(node => [node, node.textContent]);
 const translatedLabels = [...document.querySelectorAll('[data-en-label]')].map(node => [node, node.getAttribute('aria-label')]);
 const languageButtons = workIndex.querySelectorAll('[data-language]');
+const compactLabels = window.matchMedia('(max-width:760px)');
+compactLabels.addEventListener('change', applyLandingLanguage);
 function applyLandingLanguage() {
   const current = document.body.classList.contains('landing-view') ? language : 'ko';
   document.documentElement.lang = current;
-  for (const [node, korean] of translatedText) node.textContent = current === 'en' ? node.dataset.en : korean;
+  for (const [node, korean] of translatedText) {
+    const english = compactLabels.matches && node.dataset.enShort || node.dataset.en;
+    node.textContent = current === 'en' ? english : korean;
+  }
   for (const [node, korean] of translatedLabels) node.setAttribute('aria-label', current === 'en' ? node.dataset.enLabel : korean);
   for (const button of languageButtons) button.setAttribute('aria-pressed', String(button.dataset.language === current));
 }
@@ -2193,13 +2217,19 @@ function initializeGalleryFilm(video) {
     }
   }
   // Keep click, tap and keyboard playback available without a visible overlay.
-  toggle.addEventListener('click', () => {
+  toggle?.addEventListener('click', () => {
     pausedByUser = !video.paused;
     if (pausedByUser) video.pause();
     else video.play().catch(() => {});
   });
-  video.addEventListener('pause', () => toggle.setAttribute('aria-pressed', 'false'));
-  video.addEventListener('play', () => toggle.setAttribute('aria-pressed', 'true'));
+  video.addEventListener('pause', () => {
+    if (video.controls && onScreen() && !motion.matches) pausedByUser = true;
+    toggle?.setAttribute('aria-pressed', 'false');
+  });
+  video.addEventListener('play', () => {
+    pausedByUser = false;
+    toggle?.setAttribute('aria-pressed', 'true');
+  });
   motion.addEventListener('change', () => {
     if (motion.matches) video.pause();
     else syncPlayback();
@@ -2217,7 +2247,7 @@ function initializeGalleryFilm(video) {
     syncPlayback();
   }
 }
-document.querySelectorAll('.project .film-toggle video').forEach(initializeGalleryFilm);
+document.querySelectorAll('.project .film-toggle video, .music-film video').forEach(initializeGalleryFilm);
 </script>
 </body>
 </html>
