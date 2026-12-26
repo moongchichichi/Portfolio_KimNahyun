@@ -2,18 +2,34 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="dark"><meta name="description" content="김나현의 그래픽 디자인 포트폴리오. 한글 세로쓰기, 한국의 옛 문장부호 아카이브, 에디션, 종이나라 리브랜딩, 네이버 시리즈 명문장 레터링.">
+<meta name="color-scheme" content="light"><meta name="description" content="김나현의 그래픽 디자인 포트폴리오. 한글 세로쓰기, 한국의 옛 문장부호 아카이브, 에디션, 종이나라 리브랜딩, 네이버 시리즈 명문장 레터링.">
 <title>Kim Nahyun — Portfolio</title>
+<link rel="icon" type="image/png" sizes="128x128" href="images/web/nahyun-tab.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="images/web/nahyun-tab.svg">
 <script>
 // Hide the unarranged projects before the first paint, even on a slow connection.
 document.documentElement.classList.add('preparing-view');
-document.addEventListener('DOMContentLoaded', () => document.documentElement.classList.remove('preparing-view'), {once:true});
+function revealPortfolio() {
+  document.documentElement.classList.remove('preparing-view');
+}
+// If setup stops before the gallery is ready, keep the document accessible.
+document.addEventListener('DOMContentLoaded', revealPortfolio, {once:true});
 </script>
 <style>
 .preparing-view body{visibility:hidden}
-.preparing-view .project{display:none!important}
+.preparing-view:not(.context-ready) .project{display:none!important}
+#loading-page{display:none}
+.preparing-view #loading-page{
+ display:grid;place-items:center;position:fixed;inset:0;z-index:110;visibility:visible;
+ background:var(--bg);color:var(--fg);font:400 clamp(17px,1.35vw,24px)/1.2 "Portfolio Sans",Pretendard,Arial,sans-serif;letter-spacing:-.02em
+}
+#loading-page .loading-dots{display:inline-block;letter-spacing:.08em}
+@media (prefers-reduced-motion:no-preference){
+ #loading-page .loading-dots{animation:loading-dots 1.2s steps(4,end) infinite}
+ @keyframes loading-dots{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 -33.33% 0 0)}}
+}
 @font-face{font-family:Portfolio Sans;src:local('Pretendard Medium'),local('Pretendard-Medium');font-weight:500;font-display:swap}
-:root{--bg:#121212;--fg:#fff;--work-stroke-width:1px;--work-stroke:var(--work-stroke-width) solid var(--fg);--muted:#c5c5c5;--header-height:196px;--gutter:2.93vw;color-scheme:dark;font-family:'Portfolio Sans',Pretendard,'Apple SD Gothic Neo','Noto Sans KR',Arial,sans-serif;font-weight:500;background:var(--bg);color:var(--fg)}
+:root{--bg:#e5e5e5;--fg:#121212;--work-stroke:1px solid var(--fg);--muted:#606060;--header-height:196px;--gutter:2.93vw;color-scheme:light;font-family:'Portfolio Sans',Pretendard,'Apple SD Gothic Neo','Noto Sans KR',Arial,sans-serif;font-weight:500;background:var(--bg);color:var(--fg)}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:var(--header-height)}body{margin:0;background:var(--bg)}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}a:hover{text-decoration:underline;text-underline-offset:.18em}button,a{-webkit-tap-highlight-color:transparent}button:focus-visible,a:focus-visible{outline:1px solid currentColor;outline-offset:5px}p,h2,figure,dl,dd{margin:0}button{border:0;border-radius:0}::selection{background:white;color:black}
 .skip-link{position:fixed;z-index:100;left:20px;top:-100px;background:white;color:black;padding:12px}.skip-link:focus{top:15px}
 .site-header{position:fixed;top:0;left:0;width:100%;z-index:20;background:transparent;display:grid;grid-template-columns:42% 30% 28%;align-items:start;padding:30px var(--gutter) 35px;min-height:196px;gap:0}
@@ -218,24 +234,28 @@ footer{min-height:220px;padding:40px 20px;font-size:24px}footer p:nth-child(2){b
 .landing-overview{display:none}
 .landing-view .project,.landing-view footer,.landing-view .page-context{display:none}
 .landing-view main{padding-top:var(--works-start)}
-.landing-view .landing-overview{display:block;position:relative;--grid-line:#fff;--work-columns:3;--work-gap:var(--work-stroke-width);--thumb-inset:8px;
+.landing-view .landing-overview{display:block;position:relative;--grid-line:var(--bg);--work-columns:3;--work-gap:6px;--thumb-inset:8px;
  margin:0 var(--text-inset) 24px}
-.work-grid{display:block;shape-rendering:crispEdges;position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;fill:none;stroke:var(--grid-line);stroke-width:var(--work-stroke-width)}
-.project-thumbnail{display:flex;flex-direction:column;border-top:var(--work-stroke-width) solid var(--grid-line);gap:0;min-height:0;min-width:0;font-size:12px;line-height:1.5}
+.work-grid{display:block;shape-rendering:crispEdges;position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;fill:none;stroke:var(--grid-line);stroke-width:var(--work-gap)}
+.project-thumbnail{display:flex;flex-direction:column;border-top:var(--work-gap) solid var(--grid-line);gap:0;min-height:0;min-width:0;font-size:12px;line-height:1.5}
 .thumbnail-image{flex:0 0 auto;width:100%;padding:0;overflow:hidden;border-radius:0;background:var(--bg)}
 .thumbnail-image img{display:block;width:100%;height:auto;aspect-ratio:var(--cover-ratio);object-fit:cover;object-position:center}
+.project-thumbnail[href="#archive"] .thumbnail-image{padding:5%;background:#000}
 .project-thumbnail[href="#the-sense-of-music"] .thumbnail-image{background:#000}
 .project-thumbnail[href="#hangeul"] .thumbnail-image img{aspect-ratio:5/4}
 .project-thumbnail[href="#the-sense-of-music"] .thumbnail-image img{transform:scale(.88)}
-.portfolio-back{
+.detail-tools{
  display:none;position:fixed;z-index:21;top:max(9px,env(safe-area-inset-top,0px));right:max(var(--text-inset),env(safe-area-inset-right,0px));
- min-height:44px;min-width:44px;padding:0;border:0;background:transparent;cursor:pointer;
- font-size:13px;line-height:1.4;text-align:right;white-space:nowrap;
+ align-items:center;gap:16px;pointer-events:auto;background:var(--bg)
 }
-@media(min-width:1001px){.page-context .context-spec>.project-title{padding-right:52px}}
-@media(max-width:760px){.portfolio-back{top:max(2px,env(safe-area-inset-top,0px))}}
+.detail-tools>button{
+ min-height:44px;min-width:44px;padding:0;border:0;background:transparent;cursor:pointer;
+ font-size:13px;line-height:1.4;white-space:nowrap;
+}
+.detail-tools>button:hover{text-decoration:underline;text-underline-offset:.2em}
+@media(max-width:760px){.detail-tools{top:max(2px,env(safe-area-inset-top,0px))}}
 body:not(.landing-view) .site-header nav,body:not(.landing-view) .site-header .identity{display:none}
-body:not(.landing-view) .portfolio-back{display:block}
+body:not(.landing-view) .detail-tools{display:flex}
 .landing-view .site-header{min-height:0}
 @media(max-width:760px){
  .project-thumbnail{font-size:11px}
@@ -283,7 +303,7 @@ body:not(.landing-view) .site-header .wordmark{grid-row:1;align-self:start;margi
 .project-pagination{display:flex;justify-content:space-between;gap:24px;margin:0;padding:0;font-size:12px;width:calc(75% - var(--text-inset));position:fixed;left:var(--text-inset);bottom:max(4px,env(safe-area-inset-bottom,0px));z-index:11;pointer-events:none}
 body:not(.landing-view) .project{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
 .project-pagination .next-project{margin-left:auto}
-.project-pagination .arrow-chip{display:grid;place-items:center;width:2.6em;height:calc(2 * var(--work-corner-radius));font-size:var(--work-label-size);border:var(--work-stroke);border-radius:var(--work-corner-radius);background:transparent;color:var(--fg);-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px)}
+.project-pagination .arrow-chip{display:grid;place-items:center;width:2.6em;height:calc(2 * var(--work-corner-radius));font-size:var(--work-label-size);border:var(--work-stroke);border-radius:var(--work-corner-radius);background:var(--bg);background:color-mix(in srgb,var(--bg) 82%,transparent);color:var(--fg);-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px)}
 .project-pagination svg{display:block;width:1.1em;height:1.1em;filter:drop-shadow(0 1px 1px rgb(0 0 0 / .65))}
 .project-pagination .previous-project svg{transform:rotate(180deg)}
 .project-pagination a:is(:hover,:focus-visible) .arrow-chip{box-shadow:inset 0 0 0 1px currentColor}
@@ -302,38 +322,15 @@ body:not(.landing-view) .project{padding-bottom:calc(64px + env(safe-area-inset-
 @media(max-width:1000px){
  .project{--media-gap:6px}
 }
-img[src$="/poster_mockup.png"]{filter:url(#archive-black-point)}
 
-#archive .archive-image-group{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;min-width:0;gap:var(--media-gap)}
-#archive .archive-sheet-group{grid-column:1/-1;grid-row:2;grid-template-columns:repeat(5,minmax(0,1fr))}
-@media(max-width:760px){#archive .archive-sheet-group{grid-template-columns:repeat(2,minmax(0,1fr))}}
-#archive .archive-sheet-group .image-button:focus-visible{outline-offset:-3px;outline-color:#3573de}
-#archive .rail-hero{
- display:grid;grid-template-columns:minmax(0,1fr);grid-column:1/-1;grid-row:1;
- align-items:start;gap:var(--media-gap)
-}
-#archive .rail-hero>.media{grid-column:1;grid-row:1;order:initial}
-#archive .archive-recordings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:inherit;min-width:0}
+/* Full-width cover and laptop video, paired demos and three spreads. */
+#archive .paired-image-group{grid-template-columns:repeat(2,minmax(0,1fr))}
+#archive [data-image="archive-cover"],#archive .paired-image-group>.archive-mockup{grid-column:1/-1}
+#archive .archive-mockup video{aspect-ratio:1840/1184;object-fit:contain;background:#000}
+#archive [data-image="archive-cards"]{display:grid;align-self:stretch;align-items:center;background:#000}
+#archive .image-button:focus-visible{outline-offset:-3px;outline-color:#3573de}
 #archive .archive-film .film-toggle{--film-radius:clamp(4px,0.6vw,10px);border-radius:var(--film-radius);overflow:hidden}
 #archive .archive-film video{border-radius:inherit;clip-path:inset(0 round var(--film-radius))}
-#archive .rail-hero .image-button,#archive .rail-hero img{width:100%;height:auto;aspect-ratio:auto}
-#archive .archive-poster-group{grid-column:1;grid-row:3}
-#archive .archive-cards-group{grid-column:2;grid-row:3}
-@media(min-width:1001px){
- /* Keep the original three-lane artwork width and the separate copy gutter. */
- #archive .sheet.gallery{
-  width:calc((100% - 2 * var(--text-inset) - 3 * var(--lane-gap)) * .75 + 2 * var(--lane-gap));
-  margin-left:var(--text-inset);grid-template-columns:minmax(0,44fr) minmax(0,31fr)
- }
- #archive .image-rail:empty{display:none}
-}
-#archive .archive-image-group>.media{position:relative;left:auto;top:auto;width:100%;height:auto;margin:0;grid-column:auto;grid-row:auto;min-width:0}
-#archive .archive-image-group .image-button{width:100%;height:auto;aspect-ratio:auto}
-#archive .archive-image-group img{width:100%;height:auto;object-fit:contain}
-@media(max-width:1000px){
- #archive .archive-image-group{grid-column:1 / -1;grid-row:auto}
- #archive .sheet.gallery{grid-template-columns:minmax(0,47fr) minmax(0,53fr)}
-}
 
 /* Reflow narrow views rather than squeezing a fixed desktop sidebar. */
 @media(max-width:1000px){
@@ -352,18 +349,12 @@ img[src$="/poster_mockup.png"]{filter:url(#archive-black-point)}
  .sheet .image-rail .media,.sheet .image-rail .media.featured{grid-column:auto;grid-row:auto;order:var(--image-order,0)}
  #edition .sheet.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
  #edition .sheet .image-rail .media{grid-column:auto!important}
- #archive .archive-image-group{order:100}
- #archive .archive-poster-group{order:101;grid-column:1}
- #archive .archive-cards-group{order:102;grid-column:2}
  .project-pagination{width:auto;right:var(--text-inset)}
  .landing-view .landing-overview{--work-columns:2;--thumb-inset:6px;margin-bottom:16px}
 }
 @media(max-width:560px){
  :root{--text-inset:15px}
  body:not(.landing-view) .sheet.gallery,body:not(.landing-view) .sheet.photo-sheet,#edition .sheet.gallery{grid-template-columns:minmax(0,1fr);gap:20px}
- #archive .sheet.gallery{grid-template-columns:minmax(0,1fr)}
- #archive .archive-poster-group{padding-inline:6%}
- #archive .archive-cards-group{grid-column:1;order:100}
  .page-context .context-main,.page-context .context-spec{overflow-wrap:anywhere;min-width:0}
 }
 
@@ -381,9 +372,15 @@ img[src$="/poster_mockup.png"]{filter:url(#archive-black-point)}
 :is(#edition,#morning-juice,#posterr) .paired-image-group,#jongienara .product-films .paired-image-group{grid-template-columns:repeat(2,minmax(0,1fr))}
 #communication .paired-image-group>.media:is(:first-child,:last-child),
 #hangeul .paired-image-group>[data-image="hangeul-detail-3"],
+#hangeul .paired-image-group>[data-image="hangeul-layout-guide"],
 #hangeul .paired-image-group>[data-image="hangeul-detail-4"],
-#edition .paired-image-group>[data-image="edition-inside-pages"]{grid-column:1/-1}
+#hangeul .paired-image-group>[data-image^="hangeul-exhibition-"],
+#edition .paired-image-group>[data-image="edition-inside-pages"],
+#edition .paired-image-group>[data-image^="edition-spread-"]{grid-column:1/-1}
 #edition [data-image^="edition-spread-"] .image-button{padding:7%;background:#000}
+/* Match the spread frame, including its 7% border. The scans already have black margins. */
+#edition .edition-scan .image-button{position:relative;overflow:hidden;aspect-ratio:1/.868;background:#000}
+#edition .edition-scan img{position:absolute;top:50%;left:50%;width:120%;max-width:none;height:auto;transform:translate(-49.85%,-50.25%)}
 @media(max-width:1000px){
  .sheet .paired-image-group{grid-column:1/-1}
 }
@@ -408,7 +405,7 @@ img[src$="/poster_mockup.png"]{filter:url(#archive-black-point)}
 .page-context .context-spec dt,.page-context .context-spec dd{margin:0;min-width:0}
 .page-context .context-spec .spec{font-size:11px;letter-spacing:-.02em}
 .page-context .context-spec .metadata,.page-context .context-spec .spec{line-height:1.4}
-.page-context .sponsor-marks{display:block;width:6em;max-width:100%;height:auto;mix-blend-mode:screen}
+.page-context .sponsor-marks{display:block;width:6em;max-width:100%;height:auto;background:transparent}
 .page-context .context-spec .metadata dl>div:has(.sponsor-marks){align-items:center}
 .page-context .context-spec .metadata dd{word-break:keep-all;overflow-wrap:anywhere}
 .page-context .fact-pairs{display:grid;grid-template-columns:max-content minmax(0,1fr);column-gap:.85em}
@@ -421,7 +418,6 @@ img[src$="/poster_mockup.png"]{filter:url(#archive-black-point)}
 .site-header,body:not(.landing-view) .site-header{padding:22px var(--text-inset) 18px}
 body:not(.landing-view) .site-header .wordmark{margin-top:0}
 body:not(.landing-view) .page-context .context-project{padding-top:28px;display:block}
-.portfolio-back:hover{text-decoration:underline;text-underline-offset:.2em}
 .project-pagination a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;font-size:24px;line-height:1;pointer-events:auto}
 @media(max-width:1000px){body:not(.landing-view) .page-context{row-gap:24px}}
 @media(max-width:760px){.site-header,body:not(.landing-view) .site-header{padding-top:16px;padding-bottom:14px}}
@@ -458,20 +454,21 @@ body:not(.landing-view) .page-context .context-project{padding-top:28px;display:
 .landing-info address a{margin:0 0 2px}
 /* Half the category button height: line box, vertical padding, and both borders. */
 :root{--work-label-size:calc(1.44 * var(--info-font-size));--work-corner-radius:calc(.715 * var(--work-label-size) + 1px);}
-:root:has(> body.landing-view){--bg:var(--landing-bg,#121212);--fg:#121212;--muted:#606060;color-scheme:light}
-:root.dark-preview:has(> body.landing-view){--fg:#fff;--muted:#eee;color-scheme:dark}
-:root:not(.dark-preview) .landing-view .wordmark{filter:invert(1)}
+:root:not(.dark-preview) .wordmark{filter:invert(1)}
+:root.dark-preview .page-context .sponsor-marks{filter:invert(1)}
+:root.dark-preview{--fg:#fff;--muted:#eee;color-scheme:dark}
 .landing-view .landing-tools .work-index-toggle{background:var(--bg)}
 .landing-view .work-index-toggle img{filter:contrast(1.25) invert(1);mix-blend-mode:multiply}
-.dark-preview .landing-view .work-index-toggle img{filter:contrast(1.25);mix-blend-mode:screen}
+.dark-preview .landing-view .work-index-toggle img,
+.landing-view .work-index-toggle[aria-expanded="true"] img{filter:contrast(1.25);mix-blend-mode:screen}
 
 /* Enlarge the logo's touch target without shifting the header. */
 @media (any-pointer:coarse){
- .landing-view:not(.overlay-open) .wordmark{
+ body:not(.overlay-open) .wordmark{
   padding-block:14px;margin-block:-14px;touch-action:manipulation;
   -webkit-touch-callout:none;-webkit-user-select:none;user-select:none;
  }
- .landing-view:not(.overlay-open) .wordmark-logo{pointer-events:none}
+ body:not(.overlay-open) .wordmark-logo{pointer-events:none}
 }
 /* Keep the preview controls in the existing gap above the first row. */
 .background-picker{display:none}
@@ -479,6 +476,17 @@ body:not(.landing-view) .page-context .context-project{padding-top:28px;display:
  display:flex;align-items:center;position:absolute;left:0;
  bottom:calc(100% + (var(--works-start) - var(--header-height)) / 2);
  transform:translateY(50%);font-size:14px;line-height:1;white-space:nowrap;
+}
+.detail-tools .background-picker:not([hidden]){
+ display:flex;align-items:center;flex-wrap:wrap;justify-content:center;position:absolute;right:0;top:100%;
+ width:max-content;max-width:calc(100vw - 2 * var(--text-inset));padding:6px 9px;
+ background:var(--bg);border:var(--work-stroke);font-size:13px;line-height:1;
+}
+@media(min-width:1100px){
+ .detail-tools .background-picker:not([hidden]){right:calc(100% + 14px);top:0;border:0;padding:7px 0}
+}
+@media(max-width:480px){
+ .detail-tools .background-picker>span,.detail-tools .background-picker output{display:none}
 }
 .background-picker button,.custom-background{
  position:relative;display:grid;place-items:center;background:none;border:0;padding:0;
@@ -500,10 +508,12 @@ body:not(.landing-view) .page-context .context-project{padding-top:28px;display:
 @media(max-width:359px){.background-picker>span{display:none}.background-picker output{font-size:11px}}
 @media(max-width:319px){.background-picker output{display:none}}
 .landing-view{--works-start:calc(var(--header-height) + clamp(50px,6vw,88px) - 7px)}
-.thumbnail-title{display:flex;justify-content:space-between;align-items:baseline;gap:6px;align-self:stretch;flex:none;margin:0 6px;padding:4px var(--thumb-inset);background:var(--bg);color:var(--fg);font-size:calc(.9 * var(--work-label-size));font-family:Pretendard,'Apple SD Gothic Neo','Noto Sans KR',Arial,sans-serif;font-weight:400;line-height:1.15;letter-spacing:-.04em;word-break:keep-all;overflow-wrap:anywhere}
-.thumbnail-name{min-width:0;transform:translateX(-8px);font-size:95%}
+.thumbnail-title{display:flex;justify-content:space-between;align-items:baseline;gap:6px;align-self:stretch;flex:none;margin:0 8px 0 4px;padding:6px var(--thumb-inset) clamp(12px,1.25vw,18px);background:var(--bg);color:var(--fg);font-size:calc(.9 * var(--work-label-size));font-family:Pretendard,'Apple SD Gothic Neo','Noto Sans KR',Arial,sans-serif;font-weight:400;line-height:1.15;letter-spacing:-.04em;word-break:keep-all;overflow-wrap:anywhere}
+.thumbnail-name{min-width:0;transform:translateX(-10px);font-size:95%;letter-spacing:-.02em}
+.thumbnail-name .hangul{font-size:95%}
 .thumbnail-title .latin-number,.thumbnail-title time{font-size:103%}
-.thumbnail-title time{flex:none;white-space:nowrap;font-variant-numeric:tabular-nums}
+.thumbnail-name .title-digit{position:relative;top:1px}
+.thumbnail-title time{flex:none;transform:translate(12px,1px);white-space:nowrap;font-variant-numeric:tabular-nums}
 .landing-info .info-categories{position:relative;display:flex;flex-wrap:wrap;align-items:flex-start;gap:5px;list-style:none;padding:3px 0 0;margin:0}
 .category-label{display:block;max-width:100%;border:var(--work-stroke);border-radius:var(--work-corner-radius);background:transparent;padding:.17em .48em .10em;font:inherit;font-size:var(--work-label-size);line-height:1.16;letter-spacing:-.04em;cursor:pointer}
 .language-options .category-label[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
@@ -516,6 +526,7 @@ body:not(.landing-view) .page-context .context-project{padding-top:28px;display:
 .work-search input,.work-search button{color:inherit;background:transparent;border:0;font:inherit}
 .work-search input{width:100%;min-width:0;padding:calc(.10em + 1px) 0 calc(.10em - 1px);appearance:none;-webkit-appearance:none;outline:none;box-shadow:none;-webkit-tap-highlight-color:transparent}
 .work-search input::placeholder{color:var(--fg);opacity:1}
+.work-search input:focus::placeholder{opacity:0}
 /* Mirror the text before the insertion point so only the caret moves.
    The input's asymmetric padding puts its text 1px below the field center. */
 .search-caret{display:none}
@@ -526,13 +537,13 @@ body:not(.landing-view) .page-context .context-project{padding-top:28px;display:
   color:transparent;white-space:pre;pointer-events:none;user-select:none;
  }
  .search-caret::before{content:attr(data-prefix)}
- .search-caret::after{content:"";position:absolute;left:100%;top:5%;width:1px;height:90%;background:var(--fg);animation:search-blink 1s step-end infinite}
+ .search-caret::after{content:"";position:absolute;left:100%;top:11%;width:2px;height:78%;background:var(--fg);animation:search-blink 1s step-end infinite}
 }
 @keyframes search-blink{50%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.search-caret::after{animation:none}}
 .work-search button{display:grid;place-items:center;padding:.15em;cursor:pointer}
 .work-search svg{width:.95em;height:.95em;transform:translateY(3px)}
-.work-search input,.work-search .search-caret{translate:0 1px}
+.work-search{translate:0 1px}
 @media(max-width:1000px){
  .landing-view main{padding-bottom:70px}
 }
@@ -576,9 +587,6 @@ button:focus-visible,a:focus-visible{outline-color:var(--fg)}
 body:not(.landing-view) .project-artwork>.sheet.intro:not(:has(.media)){display:none}
 body:not(.landing-view) .project-artwork>.sheet{margin-block:0 var(--media-gap)}
 body:not(.landing-view) .project-artwork>.sheet.intro{min-height:0;padding-block:0}
-body:not(.landing-view) #archive .sheet.gallery{gap:0}
-#archive :is(.rail-hero,.archive-sheet-group){margin-bottom:var(--media-gap)}
-#archive :is(.archive-poster-group,.archive-cards-group){background:#000}
 @media(min-width:1001px){
  body:not(.landing-view) main{--detail-top:62px;padding-top:var(--detail-top)}
  body:not(.landing-view) .project-artwork>.sheet:first-of-type{margin-top:0;padding-top:0}
@@ -614,13 +622,15 @@ body:not(.landing-view) #archive .sheet.gallery{gap:0}
 .project .slideshow .image-button,#jongienara .parcel-logo .image-button{background:var(--bg)}
 /* Reserve the menu track on detail pages so the contact graphic keeps its landing width. */
 body:not(.landing-view) .landing-tools{visibility:hidden}
-.landing-tools{display:flex;align-self:center;justify-self:end;grid-column:2;z-index:1;grid-row:1;gap:.8em;pointer-events:auto;position:relative;font-size:var(--work-label-size);line-height:1.2}
-.landing-tools .work-index-toggle{display:grid;place-items:center;min-width:1.7em;min-height:1.5em}
+.landing-tools{display:flex;align-items:center;min-height:1.5em;top:1px;align-self:center;justify-self:end;grid-column:2;z-index:1;grid-row:1;gap:.8em;pointer-events:auto;position:relative;font-size:var(--work-label-size);line-height:1.2}
+.landing-tools .work-index-toggle{min-width:1.7em}
 .work-index-toggle img{display:block;width:1em;height:auto}
-.landing-tools button{align-self:flex-start;font:inherit;line-height:inherit;cursor:pointer;border:0;padding:0;background:transparent;color:inherit}
+.landing-tools button{display:grid;place-items:center;height:1.32em;margin:0;font:inherit;line-height:inherit;cursor:pointer;border:0;padding:0;background:transparent;color:inherit}
 .work-search input::placeholder,.landing-tools .profile-toggle{font-family:Pretendard,'Apple SD Gothic Neo','Noto Sans KR',Arial,sans-serif;font-weight:400}
-.landing-view .profile-toggle{transform:translateY(5px)}
-.profile-toggle[aria-expanded="true"]{text-decoration:underline;text-underline-offset:.2em}
+.landing-view .work-index-toggle{transform:translateX(10px)}
+.landing-view .profile-toggle{transform:translateX(8px);padding-inline:.24em;margin-inline:-.24em}
+.profile-toggle>span{transform:translateY(2px)}
+.landing-view .landing-tools button[aria-expanded="true"]{background:#000;color:#fff}
 .overlay-open main{display:grid;grid-template-columns:minmax(0,1fr)}
 .overlay-open .landing-overview,.overlay-open .landing-overlay{grid-area:1/1;align-self:start}
 .overlay-open .landing-overview{filter:blur(5px);opacity:.15}
@@ -658,8 +668,9 @@ body:not(.landing-view) .landing-tools{visibility:hidden}
 @media(max-width:760px){
  .landing-view .site-header,body:not(.landing-view) .site-header{grid-template-columns:minmax(0,1fr) auto minmax(78px,24%);column-gap:8px}
  .landing-view .site-header{row-gap:12px}
- .landing-view .work-search{font-size:clamp(12px,3.4vw,15px);padding-inline:.35em}
+ .landing-view .work-search{font-size:clamp(12px,3.4vw,15px);padding-inline:.35em;margin-inline-start:5px}
  .landing-tools{font-size:clamp(14px,3.9vw,17px);gap:.5em}
+ .landing-view .profile-toggle{margin-inline:0}
  .landing-info .info-categories{column-gap:clamp(3px,1vw,5px)}
  .landing-info .category-label{font-size:clamp(11px,3.04vw,17.28px);padding-inline:.32em}
 }
@@ -719,46 +730,36 @@ body:not(.landing-view) .project-reading .page-context{display:block;min-height:
  .project-artwork,.project-reading{min-height:0;min-width:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain;scrollbar-width:none}
  .project-artwork::-webkit-scrollbar,.project-reading::-webkit-scrollbar{display:none}
  .project-artwork{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
- /* Include the right margin and half the gutter in the reading scroll area. */
- .project-reading{width:calc(var(--reading-width) + var(--text-inset) + var(--lane-gap) / 2);margin:0;padding:0 var(--text-inset) 32px calc(var(--lane-gap) / 2)}
+ /* Shift the text within the desktop scroll area while keeping the line width. */
+ .project-reading{
+  --reading-shift:8px;
+  width:calc(var(--reading-width) + var(--text-inset) + var(--lane-gap) / 2);
+  margin:-4px 0 0;
+  padding:0 calc(var(--text-inset) + var(--reading-shift)) 32px calc(var(--lane-gap) / 2 - var(--reading-shift));
+ }
 }
 /* Match adjoining photo frames to the tallest image in each row. */
 @media(min-width:561px){
- #archive :is(.archive-poster-group,.archive-cards-group){align-self:stretch;align-items:stretch}
- :is(#hangeul,#attack-on-titan-analysis) .paired-image-group>.media:is(:nth-child(even),:not(:last-child)),
- #jongienara .paired-image-group>.media:is([data-image="jongienara-business-cards"],[data-image="jongienara-book-front"]),
- #archive :is(.archive-poster-group,.archive-cards-group)>.media{
+ #attack-on-titan-analysis .paired-image-group>.media:is(:nth-child(even),:not(:last-child)),
+ #jongienara .paired-image-group>.media:is([data-image="jongienara-business-cards"],[data-image="jongienara-book-front"]){
   align-self:stretch;background:#000;
   & > .image-button, & > .image-button img{height:100%;object-fit:contain;object-position:center}
  }
 }
-@media(max-width:760px){
- #archive .archive-sheet-group>.media:is(:nth-child(even),:not(:last-child)){
-  align-self:stretch;background:#000;
-  & > .image-button, & > .image-button img{height:100%}
- }
+#hangeul .sheet .paired-image-group>.media:is([data-image="hangeul-detail-1"],[data-image="hangeul-detail-2"])>.image-button{
+ height:auto;aspect-ratio:16/9;
+ & img{height:100%;object-fit:cover;object-position:center}
 }
 </style>
 </head>
 <body id="top">
-<!-- Map the mockup's near-black surround to #000, leaving levels 51–255 unchanged. -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
- <defs>
-  <filter id="archive-black-point" color-interpolation-filters="sRGB">
-   <feComponentTransfer>
-    <feFuncR type="table" tableValues="0 0 .2 .3 .4 .5 .6 .7 .8 .9 1"/>
-    <feFuncG type="table" tableValues="0 0 .2 .3 .4 .5 .6 .7 .8 .9 1"/>
-    <feFuncB type="table" tableValues="0 0 .2 .3 .4 .5 .6 .7 .8 .9 1"/>
-   </feComponentTransfer>
-  </filter>
- </defs>
-</svg>
+<div id="loading-page" role="status" aria-label="포트폴리오 불러오는 중"><span lang="en">Loading<span class="loading-dots" aria-hidden="true">...</span></span></div>
 <a href="#main" class="skip-link" data-en="Skip to projects">작업으로 바로 이동</a>
 <header class="site-header">
  <a class="wordmark" href="#top" aria-label="포트폴리오 처음으로" data-en-label="Portfolio home"><span class="wordmark-text">Portfolio</span><img class="wordmark-logo" src="images/titlelogo.png" alt="nahyunkim.ee@gmail.com · @bonenlem" width="2343" height="118" decoding="async"></a>
  <div class="landing-tools" role="navigation" aria-label="포트폴리오 안내" data-en-label="Portfolio navigation">
   <button type="button" class="work-index-toggle" data-view="index" aria-label="목차" data-en-label="Contents" aria-controls="work-index" aria-expanded="false"><img src="images/web/work-index.jpg" width="120" height="88" alt=""></button>
-  <button type="button" class="profile-toggle" data-view="info" aria-controls="landing-profile" aria-expanded="false">INFO</button>
+  <button type="button" class="profile-toggle" data-view="info" aria-controls="landing-profile" aria-expanded="false"><span>INFO</span></button>
  </div>
 <form class="work-search" role="search">
     <input type="search" aria-label="작품명 또는 분류 검색" data-en-label="Search by project title or category" placeholder="Search:" autocomplete="off" aria-controls="work-results">
@@ -768,14 +769,17 @@ body:not(.landing-view) .project-reading .page-context{display:block;min-height:
  <aside class="identity landing-info" aria-label="작품 분류와 검색" data-en-label="Project categories and search">
   <ul class="info-categories" aria-label="작품 분류" data-en-label="Project categories"></ul>
  </aside>
+ <div class="detail-tools">
+  <button type="button" class="portfolio-back" aria-label="메인페이지로 돌아가기">← Back</button>
+ </div>
  <ul class="work-results" id="work-results" aria-label="작품 목록" data-en-label="Project list" aria-live="polite"></ul>
  
 </header>
 <main id="main" tabindex="-1">
- <div class="background-picker" hidden aria-keyshortcuts="Shift+0" role="group" aria-label="배경색 견본" data-en-label="Background colors">
+ <div class="background-picker" id="background-picker" hidden aria-keyshortcuts="Shift+0" role="group" aria-label="배경색 견본" data-en-label="Background colors">
   <span data-en="BG">배경</span>
   <label class="custom-background" title="직접 색상 선택">
-   <input type="color" value="#121212" aria-label="배경색 직접 선택" data-en-label="Choose a custom background">
+   <input type="color" value="#e5e5e5" aria-label="배경색 직접 선택" data-en-label="Choose a custom background">
   </label>
   <output aria-label="배경 색상 코드" data-en-label="Background color code"></output>
  </div>
@@ -788,8 +792,8 @@ body:not(.landing-view) .project-reading .page-context{display:block;min-height:
 <section class="landing-overlay landing-profile" id="landing-profile" aria-labelledby="profile-name" hidden>
  <div><h1 id="profile-name" data-en="Kim Nahyun">김나현 · Kim Nahyun</h1><address><a href="mailto:nahyunkim.ee@gmail.com">nahyunkim.ee@gmail.com</a><a href="https://www.instagram.com/bonenlem/" target="_blank" rel="noopener noreferrer">@bonenlem</a></address></div>
  <div class="profile-bio">
-  <p data-en="Hello, I’m Kim Nahyun. I study visual communication design at Hongik University. I like finding unexpected connections between familiar things. Sometimes all it takes is asking why an everyday object is shaped the way it is for me to see it differently. I enjoy those moments.">안녕하세요, 김나현입니다. 홍익대학교에서 시각디자인을 공부하고 있습니다. 저는 익숙한 것들 사이에서 뜻밖의 공통점을 발견하는 걸 좋아합니다. 평소에 아무렇지 않게 쓰던 물건도 ‘왜 하필 이런 모양일까?’ 하고 한 번 생각하면 다르게 보이기 시작하는데, 저는 그런 순간이 재미있습니다.</p>
-  <p data-en="When something catches my interest, I like to try it for myself. Curiosity about advertising and branding led me to join a student group at university. Through competitions and exhibitions, I’ve gradually learned what holds my attention. I want to keep following that curiosity and discover more about my own tastes along the way.">관심이 생기면 직접 해보는 편입니다. 대학에서도 광고와 브랜딩이 궁금해 소모임에 들어갔고, 공모전과 전시에 참여하면서 제가 어떤 일에 흥미를 느끼는지 조금씩 알아갔습니다. 앞으로도 궁금한 쪽으로 기꺼이 움직이고, 그 과정에서 제 취향을 더 선명하게 알아가고 싶습니다.</p>
+  <p data-en="Hello, I’m Kim Nahyun. I study visual communication design at Hongik University. I love finding unexpected things that familiar objects have in common. Sometimes I’ll look at something I use every day and wonder, ‘Why is it shaped like that?’ Just asking the question makes me see it differently. I love those moments.">안녕하세요, 김나현입니다. 홍익대학교에서 시각디자인을 공부하고 있습니다. 익숙한 것들 사이에서 뜻밖의 공통점을 발견하는 일을 좋아합니다. 평소에 아무렇지 않게 쓰던 물건을 ‘왜 하필 이런 모양일까?’ 하고 한 번 생각하면 다르게 보이기 시작하는데, 그런 순간에서 재미를 느낍니다.</p>
+  <p data-en="I have a knack for diving right in when something catches my interest. I want to keep following my curiosity wherever it takes me and grow into a more confident graphic designer along the way.">제 특기는, 관심이 생기면 일단 저질러보는 편입니다. 앞으로도 궁금한 쪽으로 기꺼이 움직이고, 그 과정에서 더 단단한 그래픽 디자이너로 성장하고 싶습니다.</p>
  </div>
  <section class="activity-index" aria-labelledby="activities-title">
   <h2 id="activities-title" data-en="Activities">활동</h2>
@@ -806,6 +810,7 @@ body:not(.landing-view) .project-reading .page-context{display:block;min-height:
     <li><span data-en="Exhibited in Page to Page with the Hangul Type Study Group">한글꼴연구회 《Page to Page》 전시 참여</span><time datetime="2026-08">2026.08</time></li>
     <li><span data-en="Submitted work to the Daehong Communications competition">대홍기획 공모전 출품</span><time datetime="2026-07">2026.07</time></li>
     <li><span data-en="Exhibited at the Non-Barcode Dummy Book Festival">《넌바코드 더미북 페스티벌》 전시 참여</span><time datetime="2026-06">2026.06</time></li>
+    <li><span data-en="Exhibited in the Hangul Type Study Group’s spring exhibition">한글꼴연구회 봄 전시 참여</span><time datetime="2026-04">2026.04</time></li>
     <li><span data-en="Contributed to issue 3 of the Hangul Type Study Group’s lettering publication">한글꼴연구회 레터링 3호 참여</span><time datetime="2026-03">2026.03</time></li>
     <li><span data-en="Art direction for Adrenaline during the 2026 Hongik University Visual Communication Design student club festival">2026 홍익대학교 시각디자인과 소모임 축제주간 애드레날린 아트디렉팅</span><time datetime="2026-03">2026.03</time></li>
     <li><span data-en="Exhibited at the 2026 Hongik University Visual Communication Design student club festival">2026 홍익대학교 시각디자인과 소모임 축제주간 전시 참여</span><time datetime="2026-03">2026.03</time></li>
@@ -818,8 +823,10 @@ body:not(.landing-view) .project-reading .page-context{display:block;min-height:
     <li><span data-en="Submitted work to the motion graphics category of the 35th Wau Film Festival">제35회 와우영상제 모션그래픽 부문 출품</span><time datetime="2025-12">2025.12</time></li>
     <li><span data-en="Participated in the Threading Texts Art Book Festival">《Threading Texts Art Book Festival》 참여</span><time datetime="2025-11">2025.11</time></li>
     <li><span data-en="Submitted work to the Busan International Advertising Festival">부산국제광고제 공모전 출품</span><time datetime="2025-09">2025.09</time></li>
+    <li><span data-en="Exhibited in [HCMY], a joint exhibition of Hongik University’s College of Fine Arts">홍익대학교 미술대학 연합전시 [HCMY] 참여</span><time datetime="2025-09">2025.09</time></li>
     <li><span data-en="Submitted work to the Daehong Communications competition">대홍기획 공모전 출품</span><time datetime="2025-08">2025.08</time></li>
     <li><span data-en="Exhibited in Adrenaline’s 777 exhibition">애드레날린 777전시 참여</span><time datetime="2025-06">2025.06</time></li>
+    <li><span data-en="Participated in the 실천단 이음 exhibition">실천단 이음 전시 참여</span><time datetime="2025-06">2025.06</time></li>
    </ul>
   </section>
  </section>
@@ -855,6 +862,11 @@ body:not(.landing-view) .project-reading .page-context{display:block;min-height:
       <img src="images/web/hangeul-detail-3.jpg" data-viewer-src="images/세로쓰기_상세3.png" alt="세로쓰기 전시 인쇄물을 들여다보는 관람객" width="2048" height="1116" loading="lazy" decoding="async">
     </button>
   </figure>
+  <figure class="at media" data-image="hangeul-layout-guide">
+    <button class="image-button" type="button" aria-label="한글 세로쓰기 조판 가이드 크게 보기">
+      <img src="images/조판%20가이드.png" alt="한글 세로쓰기 조판 가이드 펼침면을 모아 놓은 모습" width="2740" height="1244" loading="lazy" decoding="async">
+    </button>
+  </figure>
   <figure class="at media" data-image="hangeul-detail-4">
     <button class="image-button" type="button" aria-label="한글 세로쓰기 전시 상세 사진 4 크게 보기">
       <img src="images/web/hangeul-detail-4.jpg" data-viewer-src="images/세로쓰기%20상세4.png" alt="벽면을 따라 이어지는 한글 세로쓰기 조판 전시" width="2048" height="1116" loading="lazy" decoding="async">
@@ -875,10 +887,8 @@ body:not(.landing-view) .project-reading .page-context{display:block;min-height:
  <button class="image-button" type="button" aria-label="한글 세로쓰기 전시 전경 2 크게 보기"><img src="images/hangeul-exhibition-02.jpg" alt="한글 세로쓰기 전시 전경 2" loading="lazy" decoding="async" width="1400" height="788"></button>
 </figure><div class="at photo-label" style="--x:2.92857%;--y:5.07614%;--w:28.57143%;">전시 전경</div></div>
 </section>
-<section id="archive" class="project" data-type="Web" aria-label="한국의 옛 문장부호 아카이브" data-cover="archive-cover">
-<div class="sheet intro archive-intro" aria-label="한국의 옛 문장부호 아카이브 소개"><div class="at date" style="--x:2.92857%;--y:5.07614%;--w:35.71429%;">2026.07.01–2026.09.04</div><div class="at project-title" style="--x:51.00000%;--y:5.07614%;--w:44.28571%;"><span>(2)</span><h2>한국의 옛 문장부호 아카이브</h2></div><figure class="at media" style="--x:2.92857%;--y:11.16751%;--w:12.07143%;--h:30.71066%;" data-image="archive-cover">
- <button class="image-button" type="button" aria-label="한국의 옛 문장부호 아카이브 포스터 목업 크게 보기"><img src="images/Punctuation-Archive-Aligned.png" alt="계단 위에 겹쳐 놓은 한국의 옛 문장부호 아카이브 포스터" loading="lazy" decoding="async" width="4000" height="2800"></button>
-</figure><div class="at metadata"><dl>
+<section id="archive" class="project" data-type="Web" aria-label="한국의 옛 문장부호 아카이브" data-cover="archive-cover" data-thumbnail-src="images/문장부호%20아카이브_1.png" data-thumbnail-width="1404" data-thumbnail-height="1248">
+<div class="sheet intro archive-intro" aria-label="한국의 옛 문장부호 아카이브 소개"><div class="at date" style="--x:2.92857%;--y:5.07614%;--w:35.71429%;">2026.07.01–2026.09.04</div><div class="at project-title" style="--x:51.00000%;--y:5.07614%;--w:44.28571%;"><span>(2)</span><h2>한국의 옛 문장부호 아카이브</h2></div><div class="at metadata"><dl>
     <div><dt>유형</dt><dd>리서치, 북디자인, 웹디자인</dd></div>
     <div><dt>기간</dt><dd>2026.08.31 – 2026.09.04</dd></div>
     <div><dt>기획</dt><dd>김나현</dd></div>
@@ -889,16 +899,26 @@ body:not(.landing-view) .project-reading .page-context{display:block;min-height:
     <div><dt>서체</dt><dd>Pretendard, SM 세명조</dd></div>
   </dl></div><div class="at description">
     <div class="copy-ko" lang="ko">
-      <p>평소에 흥미로운 조판이나 문장부호를 발견하면 사진을 찍어 두곤 했습니다. 그런데 한국의 옛 문장부호와 세로쓰기 조판을 찾아보려 하면 쉽게 접근할 수 있는 자료가 많지 않았습니다. 결국 도서관이나 박물관 구석구석을 찾아다녀야 했고, 그때마다 곳곳에 흩어진 기록들을 개인적으로 모아 두곤 했습니다. 그렇게 시작된 수집은 문장부호 99개를 담은 컬렉션으로 이어졌습니다.</p>
-      <p>웹사이트에는 다양한 고문헌과 고서, 활자본과 필사본에 나타난 문장부호의 형태와 쓰임을 기록했습니다. 이를 통해 지금은 잊힌 한국의 문장부호와 그 문화를 복원하고자 했습니다.</p>
-      <p>웹에서는 책 한 권을 클릭하면 이미지와 글을 즉시 대조할 수 있습니다. 반면 책에서는 판형과 종이의 재질이 서로 달라 이미지와 글을 그만큼 빠르게 오가며 확인하기 어렵습니다. 대신 독자는 A1 판형의 이미지 컬렉션을 직접 책 위에 얹어 보며 천천히 비교할 수 있습니다. 웹보다 느린 방식이지만, 그만큼 문장부호와 조판을 더 오래 바라보고 몰두하는 시간을 만들고자 했습니다. 독자는 책 전체를 소장할 수도 있고, 특정 문장부호가 담긴 페이지 한 장만 떼어 내어 보관할 수도 있습니다. 아카이브가 인쇄물을 만들고, 인쇄물은 다시 새로운 수집의 대상이 된 것입니다.</p>
+      <p>평소에 흥미로운 조판이나 문장부호를 발견하면 사진을 찍어 두곤 했습니다. 그런데 한국의 옛 문장부호와 세로쓰기 조판을 찾아보려 하면, 쉽게 접근할 수 있는 자료가 많지 않았습니다. 결국 도서관이나 박물관 구석을 찾아가야 했고, 그때마다 곳곳에 흩어진 기록들을 개인적으로 기록해 두곤 했습니다. 그렇게 시작된 수집이 99개의 컬렉션으로 이어졌습니다.</p>
+      <p>웹사이트는 다양한 고문헌과 고서, 활자본 및 필사본에 나타난 문장부호의 형태와 쓰임을 기록함으로써, 현재는 잊혀진 한국의 문장부호와 문화를 복원하고자 했습니다.</p>
+      <p>책에 실린 이미지와 글은 웹처럼 상호 교류가 빠르지 않습니다. 웹에서는 한 권의 책을 클릭하면 이미지와 글을 즉시 대조할 수 있는 반면, 책에서는 서로 다른 판형과 종이 재질 때문에 빠르게 확인하기 어렵습니다. 대신 사용자는 A1 판형의 이미지 컬렉션을 직접 책 위에 얹어 보며 천천히 비교할 수 있습니다. 웹보다 느린 방식이지만, 그만큼 문장부호와 조판을 더 오래 바라보고 몰두하는 시간을 만들고자 했습니다. 사용자는 책 전체를 소장할 수도 있지만, 특정 문장부호가 담긴 페이지 한 장만 떼어 내어 보관할 수도 있습니다. 아카이브가 인쇄물을 만들고, 인쇄물은 다시 새로운 수집의 대상이 된 것입니다.</p>
     </div>
     <div class="copy-en" lang="en">
       <p>Whenever I came across an interesting page layout or punctuation mark, I would take a photograph. When I began looking into historical Korean punctuation and vertical typesetting, I found very little material I could easily access. I ended up searching the corners of libraries and museums, keeping a personal record of what I found along the way. Those photographs grew into a collection of 99 punctuation marks.</p>
       <p>The website documents the forms and uses of punctuation marks in historical Korean texts, from early printed books to handwritten manuscripts. I wanted to bring these forgotten marks back into view, along with the cultural practices that gave them meaning.</p>
       <p>On the website, a single click brings up a book’s images and text for immediate comparison. In print, differences in page size and paper stock slow that process down. Readers can lay an A1 sheet of collected images over the book and compare them at their own pace. I wanted that slower rhythm to give readers time to linger over the marks and the way each page was set. They can keep the entire book or detach a single page featuring a particular mark. The archive gave rise to a printed object that, in turn, became something to collect.</p>
     </div>
-  </div></div><div class="sheet gallery" aria-label="아카이브 웹과 인쇄물"><div class="at prompt-list" style="--x:2.92857%;--y:5.07614%;--w:37.85714%;"><dl><div><dt>PROMPT A</dt><dd>99Collection</dd></div><div><dt>PROMPT B</dt><dd>Website</dd></div><div><dt>PROMPT C</dt><dd>Hard Copy</dd></div></dl></div><div class="at label" style="--x:2.92857%;--y:24.36548%;--w:25.00000%;">PROMPT C</div><div class="at label" style="--x:41.00000%;--y:24.36548%;--w:25.00000%;">PROMPT C</div>
+  </div></div>
+<div class="sheet gallery" aria-label="아카이브 웹과 인쇄물">
+<figure class="at media" data-image="archive-cover">
+ <button class="image-button" type="button" aria-label="계단 위에 겹쳐 놓은 아카이브 포스터 크게 보기"><img src="images/Punctuation-Archive-Aligned.png" alt="계단 위에 겹쳐 놓은 한국의 옛 문장부호 아카이브 포스터" loading="lazy" decoding="async" width="4000" height="2800"></button>
+</figure>
+<figure class="at media archive-mockup">
+ <button class="film-toggle" type="button" aria-label="맥북 화면에서 한국의 옛 문장부호 아카이브를 탐색하는 영상 재생" aria-pressed="false">
+  <video width="1840" height="1184" muted playsinline loop preload="none" disablepictureinpicture disableremoteplayback
+         poster="images/web/archive-macbook.jpg" src="images/web/archive-macbook.mp4"></video>
+ </button>
+</figure>
 <figure class="at media archive-film">
  <button class="film-toggle" type="button" aria-label="문장부호 아카이브 서재 탐색 영상 재생" aria-pressed="false">
   <video width="3024" height="1616" muted playsinline loop preload="none" disablepictureinpicture disableremoteplayback
@@ -911,28 +931,31 @@ body:not(.landing-view) .project-reading .page-context{display:block;min-height:
          poster="images/web/archive-browser-3.jpg" src="images/web/archive-browser-3-4.mp4"></video>
  </button>
 </figure>
-<figure class="at media" style="--x:66.92857%;--y:28.04569%;--w:8.28571%;--h:21.31980%;" data-image="archive-sheet-01">
- <button class="image-button" type="button" aria-label="느낌표와 괄호 크게 보기"><img src="images/archive-sheet-01.jpg" alt="느낌표와 괄호" loading="lazy" decoding="async" width="1654" height="2400"></button>
-</figure><figure class="at media" style="--x:75.64286%;--y:28.04569%;--w:8.21429%;--h:21.31980%;" data-image="archive-sheet-02">
- <button class="image-button" type="button" aria-label="괄호와 권표 크게 보기"><img src="images/archive-sheet-02.jpg" alt="괄호와 권표" loading="lazy" decoding="async" width="1654" height="2400"></button>
-</figure><figure class="at media" style="--x:84.35714%;--y:28.04569%;--w:8.21429%;--h:21.31980%;" data-image="archive-sheet-03">
+<figure class="at media" data-image="archive-sheet-04">
+ <button class="image-button" type="button" aria-label="느낌표와 괄호 크게 보기"><img src="images/archive-sheet-04.jpg" alt="느낌표와 괄호" loading="lazy" decoding="async" width="1654" height="2400"></button>
+</figure>
+<figure class="at media" data-image="archive-sheet-01">
+ <button class="image-button" type="button" aria-label="괄호와 권표 크게 보기"><img src="images/archive-sheet-01.jpg" alt="괄호와 권표" loading="lazy" decoding="async" width="1654" height="2400"></button>
+</figure>
+<figure class="at media" data-image="archive-sheet-03">
  <button class="image-button" type="button" aria-label="권표와 구두점 크게 보기"><img src="images/archive-sheet-03.jpg" alt="권표와 구두점" loading="lazy" decoding="async" width="1654" height="2400"></button>
-</figure><figure class="at media" style="--x:66.92857%;--y:50.38071%;--w:8.28571%;--h:21.31980%;" data-image="archive-sheet-04">
- <button class="image-button" type="button" aria-label="구두점 자료 1 크게 보기"><img src="images/archive-sheet-04.jpg" alt="구두점 자료 1" loading="lazy" decoding="async" width="1654" height="2400"></button>
-</figure><figure class="at media" style="--x:75.64286%;--y:50.38071%;--w:8.21429%;--h:21.31980%;" data-image="archive-sheet-05">
- <button class="image-button" type="button" aria-label="구두점 자료 2 크게 보기"><img src="images/archive-sheet-05.jpg" alt="구두점 자료 2" loading="lazy" decoding="async" width="1654" height="2400"></button>
-</figure></div><div class="sheet gallery" aria-label="99Collection과 낱장 콜렉션"><div class="at prompt-list" style="--x:2.92857%;--y:5.07614%;--w:37.85714%;"><dl><div><dt>PROMPT A</dt><dd>99Collection</dd></div><div><dt>PROMPT B</dt><dd>Website</dd></div><div><dt>PROMPT C</dt><dd>Hard Copy</dd></div></dl></div><figure class="at media" style="--x:64.35714%;--y:47.84264%;--w:30.35714%;--h:44.54315%;" data-image="archive-cards">
+</figure>
+<figure class="at media" data-image="archive-sheet-05">
+ <button class="image-button" type="button" aria-label="구두점 자료 1 크게 보기"><img src="images/archive-sheet-05.jpg" alt="구두점 자료 1" loading="lazy" decoding="async" width="1654" height="2400"></button>
+</figure>
+<figure class="at media" data-image="archive-sheet-02">
+ <button class="image-button" type="button" aria-label="구두점 자료 2 크게 보기"><img src="images/archive-sheet-02.jpg" alt="구두점 자료 2" loading="lazy" decoding="async" width="1654" height="2400"></button>
+</figure>
+<figure class="at media" data-image="archive-cards">
  <button class="image-button" type="button" aria-label="문장부호 낱장 콜렉션 크게 보기"><img src="images/archive-cards.png" alt="문장부호 낱장 콜렉션" loading="lazy" decoding="async" width="1967" height="1676"></button>
-</figure></div>
-<div class="sheet gallery" aria-label="아카이브 포스터 목업"><figure class="at media" data-image="archive-poster-mockup">
- <button class="image-button" type="button" aria-label="한국의 옛 문장부호 아카이브 포스터 목업 크게 보기"><img src="images/poster_mockup.png" alt="한국의 옛 문장부호 아카이브 포스터 목업" loading="lazy" decoding="async" width="2500" height="3500"></button>
-</figure></div>
+</figure>
+</div>
 </section>
 <section id="edition" class="project" data-cover="edition-front" data-type="Editorial" aria-label="에디션(Edit: tion)">
 <div class="sheet intro" aria-label="에디션 소개"><div class="at date" style="--x:2.92857%;--y:5.07614%;--w:35.71429%;">2026.02.01–2026.09.23</div><div class="at project-title" style="--x:51.00000%;--y:5.07614%;--w:44.28571%;"><span>(3)</span><h2>에디션(Edit: tion)</h2></div><div class="at metadata"><dl>
     <div><dt>유형</dt><dd>북디자인, 웹디자인</dd></div>
     <div><dt>기간</dt><dd>2026.08.31 – 2026.09.04</dd></div>
-    <div><dt>주최</dt><dd><img class="sponsor-marks" src="images/logo.png" width="2276" height="594" alt="프로토 × 한글꼴연구회"></dd></div>
+    <div><dt>주최</dt><dd><img class="sponsor-marks" src="images/web/logo-dark-transparent.png" width="2276" height="594" alt="프로토 × 한글꼴연구회"></dd></div>
     <div><dt>장소</dt><dd>홍익대학교 홍문관 777</dd></div>
     <div><dt>기획</dt><dd>김나현, 김다현</dd></div>
     <div><dt>매체</dt><dd>진(zine), 웹사이트</dd></div>
@@ -959,11 +982,24 @@ body:not(.landing-view) .project-reading .page-context{display:block;min-height:
        alt="악보와 글이 인쇄된 에디션 내지를 양손으로 펼친 모습" width="3000" height="1688" loading="lazy" decoding="async">
  </button>
 </figure>
+<figure class="at media edition-scan" data-image="edition-scan-01">
+ <button class="image-button" type="button" aria-label="에디션 지도 펼침면 크게 보기">
+  <img src="images/web/edition-scan-01.jpg" data-viewer-src="images/edition%20스캔_크게.png"
+       alt="점선과 지명이 인쇄된 에디션 지도 펼침면" width="2600" height="3144" loading="lazy" decoding="async">
+ </button>
+</figure>
+<figure class="at media edition-scan" data-image="edition-scan-02">
+ <button class="image-button" type="button" aria-label="에디션 지명을 가린 지도 펼침면 크게 보기">
+  <img src="images/web/edition-scan-02.jpg" data-viewer-src="images/edition%20스캔_크게2.png"
+       alt="지명을 검은색으로 가린 에디션 지도 펼침면" width="2600" height="3144" loading="lazy" decoding="async">
+ </button>
+</figure>
 <figure class="at media" style="--x:31.00000%;--y:25.50761%;--w:19.78571%;--h:29.31472%;" data-image="edition-spread-01">
  <button class="image-button" type="button" aria-label="에디션 챕터1 펼침면 1 크게 보기"><img src="images/web/edition-spread-01-cropped.png" alt="에디션 챕터1 펼침면 1" loading="lazy" decoding="async" width="3549" height="3004"></button>
 </figure><figure class="at media" style="--x:31.00000%;--y:57.48731%;--w:19.78571%;--h:29.31472%;" data-image="edition-spread-02">
  <button class="image-button" type="button" aria-label="에디션 챕터1 펼침면 2 크게 보기"><img src="images/edition-spread-022.png" alt="에디션 챕터1 펼침면 2" loading="lazy" decoding="async" width="3549" height="3004"></button>
-</figure></div>
+</figure>
+</div>
 </section>
 <section id="jongienara" class="project" data-cover="jongienara-collection" data-thumbnail-src="images/web/jongienara-collection-thumbnail.png" data-thumbnail-width="1376" data-thumbnail-height="976" data-type="Branding" aria-label="종이나라 리브랜딩 프로젝트">
  <div class="sheet product-films">
@@ -1025,13 +1061,13 @@ body:not(.landing-view) .project-reading .page-context{display:block;min-height:
     <div><dt>매체</dt><dd>옥외 광고</dd></div>
     <div><dt>구성</dt><dd>명대사 41자와 캠페인 제목 레터링</dd></div>
   </dl></div>
-  <figure class="at media" data-image="naver-series-lettering">
-   <button class="image-button" type="button" aria-label="네이버 시리즈 명문장 레터링 크게 보기"><img src="images/lettering_naver%20series.png" alt="네이버 시리즈 명문장 레터링" loading="lazy" decoding="async" width="2374" height="1516"></button>
-  </figure>
   <figure class="at media" data-image="naver-series-subwaystation">
    <button class="image-button" type="button" aria-label="네이버 시리즈 지하철역 광고 크게 보기">
     <img src="images/naver_lettering_subwaystation.png?v=69d7b7b369f2" alt="지하철 승강장에 설치된 네이버 시리즈 명문장 레터링 광고" width="1672" height="941" loading="lazy" decoding="async">
    </button>
+  </figure>
+  <figure class="at media" data-image="naver-series-lettering">
+   <button class="image-button" type="button" aria-label="네이버 시리즈 명문장 레터링 크게 보기"><img src="images/lettering_naver%20series.png" alt="네이버 시리즈 명문장 레터링" loading="lazy" decoding="async" width="2374" height="1516"></button>
   </figure>
  </div>
 </section>
@@ -1118,8 +1154,8 @@ body:not(.landing-view) .project-reading .page-context{display:block;min-height:
  <div class="sheet gallery" aria-label="아침에주스 리브랜딩">
   <div class="at description">
     <div class="copy-ko" lang="ko">
-      <p>아침에주스의 키워드로 ‘아침 햇살’을 떠올렸습니다. 그 빛을 담기 위해 캔이라는 소재를 선택했습니다. 캔을 돌리면 빛이 닿는 자리를 따라 과일의 단면과 한글 레터링이 번갈아 눈에 들어오도록 설계했습니다.</p>
-      <p>세 가지 맛의 캔 패키지와 함께 로고와 한글 레터링을 새로 디자인했습니다. 병 음료와 종이팩 등 다른 형태의 패키지에도 디자인을 적용하고, 사이니지와 명함으로 응용 범위를 넓혔습니다.</p>
+      <p>아침에주스에서 키워드로 아침 햇살을 떠올렸습니다. 그 빛을 담는 방법으로 캔이라는 소재를 떠올렸습니다. 캔을 돌리면 빛이 닿는 자리를 따라 과일의 단면과 한글 레터링이 번갈아 눈에 들어오도록 설계했습니다.</p>
+      <p>세 가지 맛의 캔 패키지와 함께 로고와 한글 레터링을 새로 디자인했습니다. 또한 부가 패키지로 병 음료와 종이팩, 사이니지, 명함 등 다양한 소재에 응용했습니다.</p>
     </div>
     <div class="copy-en" lang="en">
       <p>The phrase that came to mind for Morning Juice was “morning sunlight”. I chose a metal can to catch that light. As the can turns, the light draws the eye back and forth between a cross-section of fruit and the Korean lettering.</p>
@@ -1384,7 +1420,10 @@ const projectOrder = [
   'edition', 'lettering-postcard', 'hangeul', 'the-sense-of-music', 'attack-on-titan-analysis', 'surface-letters', 'communication'
 ];
 const byId = new Map([...document.querySelectorAll('.project')].map(project => [project.id, project]));
-const projects = [...new Set([...projectOrder, ...byId.keys()])].map(id => byId.get(id)).filter(Boolean);
+function orderedProjects(order) {
+  return [...new Set([...order, ...byId.keys()])].map(id => byId.get(id)).filter(Boolean);
+}
+const projects = orderedProjects(projectOrder);
 const workIndex = document.querySelector('#work-index');
 for (const project of projects) {
   const link = document.createElement('a');
@@ -1483,6 +1522,9 @@ searchInput.addEventListener('input', () => {
   selectedCategory = '';
   renderWorkResults();
 });
+searchForm.addEventListener('click', event => {
+  if (event.target === searchForm) searchInput.focus();
+});
 searchForm.addEventListener('submit', event => {
   event.preventDefault();
   searchInput.focus();
@@ -1532,6 +1574,10 @@ function syncLandingView() {
   }
   const projectSelected = projects.some(project => location.hash === `#${project.id}`);
   document.body.classList.toggle('landing-view', !projectSelected);
+  setPaletteOpen(false);
+  if (projectSelected) detailTools.prepend(palette);
+  else overview.prepend(palette);
+  previewBackground(projectSelected ? previewColors.detail : previewColors.home);
   applyLandingLanguage();
   projects.forEach(project => { project.hidden = !projectSelected || location.hash !== `#${project.id}`; });
 }
@@ -1539,7 +1585,13 @@ const overview = document.createElement('section');
 overview.className = 'landing-overview';
 overview.setAttribute('aria-label', '전체 작업');
 overview.dataset.enLabel = 'All projects';
-projects.forEach((project, index) => {
+// Keep the landing grid and its keyboard order independent of the project index.
+const thumbnailOrder = [
+  'morning-juice', 'edition', 'naver-series', 'posterr',
+  'hangeul', 'archive', 'jongienara', 'communication',
+  'lettering-postcard', 'the-sense-of-music', 'surface-letters', 'attack-on-titan-analysis'
+];
+orderedProjects(thumbnailOrder).forEach(project => {
   const source = (project.dataset.cover ? project.querySelector(`[data-image="${project.dataset.cover}"]`) : null) || project.querySelector('.intro .media') || project.querySelector('.gallery .media');
   const card = document.createElement('a');
   card.className = 'project-thumbnail';
@@ -1569,11 +1621,12 @@ projects.forEach((project, index) => {
   title.className = 'thumbnail-title';
   const heading = document.createElement('span');
   heading.className = 'thumbnail-name';
-  for (const part of name.split(/([a-zA-Z0-9]+)/)) {
+  for (const part of name.split(/([a-zA-Z]+|[0-9]+|[가-힣ㄱ-ㅎㅏ-ㅣ]+)/)) {
     if (!part) continue;
-    if (/^[a-zA-Z0-9]/.test(part)) {
+    if (/^[a-zA-Z0-9가-힣ㄱ-ㅎㅏ-ㅣ]/.test(part)) {
       const run = document.createElement('span');
-      run.className = 'latin-number';
+      run.className = /^[a-zA-Z0-9]/.test(part) ? 'latin-number' : 'hangul';
+      if (/^[0-9]/.test(part)) run.classList.add('title-digit');
       run.textContent = part;
       heading.append(run);
     } else {
@@ -1590,13 +1643,7 @@ projects.forEach((project, index) => {
   card.append(frame, title);
   overview.append(card);
 });
-// Lay out the postcard directly below the archive without changing the index order.
 const thumbnails = [...overview.children];
-const postcard = overview.querySelector('a[href="#lettering-postcard"]');
-if (postcard && thumbnails[0]?.hash === '#archive') {
-  thumbnails.splice(thumbnails.indexOf(postcard), 1);
-  thumbnails.splice(1, 0, postcard);
-}
 const grid = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
 grid.classList.add('work-grid');
 grid.setAttribute('aria-hidden', 'true');
@@ -1606,18 +1653,36 @@ grid.append(gridLines);
 overview.append(grid);
 document.querySelector('main').prepend(overview);
 
-// Preview colors only on the landing page. Reloading restores the default background.
+// Share swatches and shortcuts while keeping the two previews separate until reload.
 const palette = document.querySelector('.background-picker');
-overview.prepend(palette);
+const detailTools = header.querySelector('.detail-tools');
+const customColor = palette.querySelector('input');
+const colorCode = palette.querySelector('output');
+const previewColors = {home:customColor.defaultValue, detail:customColor.defaultValue};
 function canPreviewBackground() {
-  return document.body.matches('.landing-view:not(.overlay-open)');
+  return !document.body.classList.contains('overlay-open') && !document.querySelector('#image-viewer[open]');
 }
-function togglePalette() {
-  palette.hidden = !palette.hidden;
-  if (!palette.hidden && palette.getBoundingClientRect().top < header.getBoundingClientRect().bottom) {
+function setPaletteOpen(open) {
+  palette.hidden = !open;
+  if (open && palette.parentElement === overview && palette.getBoundingClientRect().top < header.getBoundingClientRect().bottom) {
     window.scrollTo({top:0, behavior:'instant'});
   }
 }
+function togglePalette() {
+  setPaletteOpen(palette.hidden);
+}
+document.addEventListener('pointerdown', event => {
+  if (!palette.hidden && palette.parentElement === detailTools && !detailTools.contains(event.target)) {
+    setPaletteOpen(false);
+  }
+});
+document.addEventListener('keydown', event => {
+  if (event.key !== 'Escape' || palette.hidden) return;
+  if (palette.contains(document.activeElement)) {
+    wordmark.focus({preventScroll:true});
+  }
+  setPaletteOpen(false);
+});
 document.addEventListener('keydown', event => {
   if (!event.shiftKey || event.altKey || event.ctrlKey || event.metaKey ||
       event.repeat || event.isComposing || event.defaultPrevented) return;
@@ -1643,7 +1708,7 @@ document.addEventListener('touchstart', event => {
   logoHold.timer = setTimeout(() => {
     if (!canPreviewBackground()) return;
     logoHold.triggered = true;
-    if (palette.hidden) {
+    if (palette.hidden && palette.parentElement === overview) {
       // The mobile results panel can cover the swatches.
       searchInput.blur();
       if (results.childElementCount) clearWorkSearch();
@@ -1666,15 +1731,14 @@ wordmark.addEventListener('touchend', event => {
 wordmark.addEventListener('touchcancel', cancelLogoHold);
 window.addEventListener('blur', cancelLogoHold);
 document.addEventListener('visibilitychange', cancelLogoHold);
-const customColor = palette.querySelector('input');
-const colorCode = palette.querySelector('output');
 function previewBackground(hex) {
+  previewColors[palette.parentElement === overview ? 'home' : 'detail'] = hex;
   const [r,g,b] = hex.slice(1).match(/../g).map(pair => {
     const c = parseInt(pair,16) / 255;
     return c <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4;
   });
   const root = document.documentElement;
-  root.style.setProperty('--landing-bg',hex);
+  root.style.setProperty('--bg',hex);
   root.classList.toggle('dark-preview',.2126*r + .7152*g + .0722*b < .193);
   customColor.value = hex;
   colorCode.textContent = hex.toUpperCase();
@@ -1696,7 +1760,6 @@ for (const hex of ['#ffffff','#f2f2f2','#e5e5e5','#cccccc','#999999','#121212','
 }
 customColor.addEventListener('input',() => previewBackground(customColor.value));
 customColor.addEventListener('change',() => previewBackground(customColor.value));
-previewBackground(customColor.defaultValue);
 const translatedText = [...document.querySelectorAll('[data-en]')].map(node => [node, node.textContent]);
 const translatedLabels = [...document.querySelectorAll('[data-en-label]')].map(node => [node, node.getAttribute('aria-label')]);
 const languageButtons = workIndex.querySelectorAll('[data-language]');
@@ -1734,8 +1797,7 @@ function placeThumbnails() {
   for (const card of thumbnails) card.style.width = cardWidth + 'px';
   const heights = thumbnails.map(card => card.getBoundingClientRect().height);
   thumbnails.forEach((card, index) => {
-    const shortest = card === postcard && thumbnails[0].hash === '#archive'
-      ? 0 : bottoms.indexOf(Math.min(...bottoms));
+    const shortest = bottoms.indexOf(Math.min(...bottoms));
     card.style.left = shortest * pitch + 'px';
     card.style.top = bottoms[shortest] + 'px';
     bottoms[shortest] += heights[index];
@@ -1754,13 +1816,7 @@ placeThumbnails();
 document.fonts.ready.then(placeThumbnails);
 new ResizeObserver(placeThumbnails).observe(overview);
 window.addEventListener('resize', placeThumbnails, {passive:true});
-const backButton = document.createElement('button');
-backButton.className = 'portfolio-back';
-backButton.type = 'button';
-backButton.textContent = '← Back';
-backButton.setAttribute('aria-label', '메인페이지로 돌아가기');
-header.append(backButton);
-backButton.addEventListener('click', () => {
+detailTools.querySelector('.portfolio-back').addEventListener('click', () => {
   location.hash = 'top';
 });
 
@@ -1770,7 +1826,7 @@ for (const project of projects) {
   let previous = null;
   for (const gallery of galleries) {
     const merge = previous && (
-      project.id === 'archive' || project.id === 'jongienara' ||
+      project.id === 'jongienara' ||
       (previous.classList.contains('photo-sheet') && gallery.classList.contains('photo-sheet'))
     );
     if (merge) {
@@ -1846,10 +1902,7 @@ for (const sheet of sheets) {
   figures.forEach((figure, index) => {
     const lane = sideLayout ? [2,3,0][index % 3] : (index === 0 ? 1 : [0,2,3][(index - 1) % 3]);
     figure.style.setProperty('--image-order', index);
-    if (figure.classList.contains('archive-film')) {
-      figure.classList.remove('featured');
-      rails[1].append(figure);
-    } else rails[lane].append(figure);
+    rails[lane].append(figure);
   });
 }
 // Leave the far-right text column clear while images scroll.
@@ -1866,41 +1919,9 @@ for (const sheet of document.querySelectorAll('#edition .gallery')) {
     rail.append(...figures);
   }
 }
-// Group related archive sheets and pair the collection images.
-const archiveGallery = document.querySelector('#archive .gallery');
-if (archiveGallery) {
-  // Pair the two looping web demos below the cover.
-  const hero = archiveGallery.querySelector('.rail-hero');
-  const recordings = document.createElement('div');
-  recordings.className = 'archive-recordings';
-  recordings.append(...hero.querySelectorAll('.archive-film'));
-  hero.append(recordings);
-  const cover = document.querySelector('#archive .archive-intro [data-image="archive-cover"]');
-  if (cover) hero.prepend(cover);
-  archiveGallery.querySelector('[data-image="archive-hardcopy"]')?.remove();
-  const groups = [
-    ['archive-sheet-group', ['archive-sheet-04','archive-sheet-01','archive-sheet-03','archive-sheet-05','archive-sheet-02'], '문장부호 아카이브 내지 5장'],
-    ['archive-cards-group', ['archive-cards'], '문장부호 낱장 콜렉션'],
-    ['archive-poster-group', ['archive-poster-mockup'], '아카이브 포스터 목업']
-  ];
-  for (const [className, keys, label] of groups) {
-    const group = document.createElement('div');
-    group.className = `archive-image-group ${className}`;
-    group.setAttribute('role', 'group');
-    group.setAttribute('aria-label', label);
-    for (const key of keys) {
-      const figure = archiveGallery.querySelector(`[data-image="${key}"]`);
-      if (figure) {
-        figure.classList.remove('featured');
-        group.append(figure);
-      }
-    }
-    archiveGallery.append(group);
-  }
-}
-// Match the archive layout for the other projects, retaining each image group.
+// Keep gallery and lightbox navigation in source order.
 for (const sheet of sheets) {
-  if (!sheet.matches('.gallery,.photo-sheet') || sheet.closest('.project').id === 'archive') continue;
+  if (!sheet.matches('.gallery,.photo-sheet')) continue;
   const figures = [...sheet.querySelectorAll('.media')].sort((a,b) => Number(a.style.getPropertyValue('--image-order')) - Number(b.style.getPropertyValue('--image-order')));
   const group = document.createElement('div');
   group.className = 'paired-image-group';
@@ -1952,7 +1973,6 @@ for (const [index, project] of projects.entries()) {
   project.append(navigation);
 }
 document.documentElement.classList.add('context-ready');
-document.documentElement.classList.remove('preparing-view');
 function measureHeader() {
   document.documentElement.style.setProperty('--header-height', `${Math.ceil(header.getBoundingClientRect().height)}px`);
 }
@@ -2040,6 +2060,25 @@ window.addEventListener('pageshow', () => {
 });
 updateActive();
 
+// Only the images in the first viewport should hold up the loading screen.
+function showInitialView() {
+  const images = [...document.querySelectorAll('.project-thumbnail img, .project:not([hidden]) .project-artwork img')].filter(image => {
+    const box = image.getBoundingClientRect();
+    return box.width > 0 && box.bottom > 0 && box.top < window.innerHeight;
+  });
+  const pending = images.map(image => {
+    image.loading = 'eager';
+    return image.decode();
+  });
+  const fallback = setTimeout(revealPortfolio, 2500);
+  Promise.allSettled(pending).then(() => {
+    clearTimeout(fallback);
+    revealPortfolio();
+  });
+  document.removeEventListener('DOMContentLoaded', revealPortfolio);
+}
+showInitialView();
+
 // Restoring focus after a pointer-opened photo can trigger :focus-visible, even on Escape.
 document.addEventListener('pointerdown', () => document.documentElement.classList.add('pointer-navigation'), true);
 document.addEventListener('keydown', event => {
@@ -2067,6 +2106,7 @@ function showViewerImage(index) {
   viewerPrevious.hidden = viewerNext.hidden = viewerItems.length < 2;
 }
 function openViewer(figure) {
+  setPaletteOpen(false);
   const project = figure.closest('.project');
   viewerItems = [];
   let startIndex = 0;
