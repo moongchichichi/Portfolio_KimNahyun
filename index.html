@@ -4,8 +4,8 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light"><meta name="description" content="김나현의 그래픽 디자인 포트폴리오. 한글 세로쓰기, 한국의 옛 문장부호 아카이브, 에디션, 종이나라 리브랜딩, 네이버 시리즈 명문장 레터링.">
 <title>Kim Nahyun — Portfolio</title>
-<link rel="icon" type="image/png" sizes="128x128" href="images/web/nahyun-tab.png">
-<link rel="icon" type="image/svg+xml" sizes="any" href="images/web/nahyun-tab.svg">
+<link rel="icon" type="image/png" sizes="128x128" href="images/web/nahyun-tab.png?v=group1-2">
+<link rel="icon" type="image/svg+xml" sizes="any" href="images/web/nahyun-tab.svg?v=group1-2">
 <script>
 // Hide the unarranged projects before the first paint, even on a slow connection.
 document.documentElement.classList.add('preparing-view');
@@ -16,7 +16,8 @@ function revealPortfolio() {
 document.addEventListener('DOMContentLoaded', revealPortfolio, {once:true});
 </script>
 <style>
-.preparing-view body{visibility:hidden}
+/* Keep the body paintable in WebKit while the portfolio is being arranged. */
+.preparing-view body > :not(#loading-page){visibility:hidden!important}
 .preparing-view:not(.context-ready) .project{display:none!important}
 #loading-page{display:none}
 .preparing-view #loading-page{
@@ -39,11 +40,11 @@ document.addEventListener('DOMContentLoaded', revealPortfolio, {once:true});
 main{padding-top:var(--header-height);outline:none}.project{scroll-margin-top:0}.sheet{position:relative;width:100%;aspect-ratio:1400 / 788;font-size:clamp(14px,1.21vw,26px);line-height:1.6;overflow:hidden}.at{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:var(--h,auto)}
 .date,.project-title{font-size:clamp(16px,1.43vw,30px);line-height:1.3}.project-title{display:grid;grid-template-columns:8.5vw 1fr;align-items:baseline}.project-title h2{font:inherit;letter-spacing:-.025em}.metadata{font-size:clamp(14px,1.3vw,28px);line-height:1.9;letter-spacing:-.02em}dl>div{display:grid;grid-template-columns:7.5vw 1fr}dt,dd{font:inherit}.metadata dd{word-break:keep-all}.description{font-size:clamp(14px,1.21vw,25px);line-height:1.82;letter-spacing:-.025em;word-break:keep-all;overflow-wrap:break-word}.description p+p{margin-top:.45em}.description.two-columns{display:grid;grid-template-columns:1fr 1fr;gap:2.15vw}.description.two-columns p+p{margin:0}blockquote{margin:.45em 0 .45em 1.1em;line-height:1.82}.book-list{line-height:1.75}.book-list dl>div{grid-template-columns:3.7vw 1fr}.book-list dd{display:flex;justify-content:space-between;gap:1em}.book-list dd span{white-space:nowrap}.spec{font-size:clamp(12px,.98vw,21px);line-height:1.8}.spec dl>div{grid-template-columns:3.7vw 1fr}.prompt-list dl>div{grid-template-columns:9.4vw 1fr}.chapter-list dl>div{grid-template-columns:5.5vw 1fr}.brand-list dl>div{grid-template-columns:11.2vw 1fr}.label{font-size:clamp(12px,1.08vw,22px);line-height:1.3}
 .media{margin:0;isolation:isolate;min-width:0}.image-button{display:block;width:100%;height:100%;padding:0;background:transparent;cursor:zoom-in;overflow:hidden}.image-button img{display:block;width:100%;height:100%;object-fit:contain;background:var(--bg)}.media figcaption{position:absolute;bottom:0;left:0;max-width:100%;pointer-events:none;display:flex;gap:.6em;background:rgba(0,0,0,.78);padding:3px 6px;font-family:Arial,sans-serif;font-size:clamp(8px,.67vw,13px);font-weight:400;line-height:1.3;color:#ccc}.filename{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.preview-tag{flex-shrink:0;color:#aaa}.media:hover figcaption,.media:focus-within figcaption{color:#fff;background:var(--bg)}.media[data-loaded="true"] .preview-tag{display:none}.photo-sheet{margin:4vw 0 7vw}.photo-sheet .image-button img{object-fit:cover}.photo-sheet figcaption{font-size:12px;padding:8px 12px}.photo-label{pointer-events:none;text-shadow:0 1px 5px #000;font-size:clamp(14px,1.43vw,28px)}
-footer{position:relative;min-height:70vh;padding:4vw var(--gutter);font-size:clamp(24px,2.08vw,40px)}footer p:nth-child(2){position:absolute;bottom:5vw}footer>a{position:absolute;bottom:5vw;right:var(--gutter);font-size:16px;color:var(--muted)}
+
 #image-viewer{padding:24px;position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;border:0;margin:0;background:var(--bg);color:#fff}#image-viewer[open]{display:grid;grid-template-rows:auto minmax(0,1fr);gap:18px}#image-viewer::backdrop{background:var(--bg)}.viewer-toolbar{display:flex;justify-content:space-between;gap:20px;align-items:start;font:14px/1.5 Arial,sans-serif}#viewer-caption{overflow-wrap:anywhere}#close-viewer{padding:6px 0 6px 20px;white-space:nowrap;background:none;cursor:pointer}#viewer-image{display:block;max-width:100%;max-height:100%;width:100%;height:100%;object-fit:contain}.viewer-status{font-size:12px;color:#aaa;line-height:1.5}
 @media(min-width:1800px){.site-header{padding-top:40px;padding-bottom:40px;min-height:250px}}
 @media(max-width:1100px) and (min-width:1001px){.site-header{grid-template-columns:34% 39% 27%;padding-top:25px;min-height:175px}.site-header nav{font-size:15px}.identity{font-size:15px}.sheet{font-size:1.21vw}.date,.project-title{font-size:1.43vw}.metadata{font-size:1.3vw}.description{font-size:1.21vw}.spec{font-size:.98vw}.label{font-size:1.08vw}}
-@media(max-width:1000px){:root{--gutter:20px;--header-height:258px}.site-header{grid-template-columns:1fr 1fr;padding:22px 20px 18px;min-height:0;gap:22px 14px}.wordmark{font-size:45px;letter-spacing:-.04em;line-height:1}.identity{grid-column:2;grid-row:1;font-size:12px;line-height:1.45;justify-self:end;padding:0}.identity address{margin-top:9px}.site-header nav{grid-column:1/-1;grid-row:2;font-size:15px;line-height:1.4;padding:0}.site-header nav a{min-height:28px;grid-template-columns:39px 1fr}.sheet{aspect-ratio:auto;display:grid;grid-template-columns:1fr 1fr;gap:22px 14px;padding:24px 20px 68px;overflow:visible;font-size:14px}.at{position:static;left:auto;top:auto;width:auto;height:auto;grid-column:1/-1}.date{font-size:14px;color:#b5b5b5}.project-title{font-size:19px;line-height:1.45;grid-template-columns:39px 1fr}.intro .project-title{grid-row:2}.intro .media{grid-column:1/-1;width:150px;height:auto;margin:4px 0 14px}.intro .image-button{height:auto;aspect-ratio:auto}.intro .image-button img{height:auto;aspect-ratio:auto}.metadata{font-size:14px;line-height:1.75}.metadata dl>div{grid-template-columns:44px 1fr;margin:4px 0}.description{font-size:15px;line-height:1.9;letter-spacing:-.025em;margin-top:10px}.description.two-columns{display:block}.description p+p,.description.two-columns p+p{margin-top:1em}.book-list{font-size:13px}.book-list dl>div{grid-template-columns:30px 1fr;margin-bottom:6px}.book-list dd{display:block}.book-list dd span{display:block;color:#999;font-size:12px}.spec{font-size:12px;line-height:1.7;color:#bbb}.spec dl>div{grid-template-columns:36px 1fr}.prompt-list dl>div{grid-template-columns:100px 1fr}.chapter-list dl>div{grid-template-columns:49px 1fr}.brand-list dl>div{grid-template-columns:150px 1fr}.label{font-size:14px;margin-top:4px}.gallery .media{grid-column:auto;align-self:start;height:auto}.gallery .media:first-of-type{grid-column:1/-1}.gallery .image-button{height:auto}.gallery .image-button img{height:auto;object-fit:contain}.media figcaption{font-size:9px;max-width:100%;padding:3px 5px}.preview-tag{display:none}.photo-sheet{display:block;padding:0;margin:0 0 56px;aspect-ratio:auto}.photo-sheet .media{height:auto}.photo-sheet .image-button{height:auto}.photo-sheet .image-button img{height:auto;object-fit:contain}.photo-label{position:absolute;left:20px;top:20px;font-size:14px}.photo-sheet figcaption{font-size:9px}footer{min-height:55vh;padding:36px 20px;font-size:26px}footer p:nth-child(2){bottom:40px}footer>a{bottom:44px;right:20px;font-size:13px}#image-viewer{padding:16px}.viewer-toolbar{font-size:12px}}
+@media(max-width:1000px){:root{--gutter:20px;--header-height:258px}.site-header{grid-template-columns:1fr 1fr;padding:22px 20px 18px;min-height:0;gap:22px 14px}.wordmark{font-size:45px;letter-spacing:-.04em;line-height:1}.identity{grid-column:2;grid-row:1;font-size:12px;line-height:1.45;justify-self:end;padding:0}.identity address{margin-top:9px}.site-header nav{grid-column:1/-1;grid-row:2;font-size:15px;line-height:1.4;padding:0}.site-header nav a{min-height:28px;grid-template-columns:39px 1fr}.sheet{aspect-ratio:auto;display:grid;grid-template-columns:1fr 1fr;gap:22px 14px;padding:24px 20px 68px;overflow:visible;font-size:14px}.at{position:static;left:auto;top:auto;width:auto;height:auto;grid-column:1/-1}.date{font-size:14px;color:#b5b5b5}.project-title{font-size:19px;line-height:1.45;grid-template-columns:39px 1fr}.intro .project-title{grid-row:2}.intro .media{grid-column:1/-1;width:150px;height:auto;margin:4px 0 14px}.intro .image-button{height:auto;aspect-ratio:auto}.intro .image-button img{height:auto;aspect-ratio:auto}.metadata{font-size:14px;line-height:1.75}.metadata dl>div{grid-template-columns:44px 1fr;margin:4px 0}.description{font-size:15px;line-height:1.9;letter-spacing:-.025em;margin-top:10px}.description.two-columns{display:block}.description p+p,.description.two-columns p+p{margin-top:1em}.book-list{font-size:13px}.book-list dl>div{grid-template-columns:30px 1fr;margin-bottom:6px}.book-list dd{display:block}.book-list dd span{display:block;color:#999;font-size:12px}.spec{font-size:12px;line-height:1.7;color:#bbb}.spec dl>div{grid-template-columns:36px 1fr}.prompt-list dl>div{grid-template-columns:100px 1fr}.chapter-list dl>div{grid-template-columns:49px 1fr}.brand-list dl>div{grid-template-columns:150px 1fr}.label{font-size:14px;margin-top:4px}.gallery .media{grid-column:auto;align-self:start;height:auto}.gallery .media:first-of-type{grid-column:1/-1}.gallery .image-button{height:auto}.gallery .image-button img{height:auto;object-fit:contain}.media figcaption{font-size:9px;max-width:100%;padding:3px 5px}.preview-tag{display:none}.photo-sheet{display:block;padding:0;margin:0 0 56px;aspect-ratio:auto}.photo-sheet .media{height:auto}.photo-sheet .image-button{height:auto}.photo-sheet .image-button img{height:auto;object-fit:contain}.photo-label{position:absolute;left:20px;top:20px;font-size:14px}.photo-sheet figcaption{font-size:9px}#image-viewer{padding:16px}.viewer-toolbar{font-size:12px}}
 @media(max-width:370px){.wordmark{font-size:38px}.identity{font-size:10.5px}.site-header nav{font-size:14px}.book-list{font-size:12px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 
@@ -107,7 +108,7 @@ main,.project{width:100%;max-width:none;margin-left:0;margin-right:0}
 .sheet.gallery .media:first-of-type{grid-column:auto}
 .media figcaption,.photo-sheet figcaption{font-size:11px;padding:5px 7px}
 .project{padding-bottom:30px}
-footer{min-height:220px;padding:40px 20px;font-size:24px}footer p:nth-child(2){bottom:40px}footer>a{bottom:40px;right:20px}
+
 @media(min-width:1800px){.sheet.intro{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,2fr);gap:32px}.sheet.intro .description{columns:2;column-gap:28px}.sheet.intro .description.two-columns{display:block}}
 @media(max-width:1000px){
  .sheet.intro{grid-template-columns:1fr 1fr;padding:24px 16px 32px;gap:20px}
@@ -232,9 +233,9 @@ footer{min-height:220px;padding:40px 20px;font-size:24px}footer p:nth-child(2){b
 
 /* Each card starts with a horizontal rule flush against its image. */
 .landing-overview{display:none}
-.landing-view .project,.landing-view footer,.landing-view .page-context{display:none}
+.landing-view .project,.landing-view .page-context{display:none}
 .landing-view main{padding-top:var(--works-start)}
-.landing-view .landing-overview{display:block;position:relative;--grid-line:var(--bg);--work-columns:3;--work-gap:6px;--thumb-inset:8px;
+.landing-view .landing-overview{display:block;position:relative;--grid-line:var(--bg);--work-columns:3;--work-gap:6px;--thumb-inset:clamp(12px,1vw,18px);
  margin:0 var(--text-inset) 24px}
 .work-grid{display:block;shape-rendering:crispEdges;position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;fill:none;stroke:var(--grid-line);stroke-width:var(--work-gap)}
 .project-thumbnail{display:flex;flex-direction:column;border-top:var(--work-gap) solid var(--grid-line);gap:0;min-height:0;min-width:0;font-size:12px;line-height:1.5}
@@ -242,18 +243,18 @@ footer{min-height:220px;padding:40px 20px;font-size:24px}footer p:nth-child(2){b
 .thumbnail-image img{display:block;width:100%;height:auto;aspect-ratio:var(--cover-ratio);object-fit:cover;object-position:center}
 .project-thumbnail[href="#archive"] .thumbnail-image{padding:5%;background:#000}
 .project-thumbnail[href="#the-sense-of-music"] .thumbnail-image{background:#000}
-.project-thumbnail[href="#hangeul"] .thumbnail-image img{aspect-ratio:5/4}
 .project-thumbnail[href="#the-sense-of-music"] .thumbnail-image img{transform:scale(.88)}
+.project-thumbnail[href="#hangeul"] .thumbnail-image img{aspect-ratio:5/4}
 .detail-tools{
- display:none;position:fixed;z-index:21;top:max(9px,env(safe-area-inset-top,0px));right:max(var(--text-inset),env(safe-area-inset-right,0px));
+ display:none;position:fixed;z-index:21;top:max(5px,env(safe-area-inset-top,0px));right:max(var(--text-inset),env(safe-area-inset-right,0px));
  align-items:center;gap:16px;pointer-events:auto;background:var(--bg)
 }
 .detail-tools>button{
  min-height:44px;min-width:44px;padding:0;border:0;background:transparent;cursor:pointer;
- font-size:13px;line-height:1.4;white-space:nowrap;
+ font-size:16.9px;line-height:1.2;white-space:nowrap;
 }
-.detail-tools>button:hover{text-decoration:underline;text-underline-offset:.2em}
-@media(max-width:760px){.detail-tools{top:max(2px,env(safe-area-inset-top,0px))}}
+.portfolio-back span{display:grid;place-items:center;height:1.32em;padding-inline:.24em}
+@media(max-width:760px){.detail-tools{top:calc(env(safe-area-inset-top,0px) - 3px)}}
 body:not(.landing-view) .site-header nav,body:not(.landing-view) .site-header .identity{display:none}
 body:not(.landing-view) .detail-tools{display:flex}
 .landing-view .site-header{min-height:0}
@@ -297,7 +298,7 @@ body:not(.landing-view) .site-header .wordmark{grid-row:1;align-self:start;margi
 
 /* One project per view. */
 .project[hidden],body:not(.landing-view) footer{display:none!important}
-.project-reading>.description{position:static;width:100%;max-width:22em;margin:0;font-size:var(--reading-base);line-height:var(--reading-leading);columns:auto;display:block;height:auto;overflow:visible}
+.project-reading>.description{position:static;width:100%;max-width:none;margin:0;font-size:var(--reading-base);line-height:var(--reading-leading);columns:auto;display:block;height:auto;overflow:visible}
 .project-reading .description p+p{margin-top:1em}
 /* Keep navigation at the viewport bottom while the artwork scrolls. */
 .project-pagination{display:flex;justify-content:space-between;gap:24px;margin:0;padding:0;font-size:12px;width:calc(75% - var(--text-inset));position:fixed;left:var(--text-inset);bottom:max(4px,env(safe-area-inset-bottom,0px));z-index:11;pointer-events:none}
@@ -350,7 +351,7 @@ body:not(.landing-view) .project{padding-bottom:calc(64px + env(safe-area-inset-
  #edition .sheet.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
  #edition .sheet .image-rail .media{grid-column:auto!important}
  .project-pagination{width:auto;right:var(--text-inset)}
- .landing-view .landing-overview{--work-columns:2;--thumb-inset:6px;margin-bottom:16px}
+ .landing-view .landing-overview{--work-columns:2;--thumb-inset:clamp(8px,1.8vw,14px);margin-bottom:16px}
 }
 @media(max-width:560px){
  :root{--text-inset:15px}
@@ -435,6 +436,16 @@ body:not(.landing-view) .page-context .context-project{padding-top:28px;display:
 
 /* Stack full-width artwork in a single column. */
 #naver-series .paired-image-group,#lettering-postcard .paired-image-group,#the-sense-of-music .paired-image-group{grid-template-columns:minmax(0,1fr)}
+/* Rotate the first postcard for reading, including in the enlarged view. */
+#lettering-postcard [data-image="lettering-postcard-1"] .image-button{position:relative;aspect-ratio:5/4}
+#lettering-postcard [data-image="lettering-postcard-1"] img{
+ position:absolute;left:50%;top:50%;width:80%;height:125%;transform:translate(-50%,-50%) rotate(-90deg)
+}
+.viewer-frame:has(.rotate-left){position:relative;container-type:size}
+#viewer-image.rotate-left{
+ position:absolute;left:50%;top:50%;width:100cqh;height:100cqw;max-width:none;max-height:none;
+ transform:translate(-50%,-50%) rotate(-90deg)
+}
 .music-film video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000}
 #jongienara .paired-image-group>.media[data-image="jongienara-collection"]{grid-column:1/-1}
 
@@ -454,7 +465,7 @@ body:not(.landing-view) .page-context .context-project{padding-top:28px;display:
 .landing-info address a{margin:0 0 2px}
 /* Half the category button height: line box, vertical padding, and both borders. */
 :root{--work-label-size:calc(1.44 * var(--info-font-size));--work-corner-radius:calc(.715 * var(--work-label-size) + 1px);}
-:root:not(.dark-preview) .wordmark{filter:invert(1)}
+.wordmark{color:var(--fg)}
 :root.dark-preview .page-context .sponsor-marks{filter:invert(1)}
 :root.dark-preview{--fg:#fff;--muted:#eee;color-scheme:dark}
 .landing-view .landing-tools .work-index-toggle{background:var(--bg)}
@@ -508,12 +519,25 @@ body:not(.landing-view) .page-context .context-project{padding-top:28px;display:
 @media(max-width:359px){.background-picker>span{display:none}.background-picker output{font-size:11px}}
 @media(max-width:319px){.background-picker output{display:none}}
 .landing-view{--works-start:calc(var(--header-height) + clamp(50px,6vw,88px) - 7px)}
-.thumbnail-title{display:flex;justify-content:space-between;align-items:baseline;gap:6px;align-self:stretch;flex:none;margin:0 8px 0 4px;padding:6px var(--thumb-inset) clamp(12px,1.25vw,18px);background:var(--bg);color:var(--fg);font-size:calc(.9 * var(--work-label-size));font-family:Pretendard,'Apple SD Gothic Neo','Noto Sans KR',Arial,sans-serif;font-weight:400;line-height:1.15;letter-spacing:-.04em;word-break:keep-all;overflow-wrap:anywhere}
-.thumbnail-name{min-width:0;transform:translateX(-10px);font-size:95%;letter-spacing:-.02em}
-.thumbnail-name .hangul{font-size:95%}
-.thumbnail-title .latin-number,.thumbnail-title time{font-size:103%}
+.thumbnail-title{
+ position:absolute;inset:auto 0 0;display:flex;justify-content:space-between;align-items:baseline;gap:.45em;
+ padding:1.65em calc(var(--thumb-inset) * .55) .57em;pointer-events:none;
+ background:linear-gradient(transparent,rgb(0 0 0 / .59) 1.85em,rgb(0 0 0 / .76));color:white;
+ font:500 clamp(18px,1.4vw,25px)/1.24 Pretendard,'Apple SD Gothic Neo','Noto Sans KR',Arial,sans-serif;
+ letter-spacing:-.02em;word-break:keep-all;overflow-wrap:anywhere;text-shadow:0 1px 3px rgb(0 0 0 / .28)
+}
+.thumbnail-name{min-width:0;text-wrap:balance}
+.thumbnail-name .hangul{font-size:92%}
+.thumbnail-name .latin-number{font-size:105%}
 .thumbnail-name .title-digit{position:relative;top:1px}
-.thumbnail-title time{flex:none;transform:translate(12px,1px);white-space:nowrap;font-variant-numeric:tabular-nums}
+.thumbnail-title time{flex:none;font-size:.88em;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:760px){
+ .thumbnail-title{font-size:clamp(16px,3.9vw,19px);padding-top:1.15em;gap:.25em;background:linear-gradient(transparent,rgb(0 0 0 / .62) 1.35em,rgb(0 0 0 / .75))}
+}
+@media(max-width:480px){
+ .thumbnail-title{display:block;line-height:1.18}
+ .thumbnail-title time{display:block;text-align:right;margin-top:.18em;font-size:.8em}
+}
 .landing-info .info-categories{position:relative;display:flex;flex-wrap:wrap;align-items:flex-start;gap:5px;list-style:none;padding:3px 0 0;margin:0}
 .category-label{display:block;max-width:100%;border:var(--work-stroke);border-radius:var(--work-corner-radius);background:transparent;padding:.17em .48em .10em;font:inherit;font-size:var(--work-label-size);line-height:1.16;letter-spacing:-.04em;cursor:pointer}
 .language-options .category-label[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
@@ -522,7 +546,7 @@ body:not(.landing-view) .page-context .context-project{padding-top:28px;display:
 .landing-view .work-results:not(:empty){display:block}
 .work-results a{display:block}
 .work-results a:focus-visible{outline-offset:-1px}
-.work-search{display:none;position:relative;overflow:clip;align-items:center;border:1px solid var(--fg);border-radius:999px;background:var(--bg);font-size:calc(.94 * var(--work-label-size));padding:0 .48em}
+.work-search{display:none;position:relative;overflow:clip;align-items:center;border:1px solid var(--fg);border-radius:999px;box-shadow:inset 0 0 0 .5px var(--fg);background:var(--bg);font-size:calc(.94 * var(--work-label-size));padding:0 .48em}
 .work-search input,.work-search button{color:inherit;background:transparent;border:0;font:inherit}
 .work-search input{width:100%;min-width:0;padding:calc(.10em + 1px) 0 calc(.10em - 1px);appearance:none;-webkit-appearance:none;outline:none;box-shadow:none;-webkit-tap-highlight-color:transparent}
 .work-search input::placeholder{color:var(--fg);opacity:1}
@@ -542,11 +566,8 @@ body:not(.landing-view) .page-context .context-project{padding-top:28px;display:
 @keyframes search-blink{50%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.search-caret::after{animation:none}}
 .work-search button{display:grid;place-items:center;padding:.15em;cursor:pointer}
-.work-search svg{width:.95em;height:.95em;transform:translateY(3px)}
+.work-search svg{width:.95em;height:.95em}
 .work-search{translate:0 1px}
-@media(max-width:1000px){
- .landing-view main{padding-bottom:70px}
-}
 @media(max-width:1000px){
  .landing-view .site-header{grid-template-columns:repeat(2,minmax(0,1fr))}
  .landing-view .landing-info{grid-column:2;grid-row:1;position:static;width:auto;justify-self:stretch}
@@ -567,10 +588,10 @@ body:not(.landing-view) .page-context .context-project{padding-top:28px;display:
 #viewer-next{grid-column:3;grid-row:1}
 @media(max-width:760px){.viewer-stage{gap:4px}.viewer-arrow{font-size:24px}}
 
-/* Image masthead shared by the landing and detail pages. */
+/* Vector mark from 一.pdf, shared by the landing and detail pages. */
 .wordmark-text{display:none}
 .landing-view .site-header .wordmark,body:not(.landing-view) .site-header .wordmark{grid-column:1;grid-row:1;width:min(100%,510px);min-width:0;align-self:start;line-height:0}
-.wordmark-logo{display:block;width:100%;height:auto}
+.wordmark-logo{display:block;width:100%;height:auto;transform:scale(.56);transform-origin:left center}
 @media(max-width:1000px){
  .landing-view .site-header .landing-info{grid-column:1/-1;grid-row:2}
 }
@@ -620,17 +641,23 @@ body:not(.landing-view) .project-artwork>.sheet.intro{min-height:0;padding-block
 .project .film-toggle video::-webkit-media-controls{display:none!important}
 .project .film-toggle video::-webkit-media-controls-start-playback-button{display:none!important}
 .project .slideshow .image-button,#jongienara .parcel-logo .image-button{background:var(--bg)}
-/* Reserve the menu track on detail pages so the contact graphic keeps its landing width. */
+/* Reserve the menu track on detail pages so the logo keeps its landing width. */
 body:not(.landing-view) .landing-tools{visibility:hidden}
 .landing-tools{display:flex;align-items:center;min-height:1.5em;top:1px;align-self:center;justify-self:end;grid-column:2;z-index:1;grid-row:1;gap:.8em;pointer-events:auto;position:relative;font-size:var(--work-label-size);line-height:1.2}
 .landing-tools .work-index-toggle{min-width:1.7em}
 .work-index-toggle img{display:block;width:1em;height:auto}
 .landing-tools button{display:grid;place-items:center;height:1.32em;margin:0;font:inherit;line-height:inherit;cursor:pointer;border:0;padding:0;background:transparent;color:inherit}
-.work-search input::placeholder,.landing-tools .profile-toggle{font-family:Pretendard,'Apple SD Gothic Neo','Noto Sans KR',Arial,sans-serif;font-weight:400}
+.work-search input::placeholder,.landing-tools :is(.project-toggle,.profile-toggle){font-family:Pretendard,'Apple SD Gothic Neo','Noto Sans KR',Arial,sans-serif;font-weight:400}
 .landing-view .work-index-toggle{transform:translateX(10px)}
-.landing-view .profile-toggle{transform:translateX(8px);padding-inline:.24em;margin-inline:-.24em}
-.profile-toggle>span{transform:translateY(2px)}
-.landing-view .landing-tools button[aria-expanded="true"]{background:#000;color:#fff}
+.landing-tools :is(.project-toggle,.profile-toggle){transform:translateX(8px);padding-inline:.24em;margin-inline:-.24em}
+:is(.project-toggle,.profile-toggle)>span{transform:translateY(2px)}
+/* Use one fill height even when the button labels have different font sizes. */
+.site-header{--menu-fill-height:21px}
+@media(max-width:760px){.site-header{--menu-fill-height:18px}}
+.landing-view .landing-tools button:is([aria-expanded="true"],[aria-pressed="true"]),
+.portfolio-back:is(:hover,:focus-visible) span{
+ background:linear-gradient(#000 0 0) center / 100% var(--menu-fill-height) no-repeat;color:#fff
+}
 .overlay-open main{display:grid;grid-template-columns:minmax(0,1fr)}
 .overlay-open .landing-overview,.overlay-open .landing-overlay{grid-area:1/1;align-self:start}
 .overlay-open .landing-overview{filter:blur(5px);opacity:.15}
@@ -639,7 +666,7 @@ body:not(.landing-view) .landing-tools{visibility:hidden}
 .language-options{display:flex;gap:5px;margin-bottom:1em}
 .work-index a{display:block;width:fit-content;max-width:100%;padding:.12em 0}
 .landing-profile h1{font:inherit;margin:0 0 .5em}
-.landing-profile address{font-style:normal}
+.landing-profile address{font-style:normal;line-height:1.35;padding-top:.15em}
 .landing-profile address a{display:block;width:fit-content}
 .profile-bio p{margin:0 0 1em}
 
@@ -650,12 +677,17 @@ body:not(.landing-view) .landing-tools{visibility:hidden}
 .activity-index>section:first-of-type{grid-area:1/1}
 .activity-index h3{text-align:right;color:var(--muted);padding-bottom:.35em}
 .activity-index ul{list-style:none;padding:0;margin:0;border-bottom:var(--work-stroke)}
-.activity-index li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1em;align-items:baseline;border-top:var(--work-stroke);padding:.4em 0}
+.activity-index li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1em;align-items:baseline;border-top:var(--work-stroke);line-height:1.42;padding:.29em 0}
 .activity-index time{white-space:nowrap;font-variant-numeric:tabular-nums}
 @media(max-width:760px){.landing-profile:not([hidden]){grid-template-columns:1fr;gap:1.5rem}}
 .landing-view .site-header,body:not(.landing-view) .site-header{grid-template-columns:minmax(0,1fr) auto minmax(144px,20%)}
 .landing-view .site-header{align-items:center;row-gap:16px;background:var(--bg)}
-.landing-view .site-header .wordmark{transform:none}
+.landing-view .site-header :is(.landing-tools,.work-search){transform:translateY(-10px)}
+.site-header .wordmark{translate:0 -6px}
+.landing-view .project-toggle{translate:4px 0}
+@media(min-width:1001px){
+ .wordmark-logo{width:56%;transform:none}
+}
 .landing-view .work-search{display:flex;grid-column:3;grid-row:1;min-width:0;pointer-events:auto}
 .landing-view .site-header .landing-info{grid-column:1/-1;grid-row:2;justify-self:stretch;width:auto;padding:0}
 .landing-view .site-header:has(.work-results:not(:empty)) .landing-info{grid-column:1/3;align-self:start;align-items:flex-start}
@@ -670,7 +702,7 @@ body:not(.landing-view) .landing-tools{visibility:hidden}
  .landing-view .site-header{row-gap:12px}
  .landing-view .work-search{font-size:clamp(12px,3.4vw,15px);padding-inline:.35em;margin-inline-start:5px}
  .landing-tools{font-size:clamp(14px,3.9vw,17px);gap:.5em}
- .landing-view .profile-toggle{margin-inline:0}
+ .landing-tools :is(.project-toggle,.profile-toggle){margin-inline:0}
  .landing-info .info-categories{column-gap:clamp(3px,1vw,5px)}
  .landing-info .category-label{font-size:clamp(11px,3.04vw,17.28px);padding-inline:.32em}
 }
@@ -684,33 +716,54 @@ body:not(.landing-view) .landing-tools{visibility:hidden}
  .landing-view .site-header,body:not(.landing-view) .site-header{column-gap:18px}
 }
 @media(max-width:1000px){
- /* Keep the original lettering, showing the two parts of titlelogo.png on separate lines. */
  .landing-view .site-header .wordmark,body:not(.landing-view) .site-header .wordmark{width:min(90%,220.5px);align-self:center}
- .wordmark-logo{display:none}
- .wordmark::before,.wordmark::after{content:"";display:block;background:url("images/titlelogo.png") no-repeat 1% center / auto 100%}
- .wordmark::before{aspect-ratio:1340/118}
- .wordmark::after{width:47%;aspect-ratio:630/118;background-position:right center;margin-top:2.4%}
  /* Keep the full category width when the search panel opens. */
  .landing-view .site-header:has(.work-results:not(:empty)) .landing-info{grid-column:1/-1}
  .landing-view .work-results{grid-column:1/-1;inset:calc(100% + 6px) 0 auto auto;width:min(82vw,300px);padding:.5em .7em;border:var(--work-stroke)}
 }
+@media(max-width:480px){
+ /* Keep the logo and navigation side by side on compact screens. */
+ .landing-view .site-header,body:not(.landing-view) .site-header{grid-template-columns:minmax(0,1fr) auto;row-gap:8px}
+ .landing-view .site-header .wordmark,body:not(.landing-view) .site-header .wordmark{width:min(100%,220.5px)}
+ .landing-view .site-header .wordmark{grid-row:1/3}
+ body:not(.landing-view) .site-header .wordmark{translate:0 8px}
+ .landing-tools{gap:.5em}
+ .landing-view .landing-tools button{transform:none}
+ .landing-view .work-search{grid-column:2;grid-row:2;margin-inline-start:0;width:100%;min-width:0}
+ .landing-view .work-search input{width:0;flex:1}
+ .landing-view .site-header .landing-info,.landing-view .work-results{grid-row:3}
+}
 .project-reading,#image-viewer{
  --reading-base:17.64px;--reading-leading:1.85;--reading-family:Pretendard,'Apple SD Gothic Neo','Noto Sans KR',Arial,sans-serif;
 }
-.project-reading{min-width:0;margin:0 var(--text-inset) 32px}
-@media(max-width:1000px){.project-reading,#image-viewer{--reading-leading:1.8}}
+.project-reading{--reading-weight:500;--reading-leading:1.61;min-width:0;margin:0 var(--text-inset) 32px}
+@media(max-width:1000px){#image-viewer{--reading-leading:1.8}}
 @media(max-width:560px){.project-reading,#image-viewer{--reading-base:16.38px}}
 body:not(.landing-view) .project-reading .page-context{display:block;min-height:0;margin:0;padding:0}
-.project-reading .description{margin:1lh 0 0;font-family:var(--reading-family);font-weight:400}
+.project-reading .description{margin:1lh 0 0;font-family:var(--reading-family);font-weight:var(--reading-weight)}
 .project-reading .copy-ko,
 .project-reading .page-context .context-spec :is(.project-title,.metadata,.spec),
 #image-viewer .viewer-toolbar{
- font:400 calc(var(--reading-base) * .8462068)/var(--reading-leading) var(--reading-family);
+ font:var(--reading-weight,400) calc(var(--reading-base) * .8462068)/var(--reading-leading) var(--reading-family);
  letter-spacing:calc(var(--reading-base) * -.025)
 }
 .project-reading .context-spec :is(h2,dt,dd),.project-reading .copy-ko p,
 #image-viewer .viewer-toolbar :is(p,button){font:inherit;letter-spacing:inherit;color:inherit}
-.project-reading .copy-en{font-size:.95665em;line-height:1.6}
+.project-reading .copy-en{font-size:.95665em;line-height:1.44}
+.project-reading .page-context .context-spec :is(.metadata,.spec){line-height:1.58}
+.project-reading .context-spec :is(.metadata,.spec) dl>div{margin-bottom:1px}
+.project-reading .page-context .context-spec>.project-title{line-height:1.5;margin-bottom:10px}
+.project-reading .context-spec>*+*{margin-top:10px}
+/* Related images follow the same three artwork columns as the main gallery. */
+.related-works{margin:28px var(--text-inset) 0}
+.related-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:end;gap:var(--media-gap)}
+.related-grid img{display:block;width:100%;height:auto}
+@media(min-width:1001px){
+ .related-works{display:grid;grid-template-columns:var(--lane-columns);column-gap:var(--lane-gap)}
+ .related-grid{grid-column:1/4}
+}
+@media(max-width:1000px){.related-works{margin-bottom:76px}}
+
 .project-reading .description.has-continuation{
  --reading-mask:linear-gradient(to bottom,#000 var(--fade-start),transparent var(--fade-end));
  -webkit-mask-image:var(--reading-mask);mask-image:var(--reading-mask)
@@ -730,10 +783,10 @@ body:not(.landing-view) .project-reading .page-context{display:block;min-height:
  .project-artwork,.project-reading{min-height:0;min-width:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain;scrollbar-width:none}
  .project-artwork::-webkit-scrollbar,.project-reading::-webkit-scrollbar{display:none}
  .project-artwork{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
- /* Shift the text within the desktop scroll area while keeping the line width. */
+ /* Widen the text column towards the artwork, retaining its right inset. */
  .project-reading{
   --reading-shift:8px;
-  width:calc(var(--reading-width) + var(--text-inset) + var(--lane-gap) / 2);
+  width:calc(var(--reading-width) + var(--text-inset) + var(--lane-gap) / 2 + 5px);
   margin:-4px 0 0;
   padding:0 calc(var(--text-inset) + var(--reading-shift)) 32px calc(var(--lane-gap) / 2 - var(--reading-shift));
  }
@@ -750,14 +803,55 @@ body:not(.landing-view) .project-reading .page-context{display:block;min-height:
  height:auto;aspect-ratio:16/9;
  & img{height:100%;object-fit:cover;object-position:center}
 }
+/* Portfolio closing strip */
+.portfolio-footer{
+ display:grid;grid-template-columns:2fr 2fr 3fr 4fr 1fr;align-items:start;
+ min-height:clamp(148px,9.7vw,210px);padding:clamp(24px,1.9vw,42px) var(--text-inset);
+ background:transparent;color:#000;font:400 clamp(14px,1vw,20px)/1.5 Pretendard,'Apple SD Gothic Neo','Helvetica Neue',Arial,sans-serif;
+ letter-spacing:-.015em;word-break:keep-all
+}
+.footer-brand{display:flex;align-items:flex-start;gap:.3em;width:94%;margin-top:.25em;font-weight:500}
+.footer-brand svg{display:block;flex:1;min-width:0;fill:currentColor}
+.footer-brand sup{font-size:.77em;line-height:1}
+.footer-note{padding-right:max(20px,1.25em);text-wrap:pretty;translate:32px 0}
+.footer-note small{display:block;margin-top:.3em;font:inherit}
+.portfolio-footer :is(address,nav){width:fit-content}
+.portfolio-footer nav{translate:32px 0}
+.portfolio-footer address{font-style:normal;translate:94px 0}
+.portfolio-footer a{display:block;width:fit-content;max-width:100%;overflow-wrap:anywhere}
+.portfolio-footer a::before{content:"☞";margin-right:.17em}
+.portfolio-footer a:hover{text-underline-offset:.17em}
+.portfolio-footer :focus-visible{outline:1px solid currentColor;outline-offset:3px}
+@media(max-width:1250px){
+ .portfolio-footer{grid-template-columns:1.8fr 2.25fr 2.65fr 2fr auto;column-gap:1.25rem}
+ .footer-note{padding-right:0}
+}
+@media(max-width:900px){
+ .portfolio-footer{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:22px 14px}
+ .footer-brand{grid-area:1/1;width:min(100%,215px)}
+ .footer-note{grid-area:1/2;max-width:24em;translate:16px 0}
+ .portfolio-footer address{grid-area:2/1;translate:72px 0}
+ .portfolio-footer nav{grid-area:2/2;translate:16px 0}
+}
+@media(max-width:620px){
+ .portfolio-footer{grid-template-columns:minmax(0,1fr) auto;gap:20px 10px;padding-block:18px max(24px,env(safe-area-inset-bottom));font-size:13px}
+ .footer-brand{width:min(85%,190px);align-self:center;margin-top:0}
+ .footer-note{grid-area:2/1/3/-1;max-width:26em;translate:8px 0}
+ .portfolio-footer address{grid-area:3/1;translate:58px 0}
+ .portfolio-footer nav{grid-area:3/2;translate:6px 0}
+ .portfolio-footer :is(address,nav){line-height:1.85}
+}
 </style>
 </head>
 <body id="top">
 <div id="loading-page" role="status" aria-label="포트폴리오 불러오는 중"><span lang="en">Loading<span class="loading-dots" aria-hidden="true">...</span></span></div>
 <a href="#main" class="skip-link" data-en="Skip to projects">작업으로 바로 이동</a>
 <header class="site-header">
- <a class="wordmark" href="#top" aria-label="포트폴리오 처음으로" data-en-label="Portfolio home"><span class="wordmark-text">Portfolio</span><img class="wordmark-logo" src="images/titlelogo.png" alt="nahyunkim.ee@gmail.com · @bonenlem" width="2343" height="118" decoding="async"></a>
+ <a class="wordmark" href="#top" aria-label="포트폴리오 처음으로" data-en-label="Portfolio home"><span class="wordmark-text">Portfolio</span><svg class="wordmark-logo" viewBox="0 0 411 41" fill="currentColor" aria-hidden="true">
+  <path id="nahyun-mark" transform="matrix(1 0 0 -1 0 43.760124)" d="M402.430908 6.042156C402.430908 6.042156 345.117798 6.042156 230.491608 6.042156C115.865402 6.042156 49.568089 6.042156 31.599657 6.042156C26.642849 6.042156 21.22134 5.417 15.335128 4.16671C9.448917 3.228985 6.505811 2.760124 6.505811 2.760124L0.0 20.107891C0.0 20.107891 2.943106 19.63903 8.829317 18.701307C14.715527 18.07616 19.672335 17.763601 23.699743 17.763601C33.613361 17.763601 87.828461 17.763601 186.345032 17.763601C285.171417 17.763601 334.584595 17.763601 334.584595 17.763601L344.808014 34.642509C351.004028 44.95739 361.07254 46.520248 375.01355 39.331085C388.95459 32.141926 398.713318 25.734184 404.289734 20.107891C410.175934 14.169012 412.189636 10.261871 410.330841 8.386444C408.472046 6.823586 405.838715 6.042156 402.430908 6.042156Z"/>
+ </svg></a>
  <div class="landing-tools" role="navigation" aria-label="포트폴리오 안내" data-en-label="Portfolio navigation">
+  <button type="button" class="project-toggle" aria-controls="project-overview" aria-pressed="false"><span>PROJECT</span></button>
   <button type="button" class="work-index-toggle" data-view="index" aria-label="목차" data-en-label="Contents" aria-controls="work-index" aria-expanded="false"><img src="images/web/work-index.jpg" width="120" height="88" alt=""></button>
   <button type="button" class="profile-toggle" data-view="info" aria-controls="landing-profile" aria-expanded="false"><span>INFO</span></button>
  </div>
@@ -770,7 +864,7 @@ body:not(.landing-view) .project-reading .page-context{display:block;min-height:
   <ul class="info-categories" aria-label="작품 분류" data-en-label="Project categories"></ul>
  </aside>
  <div class="detail-tools">
-  <button type="button" class="portfolio-back" aria-label="메인페이지로 돌아가기">← Back</button>
+  <button type="button" class="portfolio-back"><span>이전</span></button>
  </div>
  <ul class="work-results" id="work-results" aria-label="작품 목록" data-en-label="Project list" aria-live="polite"></ul>
  
@@ -790,7 +884,7 @@ body:not(.landing-view) .project-reading .page-context{display:block;min-height:
  </div>
 </nav>
 <section class="landing-overlay landing-profile" id="landing-profile" aria-labelledby="profile-name" hidden>
- <div><h1 id="profile-name" data-en="Kim Nahyun">김나현 · Kim Nahyun</h1><address><a href="mailto:nahyunkim.ee@gmail.com">nahyunkim.ee@gmail.com</a><a href="https://www.instagram.com/bonenlem/" target="_blank" rel="noopener noreferrer">@bonenlem</a></address></div>
+ <div><h1 id="profile-name" data-en="Kim Nahyun">김나현 / Kim Nahyun</h1><address><a href="mailto:nahyunkim.ee@gmail.com">nahyunkim.ee@gmail.com</a><a href="https://www.instagram.com/bonenlem/" target="_blank" rel="noopener noreferrer">@bonenlem</a></address></div>
  <div class="profile-bio">
   <p data-en="Hello, I’m Kim Nahyun. I study visual communication design at Hongik University. I love finding unexpected things that familiar objects have in common. Sometimes I’ll look at something I use every day and wonder, ‘Why is it shaped like that?’ Just asking the question makes me see it differently. I love those moments.">안녕하세요, 김나현입니다. 홍익대학교에서 시각디자인을 공부하고 있습니다. 익숙한 것들 사이에서 뜻밖의 공통점을 발견하는 일을 좋아합니다. 평소에 아무렇지 않게 쓰던 물건을 ‘왜 하필 이런 모양일까?’ 하고 한 번 생각하면 다르게 보이기 시작하는데, 그런 순간에서 재미를 느낍니다.</p>
   <p data-en="I have a knack for diving right in when something catches my interest. I want to keep following my curiosity wherever it takes me and grow into a more confident graphic designer along the way.">제 특기는, 관심이 생기면 일단 저질러보는 편입니다. 앞으로도 궁금한 쪽으로 기꺼이 움직이고, 그 과정에서 더 단단한 그래픽 디자이너로 성장하고 싶습니다.</p>
@@ -1399,7 +1493,25 @@ body:not(.landing-view) .project-reading .page-context{display:block;min-height:
 </section>
 
 </main>
-<footer><p>감사합니다.</p><p>김나현 포트폴리오</p><a href="#top">처음으로 ↑</a></footer>
+<footer class="portfolio-footer">
+ <div class="footer-brand" aria-hidden="true">
+  <svg viewBox="0 0 411 41"><use href="#nahyun-mark"/></svg><sup>©</sup>
+ </div>
+ <div class="footer-note">
+  <p data-en="I love finding unexpected things that familiar objects have in common.">익숙한 것들 사이에서 뜻밖의 공통점을 발견하는 일을 좋아합니다.</p>
+  <small lang="en">© Kim Nahyun. All rights reserved.</small>
+ </div>
+ <address>
+  <p data-en="Kim Nahyun">김나현 / Kim Nahyun</p>
+  <p data-en="Visual Communication Design, Hongik University">홍익대학교 시각디자인과</p>
+  <a href="mailto:nahyunkim.ee@gmail.com">nahyunkim.ee@gmail.com</a>
+ </address>
+ <nav aria-label="하단 링크" data-en-label="Footer links">
+  <a href="https://www.instagram.com/bonenlem/" target="_blank" rel="noopener noreferrer">Instagram</a>
+  <a href="#top">PROJECT</a>
+  <a href="#info">INFO</a>
+ </nav>
+</footer>
 <dialog id="image-viewer" aria-labelledby="viewer-caption">
  <div class="viewer-toolbar"><p id="viewer-caption" aria-live="polite"></p><button id="close-viewer" type="button" aria-label="이미지 닫기">닫기 ×</button></div>
  <div class="viewer-stage">
@@ -1413,6 +1525,17 @@ body:not(.landing-view) .project-reading .page-context{display:block;min-height:
 // 모든 이미지는 HTML의 src에 지정된 images 폴더에서 직접 불러옵니다.
 
 const header = document.querySelector('.site-header');
+function returnToHeader() {
+  header.querySelector('.wordmark').focus({preventScroll:true});
+  window.scrollTo({top:0, behavior:'auto'});
+}
+document.querySelector('.portfolio-footer nav').addEventListener('click', event => {
+  const link = event.target.closest('a[href^="#"]');
+  if (link && link.hash === location.hash && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+    event.preventDefault();
+    returnToHeader();
+  }
+});
 const links = [...document.querySelectorAll('nav a[data-project]')];
 // Keep the index, search results and previous/next links in the same order.
 const projectOrder = [
@@ -1548,23 +1671,36 @@ window.addEventListener('hashchange', () => {
   hoveredProject = focusedProject = null;
   updateCategoryHighlight();
 });
+const projectToggle = document.querySelector('.project-toggle');
+projectToggle.addEventListener('click', () => {
+  if (location.hash !== '#top') location.hash = 'top';
+  else {
+    clearWorkSearch();
+    window.scrollTo({top:0, behavior:'instant'});
+  }
+});
 const viewButtons = [...document.querySelectorAll('.landing-tools button[data-view]')];
+// Only a fresh entry defaults to INFO. Keep direct project and overview links intact.
+function activePanel() {
+  const hash = location.hash || '#info';
+  return viewButtons.find(button => hash === '#' + button.dataset.view);
+}
 for (const button of viewButtons) {
   button.addEventListener('click', () => {
     const view = button.dataset.view;
-    location.hash = location.hash === '#' + view ? 'top' : view;
+    location.hash = activePanel() === button ? 'top' : view;
   });
 }
 document.addEventListener('keydown', event => {
   if (event.key !== 'Escape') return;
-  const active = viewButtons.find(button => location.hash === '#' + button.dataset.view);
+  const active = activePanel();
   if (active) {
     location.hash = 'top';
     active.focus();
   }
 });
 function syncLandingView() {
-  const active = viewButtons.find(button => location.hash === '#' + button.dataset.view);
+  const active = activePanel();
   document.body.classList.toggle('overlay-open', Boolean(active));
   overview.inert = Boolean(active);
   for (const button of viewButtons) {
@@ -1573,6 +1709,7 @@ function syncLandingView() {
     button.setAttribute('aria-expanded', String(open));
   }
   const projectSelected = projects.some(project => location.hash === `#${project.id}`);
+  projectToggle.setAttribute('aria-pressed', String(!active && !projectSelected));
   document.body.classList.toggle('landing-view', !projectSelected);
   setPaletteOpen(false);
   if (projectSelected) detailTools.prepend(palette);
@@ -1582,6 +1719,7 @@ function syncLandingView() {
   projects.forEach(project => { project.hidden = !projectSelected || location.hash !== `#${project.id}`; });
 }
 const overview = document.createElement('section');
+overview.id = 'project-overview';
 overview.className = 'landing-overview';
 overview.setAttribute('aria-label', '전체 작업');
 overview.dataset.enLabel = 'All projects';
@@ -1936,6 +2074,43 @@ for (const sheet of sheets) {
   sheet.append(group);
 }
 // Keep the two desktop scroll regions separate, with a single reading flow on mobile.
+// Pair projects by design discipline and shared subject, in display order.
+const relatedIds = {
+  'archive': ['hangeul', 'edition', 'surface-letters', 'communication', 'attack-on-titan-analysis'],
+  'morning-juice': ['jongienara', 'naver-series', 'lettering-postcard', 'the-sense-of-music', 'posterr'],
+  'posterr': ['communication', 'the-sense-of-music', 'hangeul', 'jongienara', 'surface-letters'],
+  'naver-series': ['lettering-postcard', 'morning-juice', 'the-sense-of-music', 'surface-letters', 'hangeul'],
+  'jongienara': ['morning-juice', 'edition', 'archive', 'the-sense-of-music', 'lettering-postcard'],
+  'edition': ['archive', 'surface-letters', 'attack-on-titan-analysis', 'jongienara', 'the-sense-of-music'],
+  'lettering-postcard': ['naver-series', 'morning-juice', 'hangeul', 'surface-letters', 'the-sense-of-music'],
+  'hangeul': ['archive', 'communication', 'surface-letters', 'lettering-postcard', 'edition'],
+  'the-sense-of-music': ['posterr', 'edition', 'attack-on-titan-analysis', 'surface-letters', 'naver-series'],
+  'attack-on-titan-analysis': ['edition', 'the-sense-of-music', 'archive', 'communication', 'hangeul'],
+  'surface-letters': ['hangeul', 'archive', 'lettering-postcard', 'edition', 'the-sense-of-music'],
+  'communication': ['posterr', 'hangeul', 'archive', 'surface-letters', 'attack-on-titan-analysis']
+};
+function createRelatedWorks(project, gallery) {
+  const ids = relatedIds[project.id];
+  if (!ids) return;
+  const nav = document.createElement('nav');
+  nav.className = 'related-works';
+  nav.setAttribute('aria-label', '관련 작품');
+  const grid = document.createElement('div');
+  grid.className = 'related-grid';
+  for (const id of ids) {
+    const card = overview.querySelector('a[href="#' + id + '"]');
+    if (!card) continue;
+    const link = document.createElement('a');
+    link.href = card.hash;
+    const img = card.querySelector('img').cloneNode(false);
+    img.alt = byId.get(id).getAttribute('aria-label');
+    img.loading = 'lazy';
+    link.append(img);
+    grid.append(link);
+  }
+  nav.append(grid);
+  gallery.append(nav);
+}
 for (const [index, project] of projects.entries()) {
   const gallery = document.createElement('div');
   gallery.className = 'project-artwork';
@@ -1956,6 +2131,7 @@ for (const [index, project] of projects.entries()) {
   panel.append(facts);
   const copy = gallery.querySelector('.sheet > .description');
   if (copy) panel.append(copy);
+  createRelatedWorks(project, gallery);
   project.prepend(panel, gallery);
   const navigation = document.createElement('nav');
   navigation.className = 'project-pagination';
@@ -2041,7 +2217,7 @@ function navigateView() {
 }
 window.addEventListener('hashchange', navigateView);
 window.addEventListener('popstate', navigateView);
-for (const link of [...overview.querySelectorAll('a'), ...links]) {
+for (const link of [...overview.querySelectorAll('a'), ...document.querySelectorAll('.related-works a'), ...links]) {
   link.addEventListener('click', event => {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
@@ -2070,6 +2246,8 @@ function showInitialView() {
     image.loading = 'eager';
     return image.decode();
   });
+  // Give the loading message a visible frame even on a cached visit.
+  pending.push(new Promise(resolve => requestAnimationFrame(() => setTimeout(resolve, 300))));
   const fallback = setTimeout(revealPortfolio, 2500);
   Promise.allSettled(pending).then(() => {
     clearTimeout(fallback);
@@ -2100,6 +2278,7 @@ function showViewerImage(index) {
   if (!viewerItems.length) return;
   viewerIndex = (index + viewerItems.length) % viewerItems.length;
   const item = viewerItems[viewerIndex];
+  viewerImage.classList.toggle('rotate-left', Boolean(item.rotateLeft));
   viewerImage.src = item.src;
   viewerImage.alt = item.alt;
   viewerCaption.textContent = item.alt;
@@ -2122,7 +2301,10 @@ function openViewer(figure) {
     } else {
       const img = candidate.querySelector('img');
       if (candidate === figure) startIndex = viewerItems.length;
-      viewerItems.push({ src: img.dataset.viewerSrc || img.currentSrc || img.src, alt: img.alt });
+      viewerItems.push({
+        src: img.dataset.viewerSrc || img.currentSrc || img.src, alt: img.alt,
+        rotateLeft: candidate.dataset.image === 'lettering-postcard-1'
+      });
     }
   }
   previousFocus = figure.querySelector('.image-button');
